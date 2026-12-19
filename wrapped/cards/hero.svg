@@ -5,10 +5,8 @@
     @media (prefers-reduced-motion: reduce) { .liveDot { animation: none; } }
   </style>
 
-  <!-- Outer Editorial Frame -->
   <rect x="0.75" y="0.75" width="898.5" height="302.5" rx="8" fill="#0A0B0D" stroke="#2A2E37" stroke-width="1.5"/>
 
-  <!-- Top Masthead Rule Bar -->
   <line x1="0" y1="36" x2="900" y2="36" stroke="#2A2E37" stroke-width="1"/>
   <circle cx="24" cy="18" r="3.5" fill="#D2FF00" class="liveDot"/>
   <text x="36" y="22" font-family="'JetBrains Mono', 'SF Mono', 'DejaVu Sans Mono', Menlo, ui-monospace, monospace" font-size="10" font-weight="700" letter-spacing="1.2" fill="#F5F3EE">VOL. 02 · FY2026</text>
@@ -18,39 +16,33 @@
   <text x="416" y="22" font-family="'JetBrains Mono', 'SF Mono', 'DejaVu Sans Mono', Menlo, ui-monospace, monospace" font-size="10" letter-spacing="1" fill="#9CA3AF">YOGYAKARTA, ID · UTC+7</text>
   <text x="878" y="22" text-anchor="end" font-family="'JetBrains Mono', 'SF Mono', 'DejaVu Sans Mono', Menlo, ui-monospace, monospace" font-size="10" font-weight="700" letter-spacing="1" fill="#D2FF00">LIVE SYNC · PUBLIC GRAPH</text>
 
-  <!-- Vertical Split Divider -->
   <line x1="590" y1="36" x2="590" y2="262" stroke="#2A2E37" stroke-width="1"/>
 
-  <!-- Left Editorial Display Title -->
   <text x="34" y="74" font-family="'JetBrains Mono', 'SF Mono', 'DejaVu Sans Mono', Menlo, ui-monospace, monospace" font-size="10.5" font-weight="700" letter-spacing="1.6" fill="#FF5500">// QUANT RESEARCH &amp; BUILDER DOSSIER</text>
   <text x="32" y="132" font-family="'Inter', 'Helvetica Neue', 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="56" font-weight="900" letter-spacing="-2.4" fill="#F5F3EE">DEVIAN WAHYU</text>
 
-  <!-- Offset Stamp Badge -->
   <rect x="34" y="148" width="112" height="32" rx="3" fill="#D2FF00"/>
   <text x="90" y="170" text-anchor="middle" font-family="'JetBrains Mono', 'SF Mono', 'DejaVu Sans Mono', Menlo, ui-monospace, monospace" font-size="14" font-weight="800" letter-spacing="1.5" fill="#0A0B0D">@PEDS</text>
   <text x="160" y="170" font-family="'Inter', 'Helvetica Neue', 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="24" font-weight="700" letter-spacing="-0.6" fill="#F5F3EE">Code &amp; Markets<tspan fill="#FF5500">.</tspan></text>
 
-  <text x="34" y="212" font-family="'Inter', 'Helvetica Neue', 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="13" font-weight="600" fill="#F5F3EE" opacity="0.92">Management (Finance) @ UGM &#x27;27  /  Quant Research &amp; Fintech Builder</text>
-  <text x="34" y="233" font-family="'Inter', 'Helvetica Neue', 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="12" fill="#9CA3AF">Intern @ Mandiri Sekuritas  ·  Market Analyst @ Traders Family</text>
+  <text x="34" y="212" font-family="'Inter', 'Helvetica Neue', 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="13" font-weight="600" fill="#F5F3EE" opacity="0.92">Management (Finance) @ UGM &#x27;27  /  Quant Research &amp; Web Engineering</text>
+  <text x="34" y="233" font-family="'Inter', 'Helvetica Neue', 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="12" fill="#9CA3AF">Building market analytics, decision-support tools &amp; civic web apps</text>
 
-  <!-- Right Contrast Stat Block -->
   <rect x="606" y="52" width="276" height="194" rx="5" fill="#F3F0E8" stroke="#2A2E37" stroke-width="1"/>
   <text x="622" y="76" font-family="'JetBrains Mono', 'SF Mono', 'DejaVu Sans Mono', Menlo, ui-monospace, monospace" font-size="9.8" font-weight="700" letter-spacing="1.2" fill="#4B5563">FY2026 CONTRIBUTIONS</text>
   <text x="866" y="76" text-anchor="end" font-family="'JetBrains Mono', 'SF Mono', 'DejaVu Sans Mono', Menlo, ui-monospace, monospace" font-size="9.8" font-weight="700" fill="#FF5500">▲ 60D</text>
-  <text x="620" y="138" font-family="'Inter', 'Helvetica Neue', 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="64" font-weight="900" letter-spacing="-2.8" fill="#0A0B0D">377</text>
+  <text x="620" y="138" font-family="'Inter', 'Helvetica Neue', 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="64" font-weight="900" letter-spacing="-2.8" fill="#0A0B0D">379</text>
 
-  <!-- Mini Cumulative Curve -->
   <line x1="618" y1="208" x2="848" y2="208" stroke="#4B5563" stroke-opacity="0.35" stroke-width="1"/>
-  <path d="M 618.0 208.0 L 638.9 208.0 L 659.8 208.0 L 680.7 207.9 L 701.6 192.9 L 722.5 187.9 L 743.5 186.2 L 764.4 182.9 L 785.3 181.5 L 806.2 180.8 L 827.1 167.5 L 848.0 164.0 L 848.0 208.0 L 618.0 208.0 Z" fill="#FF5500" fill-opacity="0.14"/>
-  <path d="M 618.0 208.0 L 638.9 208.0 L 659.8 208.0 L 680.7 207.9 L 701.6 192.9 L 722.5 187.9 L 743.5 186.2 L 764.4 182.9 L 785.3 181.5 L 806.2 180.8 L 827.1 167.5 L 848.0 164.0" fill="none" stroke="#FF5500" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 618.0 208.0 L 638.9 208.0 L 659.8 208.0 L 680.7 207.9 L 701.6 193.0 L 722.5 188.0 L 743.5 186.3 L 764.4 183.0 L 785.3 181.6 L 806.2 180.9 L 827.1 167.7 L 848.0 164.0 L 848.0 208.0 L 618.0 208.0 Z" fill="#FF5500" fill-opacity="0.14"/>
+  <path d="M 618.0 208.0 L 638.9 208.0 L 659.8 208.0 L 680.7 207.9 L 701.6 193.0 L 722.5 188.0 L 743.5 186.3 L 764.4 183.0 L 785.3 181.6 L 806.2 180.9 L 827.1 167.7 L 848.0 164.0" fill="none" stroke="#FF5500" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
   <circle cx="848.0" cy="164.0" r="3.5" fill="#FF5500"/>
 
   <line x1="606" y1="220" x2="882" y2="220" stroke="#4B5563" stroke-opacity="0.25" stroke-width="1"/>
   <text x="622" y="237" font-family="'JetBrains Mono', 'SF Mono', 'DejaVu Sans Mono', Menlo, ui-monospace, monospace" font-size="9.5" font-weight="700" fill="#4B5563">17 PUBLIC REPOS</text>
   <text x="866" y="237" text-anchor="end" font-family="'JetBrains Mono', 'SF Mono', 'DejaVu Sans Mono', Menlo, ui-monospace, monospace" font-size="9.5" font-weight="700" fill="#0A0B0D">PEAK: MAY</text>
 
-  <!-- Bottom Index Strip -->
   <line x1="0" y1="262" x2="900" y2="262" stroke="#2A2E37" stroke-width="1"/>
-  <text x="34" y="287" font-family="'JetBrains Mono', 'SF Mono', 'DejaVu Sans Mono', Menlo, ui-monospace, monospace" font-size="10" font-weight="600" letter-spacing="0.8" fill="#9CA3AF">01 // EQUITY RESEARCH   ·   02 // QUANT &amp; ML   ·   03 // FINTECH BUILDS   ·   04 // CIVIC TECH</text>
+  <text x="34" y="287" font-family="'JetBrains Mono', 'SF Mono', 'DejaVu Sans Mono', Menlo, ui-monospace, monospace" font-size="10" font-weight="600" letter-spacing="0.8" fill="#9CA3AF">01 // MARKETS &amp; MACRO   ·   02 // QUANT &amp; ML   ·   03 // WEB SYSTEMS   ·   04 // CIVIC TECH</text>
   <text x="878" y="287" text-anchor="end" font-family="'JetBrains Mono', 'SF Mono', 'DejaVu Sans Mono', Menlo, ui-monospace, monospace" font-size="10" font-weight="700" letter-spacing="1" fill="#F5F3EE">DEVIANWAHYU.SPACE</text>
 </svg>
