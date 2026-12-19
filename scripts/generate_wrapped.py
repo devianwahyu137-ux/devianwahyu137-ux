@@ -1,4 +1,10 @@
-"""Generate self-hosted 2026 Quant Wrapped SVG cards for GitHub Profile README."""
+"""Generate self-hosted 2026 Swiss Quant Dossier SVG cards for GitHub Profile README.
+
+Switch visual themes by setting THEME env var (or editing DEFAULT_THEME below):
+  - "dossier" : Warm Paper + Obsidian + Acid Lime + Signal Orange (Editorial Quant Desk)
+  - "noir"    : Pitch Black + Carbon + Ice Cyan + Emerald (Institutional Monochrome)
+  - "paper"   : Swiss Off-White + Ink + Cobalt + Vermilion (Print Research Monograph)
+"""
 from __future__ import annotations
 
 import datetime as dt
@@ -14,60 +20,128 @@ from typing import Any
 GITHUB_TOKEN = os.environ.get("GITHUB_TOKEN", "")
 USERNAME = os.environ.get("GITHUB_USER", "devianwahyu137-ux")
 YEAR = int(os.environ.get("WRAPPED_YEAR", "2026"))
+THEME_NAME = os.environ.get("THEME", "dossier").strip().lower()
 OUT_DIR = Path("wrapped/cards")
 
 GRAPHQL_URL = "https://api.github.com/graphql"
 
 # ==========================================================
-# KONFIGURASI PROFIL (Bebas diedit sesuai selera)
+# KONFIGURASI PROFIL (Bebas diedit kapan saja)
 # ==========================================================
-DISPLAY_NAME = os.environ.get("DISPLAY_NAME", "Peds")
-SUBTITLE = os.environ.get(
-    "PROFILE_SUBTITLE",
-    "Management (Finance) @ UGM · Quant Research & Fintech Builder · Yogyakarta",
-)
-# Format: (nama_repo_asli, judul_tampilan_pendek, ticker, kategori)
-FEATURED_REPOS = [
-    ("meridian-market-intelligence", "Meridian Intel", "MRDN", "Quant Research"),
-    ("peds-terminal", "PEDS Terminal", "PEDS", "Decision Support"),
-    ("beranda-surorejo", "Portal Surorejo", "SRRJ", "Civic Transparency"),
-    ("peds-portfolio", "Devian Space", "PORT", "Portfolio Engine"),
+FULL_NAME = os.environ.get("FULL_NAME", "DEVIAN WAHYU")
+HANDLE_TAG = os.environ.get("HANDLE_TAG", "PEDS")
+LOCATION_LABEL = os.environ.get("LOCATION_LABEL", "YOGYAKARTA, ID · UTC+7")
+SUBTITLE_1 = "Management (Finance) @ UGM '27  /  Quant Research & Fintech Builder"
+SUBTITLE_2 = "Intern @ Mandiri Sekuritas  ·  Market Analyst @ Traders Family"
+DOMAIN_FOOTER = "DEVIANWAHYU.SPACE"
+
+# Format: (nama_repo_asli, ticker, judul_tampilan, domain, status)
+LEDGER_REPOS = [
+    ("meridian-market-intelligence", "MRDN", "Meridian Market Intelligence", "Quant & Macro", "ACTIVE"),
+    ("peds-terminal", "PEDS", "PEDS Terminal DSS", "Decision Support", "SHIPPED"),
+    ("beranda-surorejo", "SRRJ", "Portal Desa Surorejo", "Civic APBDes", "LIVE"),
+    ("peds-portfolio", "PORT", "Devian Portfolio Engine", "Web Showcase", "LIVE"),
+    ("peds-final", "FINL", "Peds Final Build", "Core App", "SHIPPED"),
+]
+
+FOCUS_ROWS = [
+    ("MARKET DESK", "FX · Gold · Crypto · IHSG · US100"),
+    ("QUANT & ML", "Python · Notebooks · Backtesting"),
+    ("WEB STACK", "Next.js · TypeScript · SQL"),
+    ("AFFILIATION", "FEB UGM '27 · Mandiri Sekuritas"),
 ]
 
 # ==========================================================
-# PALET WARNA: QUANT TERMINAL x EDITORIAL NEO-BENTO
+# 3 PILIHAN TEMA VISUAL
 # ==========================================================
-BG = "#09090B"
-SURFACE = "#111114"
-SURFACE_2 = "#18181B"
-BORDER = "#27272A"
-TEXT_MAIN = "#F4F4F5"
-TEXT_MUTED = "#A1A1AA"
+THEMES: dict[str, dict[str, Any]] = {
+    "dossier": {
+        "bg": "#0A0B0D",
+        "surface": "#121418",
+        "surface_alt": "#1A1D24",
+        "border": "#2A2E37",
+        "text": "#F5F3EE",
+        "muted": "#9CA3AF",
+        "contrast_bg": "#F3F0E8",
+        "contrast_text": "#0A0B0D",
+        "contrast_muted": "#4B5563",
+        "accent_1": "#D2FF00",  # Acid Lime
+        "accent_1_ink": "#0A0B0D",
+        "accent_2": "#FF5500",  # Signal Orange
+        "accent_2_ink": "#F5F3EE",
+        "accent_3": "#38BDF8",
+        "heat": ["#181B22", "#354408", "#658400", "#9BC600", "#D2FF00"],
+        "status_live": "#D2FF00",
+        "status_live_ink": "#0A0B0D",
+        "status_ship": "#F3F0E8",
+        "status_ship_ink": "#0A0B0D",
+        "status_active": "#FF5500",
+        "status_active_ink": "#FFFFFF",
+    },
+    "noir": {
+        "bg": "#050608",
+        "surface": "#0E1014",
+        "surface_alt": "#161920",
+        "border": "#232833",
+        "text": "#FAFAFA",
+        "muted": "#8B93A4",
+        "contrast_bg": "#11151C",
+        "contrast_text": "#FAFAFA",
+        "contrast_muted": "#8B93A4",
+        "accent_1": "#38BDF8",  # Ice Cyan
+        "accent_1_ink": "#050608",
+        "accent_2": "#10B981",  # Institutional Emerald
+        "accent_2_ink": "#050608",
+        "accent_3": "#A78BFA",
+        "heat": ["#141820", "#0C2D3D", "#0E5778", "#1F8EC0", "#38BDF8"],
+        "status_live": "#10B981",
+        "status_live_ink": "#050608",
+        "status_ship": "#232833",
+        "status_ship_ink": "#FAFAFA",
+        "status_active": "#38BDF8",
+        "status_active_ink": "#050608",
+    },
+    "paper": {
+        "bg": "#F7F5EE",
+        "surface": "#ECE8DD",
+        "surface_alt": "#E1DCD0",
+        "border": "#18191D",
+        "text": "#121316",
+        "muted": "#4B505A",
+        "contrast_bg": "#121316",
+        "contrast_text": "#F7F5EE",
+        "contrast_muted": "#A1A7B3",
+        "accent_1": "#1D4ED8",  # Swiss Cobalt
+        "accent_1_ink": "#FFFFFF",
+        "accent_2": "#EA580C",  # Editorial Vermilion
+        "accent_2_ink": "#FFFFFF",
+        "accent_3": "#0F766E",
+        "heat": ["#E2DDD0", "#BFDBFE", "#60A5FA", "#2563EB", "#1E3A8A"],
+        "status_live": "#1D4ED8",
+        "status_live_ink": "#FFFFFF",
+        "status_ship": "#121316",
+        "status_ship_ink": "#F7F5EE",
+        "status_active": "#EA580C",
+        "status_active_ink": "#FFFFFF",
+    },
+}
 
-EMERALD = "#00E599"
-CORAL = "#FF5C77"
-VIOLET = "#A08BFF"
-GOLD = "#FFB800"
-COBALT = "#3B82F6"
-INK = "#09090B"
-
-FONT_SANS = "'Inter', 'Segoe UI', 'Helvetica Neue', system-ui, -apple-system, sans-serif"
+FONT_SANS = "'Inter', 'Helvetica Neue', 'Segoe UI', system-ui, -apple-system, sans-serif"
 FONT_MONO = "'JetBrains Mono', 'SF Mono', 'DejaVu Sans Mono', Menlo, ui-monospace, monospace"
 
-MONTH_LABELS = ["J", "F", "M", "A", "M", "J", "J", "A", "S", "O", "N", "D"]
 MONTH_NAMES = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
 DAY_NAMES = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"]
 DAY_FULL = ["Mondays", "Tuesdays", "Wednesdays", "Thursdays", "Fridays", "Saturdays", "Sundays"]
 
 LANG_FALLBACK_COLORS = {
     "TypeScript": "#3178C6",
-    "JavaScript": "#F7DF1E",
-    "Python": "#00E599",
-    "HTML": "#FF6B4A",
-    "CSS": "#A08BFF",
-    "SQL": "#FFB800",
-    "Jupyter Notebook": "#FF8C42",
-    "Shell": "#4ADE80",
+    "JavaScript": "#EAB308",
+    "Jupyter Notebook": "#EA580C",
+    "Python": "#10B981",
+    "CSS": "#8B5CF6",
+    "HTML": "#EF4444",
+    "SQL": "#F59E0B",
+    "Shell": "#22C55E",
 }
 
 QUERY = """
@@ -124,6 +198,11 @@ query($login: String!, $from: DateTime!, $to: DateTime!) {
 """
 
 
+def get_theme(name: str | None = None) -> dict[str, Any]:
+    key = (name or THEME_NAME).strip().lower()
+    return THEMES.get(key, THEMES["dossier"])
+
+
 def fetch_github_data() -> dict[str, Any]:
     if not GITHUB_TOKEN:
         raise RuntimeError("GITHUB_TOKEN belum diset di environment variable.")
@@ -143,7 +222,7 @@ def fetch_github_data() -> dict[str, Any]:
         headers={
             "Authorization": f"Bearer {GITHUB_TOKEN}",
             "Content-Type": "application/json",
-            "User-Agent": f"{USERNAME}-wrapped-generator",
+            "User-Agent": f"{USERNAME}-dossier-generator",
         },
         method="POST",
     )
@@ -162,6 +241,7 @@ def fetch_github_data() -> dict[str, Any]:
 def compute_metrics(user: dict[str, Any]) -> dict[str, Any]:
     calendar = user["contributionsCollection"]["contributionCalendar"]
     total_contributions = int(calendar["totalContributions"])
+    restricted = int(user["contributionsCollection"].get("restrictedContributionsCount", 0))
 
     day_map: dict[dt.date, int] = {}
     for week in calendar["weeks"]:
@@ -257,7 +337,7 @@ def compute_metrics(user: dict[str, Any]) -> dict[str, Any]:
                 {
                     "name": "Other",
                     "pct": round(other_bytes * 100 / total_lang_bytes, 1),
-                    "color": "#52525B",
+                    "color": "#6B7280",
                 }
             )
 
@@ -267,6 +347,8 @@ def compute_metrics(user: dict[str, Any]) -> dict[str, Any]:
 
     return {
         "total": total_contributions,
+        "restricted": restricted,
+        "day_map": day_map,
         "monthly": monthly,
         "active_days": active_days,
         "longest_streak": longest_streak,
@@ -290,8 +372,9 @@ def esc(text: Any) -> str:
     return html.escape(str(text), quote=True)
 
 
-def render_hero(m: dict[str, Any]) -> str:
-    w, h = 900, 316
+def render_hero(m: dict[str, Any], theme_name: str | None = None) -> str:
+    t = get_theme(theme_name)
+    w, h = 900, 304
     monthly = m["monthly"]
     cum = []
     acc = 0
@@ -300,217 +383,201 @@ def render_hero(m: dict[str, Any]) -> str:
         cum.append(acc)
     max_cum = max(cum) or 1
 
-    cx0, cy0, cw, ch = 534, 96, 308, 124
-    points = []
-    candles = []
-    max_m = max(monthly) or 1
+    # Sparkline inside right contrast box (x: 618..848, y: 158..208)
+    sx0, sy0, sw, sh = 618, 158, 230, 50
+    pts = []
     for i in range(12):
-        px = cx0 + (i * cw / 11)
-        py = cy0 + ch - (cum[i] / max_cum) * (ch - 14)
-        points.append((px, py))
+        px = sx0 + i * sw / 11
+        py = sy0 + sh - (cum[i] / max_cum) * (sh - 6)
+        pts.append((px, py))
+    line_d = " ".join(f"{'M' if i == 0 else 'L'} {px:.1f} {py:.1f}" for i, (px, py) in enumerate(pts))
+    area_d = f"{line_d} L {pts[-1][0]:.1f} {sy0 + sh:.1f} L {pts[0][0]:.1f} {sy0 + sh:.1f} Z"
+    spark_col = t["accent_2"] if (theme_name or THEME_NAME) in ("dossier", "paper") else t["accent_1"]
 
-        bar_h = max(3.0, (monthly[i] / max_m) * 44)
-        bx = px - 5
-        by = cy0 + ch - bar_h
-        bcol = EMERALD if i == m["best_month_idx"] and monthly[i] > 0 else "#27272A"
-        candles.append(
-            f'<rect x="{bx:.1f}" y="{by:.1f}" width="10" height="{bar_h:.1f}" rx="2" fill="{bcol}" opacity="0.9"/>'
-        )
+    scope_label = "PUBLIC + PRIVATE" if m["restricted"] > 0 else "PUBLIC GRAPH"
+    issue_str = f"VOL. 02 · FY{YEAR}"
 
-    line_d = " ".join(
-        f"{'M' if i == 0 else 'L'} {px:.1f} {py:.1f}" for i, (px, py) in enumerate(points)
-    )
-    area_d = f"{line_d} L {points[-1][0]:.1f} {cy0 + ch:.1f} L {points[0][0]:.1f} {cy0 + ch:.1f} Z"
-    last_x, last_y = points[-1]
-
-    lead_lang = m["top_langs"][0]["name"] if m["top_langs"] else "TS"
-    ticker_text = (
-        f"● {YEAR} OUTPUT: {m['total']:,}   |   "
-        f"ACTIVE: {m['active_days']}D   |   "
-        f"STREAK: {m['longest_streak']}D   |   "
-        f"STACK: {esc(lead_lang).upper()}   |   "
-        f"REPOS: {m['public_repos']}   |   "
-        f"PEAK: {m['best_month_name'].upper()} ({m['best_month_val']})   |   "
-        f"DEVIANWAHYU.SPACE"
-    )
-
-    month_labels_svg = "".join(
-        f'<text x="{cx0 + i * cw / 11:.1f}" y="{cy0 + ch + 18}" text-anchor="middle" font-family="{FONT_MONO}" font-size="9.5" fill="{TEXT_MUTED}">{MONTH_LABELS[i]}</text>'
-        for i in range(12)
-    )
-
-    # Escape subtitle safely (handles raw "&" if user passes via env var)
-    clean_subtitle = esc(SUBTITLE.replace("&amp;", "&"))
-
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-label="{esc(DISPLAY_NAME)} {YEAR} Quant Wrapped Hero">
-  <defs>
-    <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#0D0D12"/>
-      <stop offset="60%" stop-color="#09090B"/>
-      <stop offset="100%" stop-color="#071912"/>
-    </linearGradient>
-    <linearGradient id="curveFill" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="{EMERALD}" stop-opacity="0.34"/>
-      <stop offset="100%" stop-color="{EMERALD}" stop-opacity="0.0"/>
-    </linearGradient>
-    <pattern id="gridDots" width="24" height="24" patternUnits="userSpaceOnUse">
-      <circle cx="1.5" cy="1.5" r="1" fill="#27272A" opacity="0.55"/>
-    </pattern>
-    <clipPath id="bottomRound">
-      <rect x="1" y="1" width="{w - 2}" height="{h - 2}" rx="20"/>
-    </clipPath>
-  </defs>
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-label="{esc(FULL_NAME)} Dossier Hero">
   <style>
-    .pulse {{ animation: pulseDot 2.2s ease-in-out infinite; transform-origin: {last_x:.1f}px {last_y:.1f}px; }}
-    .liveBlink {{ animation: blinkLive 1.8s ease-in-out infinite; }}
-    @keyframes pulseDot {{
-      0%, 100% {{ transform: scale(1); opacity: 0.7; }}
-      50% {{ transform: scale(2.1); opacity: 0; }}
-    }}
-    @keyframes blinkLive {{
-      0%, 100% {{ opacity: 1; }}
-      50% {{ opacity: 0.35; }}
-    }}
-    @media (prefers-reduced-motion: reduce) {{
-      .pulse, .liveBlink {{ animation: none; }}
-    }}
+    .liveDot {{ animation: pulse 2s ease-in-out infinite; }}
+    @keyframes pulse {{ 0%, 100% {{ opacity: 1; }} 50% {{ opacity: 0.3; }} }}
+    @media (prefers-reduced-motion: reduce) {{ .liveDot {{ animation: none; }} }}
   </style>
 
-  <g clip-path="url(#bottomRound)">
-    <rect x="0" y="0" width="{w}" height="{h}" fill="url(#bgGrad)"/>
-    <rect x="0" y="42" width="{w}" height="{h - 84}" fill="url(#gridDots)" opacity="0.7"/>
+  <!-- Outer Editorial Frame -->
+  <rect x="0.75" y="0.75" width="{w - 1.5}" height="{h - 1.5}" rx="8" fill="{t['bg']}" stroke="{t['border']}" stroke-width="1.5"/>
 
-    <!-- Terminal Chrome Bar -->
-    <rect x="0" y="0" width="{w}" height="41" fill="#111116"/>
-    <line x1="0" y1="41" x2="{w}" y2="41" stroke="{BORDER}" stroke-width="1"/>
-    <circle cx="24" cy="21" r="5" fill="#FF5F56"/>
-    <circle cx="42" cy="21" r="5" fill="#FFBD2E"/>
-    <circle cx="60" cy="21" r="5" fill="#27C93F"/>
-    <text x="82" y="25" font-family="{FONT_MONO}" font-size="11.5" fill="{TEXT_MUTED}">{esc(USERNAME)} / wrapped-{YEAR}.terminal</text>
+  <!-- Top Masthead Rule Bar -->
+  <line x1="0" y1="36" x2="{w}" y2="36" stroke="{t['border']}" stroke-width="1"/>
+  <circle cx="24" cy="18" r="3.5" fill="{t['accent_1']}" class="liveDot"/>
+  <text x="36" y="22" font-family="{FONT_MONO}" font-size="10" font-weight="700" letter-spacing="1.2" fill="{t['text']}">{esc(issue_str)}</text>
+  <line x1="172" y1="0" x2="172" y2="36" stroke="{t['border']}" stroke-width="1"/>
+  <text x="188" y="22" font-family="{FONT_MONO}" font-size="10" letter-spacing="1" fill="{t['muted']}">@{esc(USERNAME).upper()}</text>
+  <line x1="400" y1="0" x2="400" y2="36" stroke="{t['border']}" stroke-width="1"/>
+  <text x="416" y="22" font-family="{FONT_MONO}" font-size="10" letter-spacing="1" fill="{t['muted']}">{esc(LOCATION_LABEL)}</text>
+  <text x="{w - 22}" y="22" text-anchor="end" font-family="{FONT_MONO}" font-size="10" font-weight="700" letter-spacing="1" fill="{t['accent_1']}">LIVE SYNC · {esc(scope_label)}</text>
 
-    <!-- Live Sync Pill -->
-    <rect x="{w - 154}" y="10" width="132" height="22" rx="11" fill="#0A291D" stroke="{EMERALD}" stroke-opacity="0.45" stroke-width="1"/>
-    <circle cx="{w - 138}" cy="21" r="3.5" fill="{EMERALD}" class="liveBlink"/>
-    <text x="{w - 127}" y="25" font-family="{FONT_MONO}" font-size="10.2" font-weight="600" fill="{EMERALD}">AUTO-SYNCED</text>
+  <!-- Vertical Split Divider -->
+  <line x1="590" y1="36" x2="590" y2="262" stroke="{t['border']}" stroke-width="1"/>
 
-    <!-- Left Headline Block -->
-    <text x="38" y="88" font-family="{FONT_MONO}" font-size="11" font-weight="600" letter-spacing="1.4" fill="{GOLD}">QUANT BUILDER REPORT · @{esc(USERNAME).upper()}</text>
-    <text x="36" y="142" font-family="{FONT_SANS}" font-size="50" font-weight="800" letter-spacing="-1.5" fill="{TEXT_MAIN}">{esc(DISPLAY_NAME + ("'" if DISPLAY_NAME.endswith(("s", "S")) else "'s"))} {YEAR}</text>
-    <text x="36" y="190" font-family="{FONT_SANS}" font-size="44" font-weight="800" letter-spacing="-1.4" fill="{EMERALD}">Code Wrapped<tspan fill="{GOLD}">.</tspan></text>
-    <text x="38" y="220" font-family="{FONT_SANS}" font-size="11.8" fill="{TEXT_MUTED}">{clean_subtitle}</text>
+  <!-- Left Editorial Display Title -->
+  <text x="34" y="74" font-family="{FONT_MONO}" font-size="10.5" font-weight="700" letter-spacing="1.6" fill="{t['accent_2']}">// QUANT RESEARCH &amp; BUILDER DOSSIER</text>
+  <text x="32" y="132" font-family="{FONT_SANS}" font-size="56" font-weight="900" letter-spacing="-2.4" fill="{t['text']}">{esc(FULL_NAME)}</text>
 
-    <!-- Tag Chips -->
-    <rect x="38" y="236" width="98" height="22" rx="6" fill="{SURFACE_2}" stroke="{BORDER}"/>
-    <text x="87" y="251" text-anchor="middle" font-family="{FONT_MONO}" font-size="9.8" fill="{TEXT_MAIN}">FEB UGM &#39;27</text>
-    <rect x="144" y="236" width="128" height="22" rx="6" fill="{SURFACE_2}" stroke="{BORDER}"/>
-    <text x="208" y="251" text-anchor="middle" font-family="{FONT_MONO}" font-size="9.8" fill="{TEXT_MAIN}">MULTI-ASSET LAB</text>
-    <rect x="280" y="236" width="122" height="22" rx="6" fill="{SURFACE_2}" stroke="{BORDER}"/>
-    <text x="341" y="251" text-anchor="middle" font-family="{FONT_MONO}" font-size="9.8" fill="{EMERALD}">{m['public_repos']} PUBLIC REPOS</text>
+  <!-- Offset Stamp Badge -->
+  <rect x="34" y="148" width="112" height="32" rx="3" fill="{t['accent_1']}"/>
+  <text x="90" y="170" text-anchor="middle" font-family="{FONT_MONO}" font-size="14" font-weight="800" letter-spacing="1.5" fill="{t['accent_1_ink']}">@{esc(HANDLE_TAG)}</text>
+  <text x="160" y="170" font-family="{FONT_SANS}" font-size="24" font-weight="700" letter-spacing="-0.6" fill="{t['text']}">Code &amp; Markets<tspan fill="{t['accent_2']}">.</tspan></text>
 
-    <!-- Right Equity Curve Card -->
-    <rect x="514" y="60" width="350" height="198" rx="14" fill="{SURFACE}" fill-opacity="0.95" stroke="{BORDER}" stroke-width="1"/>
-    <text x="534" y="83" font-family="{FONT_MONO}" font-size="10.2" font-weight="600" letter-spacing="0.9" fill="{TEXT_MUTED}">CUMULATIVE OUTPUT ({YEAR})</text>
-    <text x="844" y="83" text-anchor="end" font-family="{FONT_MONO}" font-size="11" font-weight="700" fill="{EMERALD}">▲ {m['total']:,}</text>
+  <text x="34" y="212" font-family="{FONT_SANS}" font-size="13" font-weight="600" fill="{t['text']}" opacity="0.92">{esc(SUBTITLE_1)}</text>
+  <text x="34" y="233" font-family="{FONT_SANS}" font-size="12" fill="{t['muted']}">{esc(SUBTITLE_2)}</text>
 
-    <line x1="{cx0}" y1="{cy0 + 24}" x2="{cx0 + cw}" y2="{cy0 + 24}" stroke="{BORDER}" stroke-dasharray="3,4"/>
-    <line x1="{cx0}" y1="{cy0 + 64}" x2="{cx0 + cw}" y2="{cy0 + 64}" stroke="{BORDER}" stroke-dasharray="3,4"/>
-    <line x1="{cx0}" y1="{cy0 + 104}" x2="{cx0 + cw}" y2="{cy0 + 104}" stroke="{BORDER}" stroke-dasharray="3,4"/>
+  <!-- Right Contrast Stat Block -->
+  <rect x="606" y="52" width="276" height="194" rx="5" fill="{t['contrast_bg']}" stroke="{t['border']}" stroke-width="1"/>
+  <text x="622" y="76" font-family="{FONT_MONO}" font-size="9.8" font-weight="700" letter-spacing="1.2" fill="{t['contrast_muted']}">FY{YEAR} CONTRIBUTIONS</text>
+  <text x="866" y="76" text-anchor="end" font-family="{FONT_MONO}" font-size="9.8" font-weight="700" fill="{spark_col}">▲ {m['active_days']}D</text>
+  <text x="620" y="138" font-family="{FONT_SANS}" font-size="64" font-weight="900" letter-spacing="-2.8" fill="{t['contrast_text']}">{m['total']:,}</text>
 
-    {"".join(candles)}
-    <path d="{area_d}" fill="url(#curveFill)"/>
-    <path d="{line_d}" fill="none" stroke="{EMERALD}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Mini Cumulative Curve -->
+  <line x1="{sx0}" y1="{sy0 + sh}" x2="{sx0 + sw}" y2="{sy0 + sh}" stroke="{t['contrast_muted']}" stroke-opacity="0.35" stroke-width="1"/>
+  <path d="{area_d}" fill="{spark_col}" fill-opacity="0.14"/>
+  <path d="{line_d}" fill="none" stroke="{spark_col}" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="{pts[-1][0]:.1f}" cy="{pts[-1][1]:.1f}" r="3.5" fill="{spark_col}"/>
 
-    <circle cx="{last_x:.1f}" cy="{last_y:.1f}" r="5.5" fill="{EMERALD}" class="pulse"/>
-    <circle cx="{last_x:.1f}" cy="{last_y:.1f}" r="4.5" fill="{EMERALD}" stroke="{SURFACE}" stroke-width="2"/>
+  <line x1="606" y1="220" x2="882" y2="220" stroke="{t['contrast_muted']}" stroke-opacity="0.25" stroke-width="1"/>
+  <text x="622" y="237" font-family="{FONT_MONO}" font-size="9.5" font-weight="700" fill="{t['contrast_muted']}">{m['public_repos']} PUBLIC REPOS</text>
+  <text x="866" y="237" text-anchor="end" font-family="{FONT_MONO}" font-size="9.5" font-weight="700" fill="{t['contrast_text']}">PEAK: {esc(m['best_month_name']).upper()}</text>
 
-    {month_labels_svg}
-
-    <!-- Bottom Ticker Strip -->
-    <line x1="0" y1="{h - 42}" x2="{w}" y2="{h - 42}" stroke="{BORDER}" stroke-width="1"/>
-    <rect x="0" y="{h - 41}" width="{w}" height="41" fill="#0D0D11"/>
-    <text x="{w / 2:.0f}" y="{h - 17}" text-anchor="middle" font-family="{FONT_MONO}" font-size="10" font-weight="600" letter-spacing="0.5" fill="{TEXT_MUTED}">{ticker_text}</text>
-  </g>
-  <rect x="1" y="1" width="{w - 2}" height="{h - 2}" rx="20" fill="none" stroke="{BORDER}" stroke-width="1.5"/>
+  <!-- Bottom Index Strip -->
+  <line x1="0" y1="262" x2="{w}" y2="262" stroke="{t['border']}" stroke-width="1"/>
+  <text x="34" y="287" font-family="{FONT_MONO}" font-size="10" font-weight="600" letter-spacing="0.8" fill="{t['muted']}">01 // EQUITY RESEARCH   ·   02 // QUANT &amp; ML   ·   03 // FINTECH BUILDS   ·   04 // CIVIC TECH</text>
+  <text x="{w - 22}" y="287" text-anchor="end" font-family="{FONT_MONO}" font-size="10" font-weight="700" letter-spacing="1" fill="{t['text']}">{esc(DOMAIN_FOOTER)}</text>
 </svg>"""
 
 
-def render_stats_grid(m: dict[str, Any]) -> str:
-    w, h = 900, 392
-    monthly = m["monthly"]
-    max_m = max(monthly) or 1
+def render_dossier_grid(m: dict[str, Any], theme_name: str | None = None) -> str:
+    t = get_theme(theme_name)
+    w, h = 900, 336
 
-    bars_svg = []
-    bar_area_x = 34
-    bar_area_w = 492
-    bar_base_y = 192
-    bar_max_h = 62
-    slot_w = bar_area_w / 12
-    for i, val in enumerate(monthly):
-        bh = max(4.0, (val / max_m) * bar_max_h) if val > 0 else 4.0
-        bx = bar_area_x + i * slot_w + 5
-        bw = slot_w - 10
-        by = bar_base_y - bh
-        is_peak = i == m["best_month_idx"] and val > 0
-        fill = INK if is_peak else "#047857"
-        opacity = "1" if is_peak else "0.4"
-        bars_svg.append(
-            f'<rect x="{bx:.1f}" y="{by:.1f}" width="{bw:.1f}" height="{bh:.1f}" rx="4" fill="{fill}" opacity="{opacity}"/>'
-        )
-        bars_svg.append(
-            f'<text x="{bx + bw / 2:.1f}" y="{bar_base_y + 16}" text-anchor="middle" font-family="{FONT_MONO}" font-size="10.5" font-weight="{700 if is_peak else 500}" fill="{INK}">{MONTH_LABELS[i]}</text>'
-        )
+    # Left heatmap frame: x=0..566, y=0..336
+    # True 53-week x 7-day dot matrix for YEAR
+    day_map: dict[dt.date, int] = m["day_map"]
+    jan1 = dt.date(YEAR, 1, 1)
+    # Start grid on Sunday (or Monday) before jan1 so rows = Mon..Sun
+    start = jan1 - dt.timedelta(days=jan1.weekday())
+    end = dt.date(YEAR, 12, 31)
+    max_cnt = max(day_map.values()) if day_map else 1
+    max_cnt = max(max_cnt, 1)
 
-    total_str = f"{m['total']:,}"
-    note_x = min(385, 52 + len(total_str) * 52)
+    cell = 7.4
+    gap = 2.0
+    hx0 = 32
+    hy0 = 88
+    rects = []
+    month_x_positions: dict[int, float] = {}
+    cur = start
+    col = 0
+    while cur <= end:
+        for row in range(7):
+            if cur.year == YEAR:
+                if cur.day == 1 and cur.month not in month_x_positions:
+                    month_x_positions[cur.month] = hx0 + col * (cell + gap)
+                cnt = day_map.get(cur, 0)
+                if cnt == 0:
+                    lvl = 0
+                elif cnt <= max(1, max_cnt * 0.2):
+                    lvl = 1
+                elif cnt <= max(2, max_cnt * 0.45):
+                    lvl = 2
+                elif cnt <= max(4, max_cnt * 0.72):
+                    lvl = 3
+                else:
+                    lvl = 4
+                rx = hx0 + col * (cell + gap)
+                ry = hy0 + row * (cell + gap)
+                rects.append(
+                    f'<rect x="{rx:.1f}" y="{ry:.1f}" width="{cell:.1f}" height="{cell:.1f}" rx="1.6" fill="{t["heat"][lvl]}"/>'
+                )
+            cur += dt.timedelta(days=1)
+        col += 1
 
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-label="{YEAR} Contribution Metrics Grid">
-  <!-- TILE 1: TOTAL CONTRIBUTIONS -->
-  <rect x="0" y="0" width="560" height="222" rx="22" fill="{EMERALD}"/>
-  <text x="34" y="38" font-family="{FONT_MONO}" font-size="11.5" font-weight="700" letter-spacing="1.4" fill="{INK}" opacity="0.82">CONTRIBUTIONS · {YEAR}</text>
-  <rect x="404" y="21" width="126" height="24" rx="12" fill="{INK}" fill-opacity="0.12"/>
-  <text x="467" y="37" text-anchor="middle" font-family="{FONT_MONO}" font-size="10" font-weight="700" fill="{INK}">{m['active_days']} ACTIVE DAYS</text>
-  <text x="32" y="112" font-family="{FONT_SANS}" font-size="76" font-weight="800" letter-spacing="-3" fill="{INK}">{total_str}</text>
-  <text x="{note_x}" y="94" font-family="{FONT_MONO}" font-size="11.5" font-weight="600" fill="{INK}" opacity="0.72">total commits, PRs</text>
-  <text x="{note_x}" y="110" font-family="{FONT_MONO}" font-size="11.5" font-weight="600" fill="{INK}" opacity="0.72">&amp; GitHub actions</text>
-  {"".join(bars_svg)}
+    month_labels_svg = "".join(
+        f'<text x="{mx:.1f}" y="{hy0 - 8}" font-family="{FONT_MONO}" font-size="8.5" font-weight="600" fill="{t["muted"]}">{MONTH_NAMES[mo - 1].upper()}</text>'
+        for mo, mx in sorted(month_x_positions.items())
+    )
 
-  <!-- TILE 2: LONGEST STREAK -->
-  <rect x="576" y="0" width="324" height="222" rx="22" fill="{CORAL}"/>
-  <text x="608" y="38" font-family="{FONT_MONO}" font-size="11.5" font-weight="700" letter-spacing="1.4" fill="{INK}" opacity="0.82">LONGEST STREAK</text>
-  <path d="M852 24 c4 6 10 10 10 18 a10 10 0 1 1 -20 0 c0 -5 3 -9 6 -12 c0 4 2 6 4 6 c1 -4 1 -8 0 -12 z" fill="{INK}" fill-opacity="0.2"/>
-  <text x="606" y="126" font-family="{FONT_SANS}" font-size="82" font-weight="800" letter-spacing="-3" fill="{INK}">{m['longest_streak']}</text>
-  <text x="608" y="158" font-family="{FONT_SANS}" font-size="19" font-weight="700" fill="{INK}">{"day" if m['longest_streak'] == 1 else "days"} in a row</text>
-  <rect x="608" y="176" width="218" height="26" rx="8" fill="{INK}" fill-opacity="0.12"/>
-  <text x="717" y="193" text-anchor="middle" font-family="{FONT_MONO}" font-size="10.5" font-weight="700" fill="{INK}">CURRENT STREAK: {m['current_streak']} {"DAY" if m['current_streak'] == 1 else "DAYS"}</text>
+    legend_swatches = "".join(
+        f'<rect x="{446 + idx * 12}" y="29" width="9" height="9" rx="1.5" fill="{col_hex}"/>'
+        for idx, col_hex in enumerate(t["heat"])
+    )
 
-  <!-- TILE 3: PEAK MONTH -->
-  <rect x="0" y="238" width="289" height="154" rx="22" fill="{VIOLET}"/>
-  <text x="28" y="272" font-family="{FONT_MONO}" font-size="11" font-weight="700" letter-spacing="1.4" fill="{INK}" opacity="0.78">PEAK MONTH</text>
-  <text x="26" y="336" font-family="{FONT_SANS}" font-size="58" font-weight="800" letter-spacing="-2" fill="{INK}">{esc(m['best_month_name'])}</text>
-  <text x="28" y="366" font-family="{FONT_MONO}" font-size="11" font-weight="700" fill="{INK}" opacity="0.76">{m['best_month_val']} CONTRIBUTIONS</text>
+    streak_unit = "DAY" if m["longest_streak"] == 1 else "DAYS"
+    curr_unit = "DAY" if m["current_streak"] == 1 else "DAYS"
 
-  <!-- TILE 4: PEAK DAY -->
-  <rect x="305" y="238" width="289" height="154" rx="22" fill="{GOLD}"/>
-  <text x="333" y="272" font-family="{FONT_MONO}" font-size="11" font-weight="700" letter-spacing="1.4" fill="{INK}" opacity="0.78">PEAK DAY</text>
-  <text x="331" y="336" font-family="{FONT_SANS}" font-size="58" font-weight="800" letter-spacing="-2" fill="{INK}">{esc(m['best_day_name'])}</text>
-  <text x="333" y="366" font-family="{FONT_MONO}" font-size="11" font-weight="700" fill="{INK}" opacity="0.76">{m['best_day_val']} ON {esc(m['best_day_full']).upper()}</text>
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-label="FY{YEAR} Contribution Heatmap and KPI Strips">
+  <!-- LEFT PANEL: TRUE HEATMAP MATRIX -->
+  <rect x="0.75" y="0.75" width="564.5" height="{h - 1.5}" rx="8" fill="{t['surface']}" stroke="{t['border']}" stroke-width="1.5"/>
+  <text x="26" y="38" font-family="{FONT_MONO}" font-size="10.5" font-weight="700" letter-spacing="1.2" fill="{t['text']}">01 // COMMIT HEATMAP · {YEAR}</text>
+  <text x="438" y="37" text-anchor="end" font-family="{FONT_MONO}" font-size="8.5" fill="{t['muted']}">LESS</text>
+  {legend_swatches}
+  <text x="512" y="37" font-family="{FONT_MONO}" font-size="8.5" fill="{t['muted']}">MORE</text>
+  <line x1="0" y1="54" x2="566" y2="54" stroke="{t['border']}" stroke-width="1"/>
 
-  <!-- TILE 5: STARS EARNED -->
-  <rect x="610" y="238" width="290" height="154" rx="22" fill="{COBALT}"/>
-  <text x="638" y="272" font-family="{FONT_MONO}" font-size="11" font-weight="700" letter-spacing="1.4" fill="#FFFFFF" opacity="0.85">STARS EARNED</text>
-  <path d="M854 256 L859 270 L873 275 L859 280 L854 294 L849 280 L835 275 L849 270 Z" fill="#FFFFFF" opacity="0.92"/>
-  <text x="636" y="336" font-family="{FONT_SANS}" font-size="58" font-weight="800" letter-spacing="-2" fill="#FFFFFF">{m['total_stars']}</text>
-  <text x="638" y="366" font-family="{FONT_MONO}" font-size="11" font-weight="700" fill="#FFFFFF" opacity="0.85">ACROSS {m['public_repos']} PUBLIC REPOS</text>
+  <text x="24" y="{hy0 + 0 * (cell + gap) + 6:.1f}" text-anchor="end" font-family="{FONT_MONO}" font-size="7.5" fill="{t['muted']}">M</text>
+  <text x="24" y="{hy0 + 2 * (cell + gap) + 6:.1f}" text-anchor="end" font-family="{FONT_MONO}" font-size="7.5" fill="{t['muted']}">W</text>
+  <text x="24" y="{hy0 + 4 * (cell + gap) + 6:.1f}" text-anchor="end" font-family="{FONT_MONO}" font-size="7.5" fill="{t['muted']}">F</text>
+  {month_labels_svg}
+  {"".join(rects)}
+
+  <!-- Bottom Split Stats Inside Heatmap Card -->
+  <line x1="0" y1="184" x2="566" y2="184" stroke="{t['border']}" stroke-width="1"/>
+  <line x1="283" y1="184" x2="283" y2="{h}" stroke="{t['border']}" stroke-width="1"/>
+
+  <!-- Peak Month -->
+  <text x="26" y="216" font-family="{FONT_MONO}" font-size="9.8" font-weight="700" letter-spacing="1.2" fill="{t['muted']}">PEAK MONTH</text>
+  <text x="24" y="274" font-family="{FONT_SANS}" font-size="52" font-weight="900" letter-spacing="-2" fill="{t['text']}">{esc(m['best_month_name']).upper()}</text>
+  <rect x="26" y="292" width="144" height="22" rx="3" fill="{t['surface_alt']}" stroke="{t['border']}"/>
+  <text x="98" y="307" text-anchor="middle" font-family="{FONT_MONO}" font-size="9.5" font-weight="700" fill="{t['accent_1'] if (theme_name or THEME_NAME) != 'paper' else t['accent_1']}">{m['best_month_val']} CONTRIBUTIONS</text>
+
+  <!-- Peak Day -->
+  <text x="309" y="216" font-family="{FONT_MONO}" font-size="9.8" font-weight="700" letter-spacing="1.2" fill="{t['muted']}">PEAK DAY</text>
+  <text x="307" y="274" font-family="{FONT_SANS}" font-size="52" font-weight="900" letter-spacing="-2" fill="{t['text']}">{esc(m['best_day_name']).upper()}</text>
+  <rect x="309" y="292" width="154" height="22" rx="3" fill="{t['surface_alt']}" stroke="{t['border']}"/>
+  <text x="386" y="307" text-anchor="middle" font-family="{FONT_MONO}" font-size="9.5" font-weight="700" fill="{t['accent_2']}">{m['best_day_val']} ON {esc(m['best_day_full']).upper()}</text>
+
+  <!-- RIGHT PANEL: 3 ARCHITECTURAL KPI STRIPS -->
+  <!-- Strip 1: Longest Streak (Accent 1) -->
+  <rect x="582" y="0" width="318" height="104" rx="8" fill="{t['accent_1']}"/>
+  <text x="604" y="28" font-family="{FONT_MONO}" font-size="9.8" font-weight="700" letter-spacing="1.2" fill="{t['accent_1_ink']}" opacity="0.78">LONGEST STREAK</text>
+  <text x="878" y="28" text-anchor="end" font-family="{FONT_MONO}" font-size="9.5" font-weight="700" fill="{t['accent_1_ink']}" opacity="0.78">NOW: {m['current_streak']} {curr_unit}</text>
+  <text x="602" y="84" font-family="{FONT_SANS}" font-size="52" font-weight="900" letter-spacing="-2" fill="{t['accent_1_ink']}">{m['longest_streak']}</text>
+  <text x="878" y="80" text-anchor="end" font-family="{FONT_MONO}" font-size="11.5" font-weight="700" fill="{t['accent_1_ink']}" opacity="0.88">{streak_unit} IN A ROW</text>
+
+  <!-- Strip 2: Total Output (Contrast Paper / Dark) -->
+  <rect x="582" y="116" width="318" height="104" rx="8" fill="{t['contrast_bg']}" stroke="{t['border']}" stroke-width="1"/>
+  <text x="604" y="144" font-family="{FONT_MONO}" font-size="9.8" font-weight="700" letter-spacing="1.2" fill="{t['contrast_muted']}">ACTIVE OUTPUT</text>
+  <text x="878" y="144" text-anchor="end" font-family="{FONT_MONO}" font-size="9.5" font-weight="700" fill="{t['contrast_muted']}">{m['active_days']} DAYS</text>
+  <text x="602" y="200" font-family="{FONT_SANS}" font-size="52" font-weight="900" letter-spacing="-2" fill="{t['contrast_text']}">{m['total']:,}</text>
+  <text x="878" y="196" text-anchor="end" font-family="{FONT_MONO}" font-size="10.5" font-weight="700" fill="{t['contrast_muted']}">TOTAL ACTIONS</text>
+
+  <!-- Strip 3: Repo Footprint (Accent 2) -->
+  <rect x="582" y="232" width="318" height="104" rx="8" fill="{t['accent_2']}"/>
+  <text x="604" y="260" font-family="{FONT_MONO}" font-size="9.8" font-weight="700" letter-spacing="1.2" fill="{t['accent_2_ink']}" opacity="0.86">SHIPPED FOOTPRINT</text>
+  <text x="878" y="260" text-anchor="end" font-family="{FONT_MONO}" font-size="9.5" font-weight="700" fill="{t['accent_2_ink']}" opacity="0.86">★ {m['total_stars']} EARNED</text>
+  <text x="602" y="316" font-family="{FONT_SANS}" font-size="52" font-weight="900" letter-spacing="-2" fill="{t['accent_2_ink']}">{m['public_repos']}</text>
+  <text x="878" y="312" text-anchor="end" font-family="{FONT_MONO}" font-size="11" font-weight="700" fill="{t['accent_2_ink']}" opacity="0.9">PUBLIC REPOS</text>
 </svg>"""
 
 
-def render_top_languages(m: dict[str, Any]) -> str:
-    w, h = 900, 178
-    bar_x, bar_y, bar_w, bar_h = 34, 72, 832, 24
+def render_stack_dna(m: dict[str, Any], theme_name: str | None = None) -> str:
+    t = get_theme(theme_name)
+    w, h = 900, 214
+
+    bar_x, bar_y, bar_w, bar_h = 26, 72, 396, 18
+    langs = m["top_langs"] or [{"name": "TypeScript", "pct": 100.0, "color": "#3178C6"}]
 
     segments = []
     curr_x = bar_x
-    langs = m["top_langs"] or [{"name": "TypeScript", "pct": 100.0, "color": "#3178C6"}]
     for idx, lang in enumerate(langs):
         seg_w = (lang["pct"] / 100.0) * bar_w
         if idx == len(langs) - 1:
@@ -521,63 +588,108 @@ def render_top_languages(m: dict[str, Any]) -> str:
             )
             curr_x += seg_w
 
-    legend_items = []
-    col_w = bar_w / min(len(langs), 5)
-    for idx, lang in enumerate(langs):
-        lx = bar_x + idx * col_w
-        legend_items.append(
-            f'<circle cx="{lx + 6:.1f}" cy="126" r="5.5" fill="{lang["color"]}"/>'
-            f'<text x="{lx + 18:.1f}" y="130" font-family="{FONT_SANS}" font-size="13.5" font-weight="700" fill="{TEXT_MAIN}">{esc(lang["name"])}</text>'
-            f'<text x="{lx + 18:.1f}" y="148" font-family="{FONT_MONO}" font-size="11.5" fill="{TEXT_MUTED}">{lang["pct"]:.1f}%</text>'
+    rows_svg = []
+    for idx, lang in enumerate(langs[:5]):
+        ry = 114 + idx * 19
+        rows_svg.append(
+            f'<rect x="26" y="{ry - 8}" width="9" height="9" rx="1.5" fill="{lang["color"]}"/>'
+            f'<text x="44" y="{ry}" font-family="{FONT_SANS}" font-size="12" font-weight="700" fill="{t["text"]}">{esc(lang["name"])}</text>'
+            f'<line x1="200" y1="{ry - 4}" x2="352" y2="{ry - 4}" stroke="{t["border"]}" stroke-dasharray="2,3"/>'
+            f'<text x="422" y="{ry}" text-anchor="end" font-family="{FONT_MONO}" font-size="11.5" font-weight="700" fill="{t["text"]}">{lang["pct"]:.1f}%</text>'
         )
 
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-label="Stack Allocation and Top Languages">
+    focus_svg = []
+    for idx, (label, val) in enumerate(FOCUS_ROWS):
+        fy = 76 + idx * 34
+        focus_svg.append(
+            f'<rect x="476" y="{fy - 14}" width="112" height="22" rx="3" fill="{t["surface_alt"]}" stroke="{t["border"]}"/>'
+            f'<text x="532" y="{fy + 1}" text-anchor="middle" font-family="{FONT_MONO}" font-size="9" font-weight="700" fill="{t["accent_1"]}">{esc(label)}</text>'
+            f'<text x="602" y="{fy + 1}" font-family="{FONT_SANS}" font-size="12.5" font-weight="600" fill="{t["text"]}">{esc(val)}</text>'
+        )
+        if idx < len(FOCUS_ROWS) - 1:
+            focus_svg.append(
+                f'<line x1="476" y1="{fy + 16}" x2="874" y2="{fy + 16}" stroke="{t["border"]}" stroke-opacity="0.7" stroke-width="1"/>'
+            )
+
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-label="Codebase Allocation and Research Focus">
   <defs>
-    <clipPath id="langBarClip">
-      <rect x="{bar_x}" y="{bar_y}" width="{bar_w}" height="{bar_h}" rx="12"/>
+    <clipPath id="dnaBarClip">
+      <rect x="{bar_x}" y="{bar_y}" width="{bar_w}" height="{bar_h}" rx="3"/>
     </clipPath>
   </defs>
+  <rect x="0.75" y="0.75" width="{w - 1.5}" height="{h - 1.5}" rx="8" fill="{t['surface']}" stroke="{t['border']}" stroke-width="1.5"/>
+  <line x1="0" y1="44" x2="{w}" y2="44" stroke="{t['border']}" stroke-width="1"/>
+  <line x1="450" y1="0" x2="450" y2="{h}" stroke="{t['border']}" stroke-width="1"/>
 
-  <rect x="1" y="1" width="{w - 2}" height="{h - 2}" rx="20" fill="{SURFACE}" stroke="{BORDER}" stroke-width="1.5"/>
-  <text x="34" y="42" font-family="{FONT_MONO}" font-size="11.5" font-weight="700" letter-spacing="1.4" fill="{TEXT_MUTED}">STACK ALLOCATION · BY CODE VOLUME</text>
-  <text x="{w - 34}" y="42" text-anchor="end" font-family="{FONT_MONO}" font-size="10.5" fill="{TEXT_MUTED}">SYNCED {esc(m['updated_utc'])}</text>
+  <text x="26" y="27" font-family="{FONT_MONO}" font-size="10.2" font-weight="700" letter-spacing="1.2" fill="{t['text']}">02 // STACK ALLOCATION</text>
+  <text x="424" y="27" text-anchor="end" font-family="{FONT_MONO}" font-size="9" fill="{t['muted']}">BY CODE VOLUME</text>
 
-  <rect x="{bar_x}" y="{bar_y}" width="{bar_w}" height="{bar_h}" rx="12" fill="{SURFACE_2}"/>
-  <g clip-path="url(#langBarClip)">
+  <text x="476" y="27" font-family="{FONT_MONO}" font-size="10.2" font-weight="700" letter-spacing="1.2" fill="{t['text']}">03 // FOCUS MATRIX</text>
+  <text x="874" y="27" text-anchor="end" font-family="{FONT_MONO}" font-size="9" fill="{t['muted']}">DESK &amp; LAB</text>
+
+  <rect x="{bar_x}" y="{bar_y}" width="{bar_w}" height="{bar_h}" rx="3" fill="{t['surface_alt']}"/>
+  <g clip-path="url(#dnaBarClip)">
     {"".join(segments)}
   </g>
 
-  {"".join(legend_items)}
+  {"".join(rows_svg)}
+  {"".join(focus_svg)}
 </svg>"""
 
 
-def render_spotlight(m: dict[str, Any]) -> str:
-    w, h = 900, 152
+def render_shipped_ledger(m: dict[str, Any], theme_name: str | None = None) -> str:
+    t = get_theme(theme_name)
+    w, h = 900, 256
     repo_map = m["repo_map"]
-    gap = 14
-    card_w = (w - 3 * gap) / 4
-    accent_cycle = [EMERALD, GOLD, VIOLET, COBALT]
 
-    cards = []
-    for i, (rname, display_title, ticker, tag) in enumerate(FEATURED_REPOS):
-        cx = i * (card_w + gap)
+    rows = []
+    for idx, (rname, ticker, title, domain, status) in enumerate(LEDGER_REPOS):
+        ry = 98 + idx * 32
         info = repo_map.get(rname, {})
         lang = (info.get("primaryLanguage") or {}).get("name") or "Web"
-        lcol = (info.get("primaryLanguage") or {}).get("color") or accent_cycle[i]
+        lcol = (info.get("primaryLanguage") or {}).get("color") or t["accent_1"]
         stars = int(info.get("stargazerCount", 0))
-        cards.append(
-            f'<rect x="{cx + 0.75:.1f}" y="1" width="{card_w - 1.5:.1f}" height="{h - 2}" rx="18" fill="{SURFACE}" stroke="{BORDER}" stroke-width="1.5"/>'
-            f'<rect x="{cx + 18:.1f}" y="20" width="52" height="20" rx="5" fill="{accent_cycle[i]}" fill-opacity="0.16"/>'
-            f'<text x="{cx + 44:.1f}" y="34" text-anchor="middle" font-family="{FONT_MONO}" font-size="10" font-weight="700" fill="{accent_cycle[i]}">{esc(ticker)}</text>'
-            f'<text x="{cx + card_w - 18:.1f}" y="34" text-anchor="end" font-family="{FONT_MONO}" font-size="10.5" fill="{TEXT_MUTED}">★ {stars}</text>'
-            f'<text x="{cx + 18:.1f}" y="74" font-family="{FONT_SANS}" font-size="15.5" font-weight="700" fill="{TEXT_MAIN}">{esc(display_title)}</text>'
-            f'<text x="{cx + 18:.1f}" y="94" font-family="{FONT_MONO}" font-size="10.5" fill="{TEXT_MUTED}">{esc(tag)}</text>'
-            f'<circle cx="{cx + 23:.1f}" cy="122" r="4" fill="{lcol}"/>'
-            f'<text x="{cx + 33:.1f}" y="126" font-family="{FONT_MONO}" font-size="10.5" fill="{TEXT_MUTED}">{esc(lang)}</text>'
+
+        if status == "LIVE":
+            s_bg, s_ink = t["status_live"], t["status_live_ink"]
+        elif status == "ACTIVE":
+            s_bg, s_ink = t["status_active"], t["status_active_ink"]
+        else:
+            s_bg, s_ink = t["status_ship"], t["status_ship_ink"]
+
+        if idx > 0:
+            rows.append(
+                f'<line x1="20" y1="{ry - 21}" x2="880" y2="{ry - 21}" stroke="{t["border"]}" stroke-opacity="0.7" stroke-width="1"/>'
+            )
+
+        rows.append(
+            f'<rect x="26" y="{ry - 12}" width="54" height="19" rx="3" fill="{t["surface_alt"]}" stroke="{t["border"]}"/>'
+            f'<text x="53" y="{ry + 1}" text-anchor="middle" font-family="{FONT_MONO}" font-size="9.5" font-weight="800" fill="{t["accent_1"]}">{esc(ticker)}</text>'
+            f'<text x="98" y="{ry + 2}" font-family="{FONT_SANS}" font-size="13" font-weight="700" fill="{t["text"]}">{esc(title)}</text>'
+            f'<text x="380" y="{ry + 2}" font-family="{FONT_MONO}" font-size="10.5" fill="{t["muted"]}">{esc(domain)}</text>'
+            f'<circle cx="578" cy="{ry - 2}" r="4" fill="{lcol}"/>'
+            f'<text x="590" y="{ry + 2}" font-family="{FONT_MONO}" font-size="10.5" fill="{t["text"]}">{esc(lang)}</text>'
+            f'<text x="738" y="{ry + 2}" text-anchor="end" font-family="{FONT_MONO}" font-size="10.5" fill="{t["muted"]}">★ {stars}</text>'
+            f'<rect x="794" y="{ry - 12}" width="80" height="19" rx="3" fill="{s_bg}"/>'
+            f'<text x="834" y="{ry + 1}" text-anchor="middle" font-family="{FONT_MONO}" font-size="9" font-weight="800" letter-spacing="0.8" fill="{s_ink}">{esc(status)}</text>'
         )
 
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-label="Featured Shipped Builds">
-  {"".join(cards)}
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-label="Shipped Builds Index Ledger">
+  <rect x="0.75" y="0.75" width="{w - 1.5}" height="{h - 1.5}" rx="8" fill="{t['surface']}" stroke="{t['border']}" stroke-width="1.5"/>
+  <line x1="0" y1="42" x2="{w}" y2="42" stroke="{t['border']}" stroke-width="1"/>
+  <text x="26" y="26" font-family="{FONT_MONO}" font-size="10.2" font-weight="700" letter-spacing="1.2" fill="{t['text']}">04 // SHIPPED BUILDS LEDGER</text>
+  <text x="874" y="26" text-anchor="end" font-family="{FONT_MONO}" font-size="9" fill="{t['muted']}">SYNCED {esc(m['updated_utc'])}</text>
+
+  <!-- Column Headers -->
+  <text x="26" y="64" font-family="{FONT_MONO}" font-size="8.8" font-weight="700" letter-spacing="1" fill="{t['muted']}">TICKER</text>
+  <text x="98" y="64" font-family="{FONT_MONO}" font-size="8.8" font-weight="700" letter-spacing="1" fill="{t['muted']}">PROJECT</text>
+  <text x="380" y="64" font-family="{FONT_MONO}" font-size="8.8" font-weight="700" letter-spacing="1" fill="{t['muted']}">DOMAIN</text>
+  <text x="574" y="64" font-family="{FONT_MONO}" font-size="8.8" font-weight="700" letter-spacing="1" fill="{t['muted']}">PRIMARY STACK</text>
+  <text x="738" y="64" text-anchor="end" font-family="{FONT_MONO}" font-size="8.8" font-weight="700" letter-spacing="1" fill="{t['muted']}">STARS</text>
+  <text x="834" y="64" text-anchor="middle" font-family="{FONT_MONO}" font-size="8.8" font-weight="700" letter-spacing="1" fill="{t['muted']}">STATUS</text>
+  <line x1="0" y1="73" x2="{w}" y2="73" stroke="{t['border']}" stroke-width="1"/>
+
+  {"".join(rows)}
 </svg>"""
 
 
@@ -586,10 +698,12 @@ def main() -> None:
     user = fetch_github_data()
     metrics = compute_metrics(user)
     (OUT_DIR / "hero.svg").write_text(render_hero(metrics), encoding="utf-8")
-    (OUT_DIR / "stats-grid.svg").write_text(render_stats_grid(metrics), encoding="utf-8")
-    (OUT_DIR / "top-languages.svg").write_text(render_top_languages(metrics), encoding="utf-8")
-    (OUT_DIR / "spotlight.svg").write_text(render_spotlight(metrics), encoding="utf-8")
-    print(f"Generated 4 SVG cards in {OUT_DIR} for {USERNAME} ({metrics['total']} contributions).")
+    (OUT_DIR / "dossier-grid.svg").write_text(render_dossier_grid(metrics), encoding="utf-8")
+    (OUT_DIR / "stack-dna.svg").write_text(render_stack_dna(metrics), encoding="utf-8")
+    (OUT_DIR / "shipped-ledger.svg").write_text(render_shipped_ledger(metrics), encoding="utf-8")
+    print(
+        f"Generated 4 [{THEME_NAME}] SVG cards in {OUT_DIR} for {USERNAME} ({metrics['total']} contributions)."
+    )
 
 
 if __name__ == "__main__":
