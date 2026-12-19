@@ -1,0 +1,44 @@
+name: Update 2026 Quant Wrapped
+
+on:
+  schedule:
+    - cron: "0 0 * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "scripts/**"
+      - ".github/workflows/update-wrapped.yml"
+
+permissions:
+  contents: write
+
+jobs:
+  build-cards:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+
+      - name: Generate SVG cards
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_USER: devianwahyu137-ux
+          WRAPPED_YEAR: "2026"
+          DISPLAY_NAME: Peds
+        run: python scripts/generate_wrapped.py
+
+      - name: Commit updated SVGs
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add wrapped/cards/
+          if ! git diff --cached --quiet; then
+            git commit -m "chore: refresh 2026 wrapped svg cards"
+            git push
+          fi
