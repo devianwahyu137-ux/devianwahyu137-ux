@@ -41,7 +41,7 @@
   <rect x="582" y="116" width="318" height="104" rx="8" fill="#F3F0E8" stroke="#2A2E37" stroke-width="1"/>
   <text x="604" y="144" font-family="'JetBrains Mono', 'SF Mono', 'DejaVu Sans Mono', Menlo, ui-monospace, monospace" font-size="9.8" font-weight="700" letter-spacing="1.2" fill="#4B5563">ACTIVE OUTPUT</text>
   <text x="878" y="144" text-anchor="end" font-family="'JetBrains Mono', 'SF Mono', 'DejaVu Sans Mono', Menlo, ui-monospace, monospace" font-size="9.5" font-weight="700" fill="#4B5563">60 DAYS</text>
-  <text x="602" y="200" font-family="'Inter', 'Helvetica Neue', 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="52" font-weight="900" letter-spacing="-2" fill="#0A0B0D">376</text>
+  <text x="602" y="200" font-family="'Inter', 'Helvetica Neue', 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="52" font-weight="900" letter-spacing="-2" fill="#0A0B0D">377</text>
   <text x="878" y="196" text-anchor="end" font-family="'JetBrains Mono', 'SF Mono', 'DejaVu Sans Mono', Menlo, ui-monospace, monospace" font-size="10.5" font-weight="700" fill="#4B5563">TOTAL ACTIONS</text>
 
   <!-- Strip 3: Repo Footprint (Accent 2) -->

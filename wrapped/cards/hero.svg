@@ -37,12 +37,12 @@
   <rect x="606" y="52" width="276" height="194" rx="5" fill="#F3F0E8" stroke="#2A2E37" stroke-width="1"/>
   <text x="622" y="76" font-family="'JetBrains Mono', 'SF Mono', 'DejaVu Sans Mono', Menlo, ui-monospace, monospace" font-size="9.8" font-weight="700" letter-spacing="1.2" fill="#4B5563">FY2026 CONTRIBUTIONS</text>
   <text x="866" y="76" text-anchor="end" font-family="'JetBrains Mono', 'SF Mono', 'DejaVu Sans Mono', Menlo, ui-monospace, monospace" font-size="9.8" font-weight="700" fill="#FF5500">▲ 60D</text>
-  <text x="620" y="138" font-family="'Inter', 'Helvetica Neue', 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="64" font-weight="900" letter-spacing="-2.8" fill="#0A0B0D">376</text>
+  <text x="620" y="138" font-family="'Inter', 'Helvetica Neue', 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="64" font-weight="900" letter-spacing="-2.8" fill="#0A0B0D">377</text>
 
   <!-- Mini Cumulative Curve -->
   <line x1="618" y1="208" x2="848" y2="208" stroke="#4B5563" stroke-opacity="0.35" stroke-width="1"/>
-  <path d="M 618.0 208.0 L 638.9 208.0 L 659.8 208.0 L 680.7 207.9 L 701.6 192.9 L 722.5 187.9 L 743.5 186.1 L 764.4 182.8 L 785.3 181.4 L 806.2 180.7 L 827.1 167.4 L 848.0 164.0 L 848.0 208.0 L 618.0 208.0 Z" fill="#FF5500" fill-opacity="0.14"/>
-  <path d="M 618.0 208.0 L 638.9 208.0 L 659.8 208.0 L 680.7 207.9 L 701.6 192.9 L 722.5 187.9 L 743.5 186.1 L 764.4 182.8 L 785.3 181.4 L 806.2 180.7 L 827.1 167.4 L 848.0 164.0" fill="none" stroke="#FF5500" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 618.0 208.0 L 638.9 208.0 L 659.8 208.0 L 680.7 207.9 L 701.6 192.9 L 722.5 187.9 L 743.5 186.2 L 764.4 182.9 L 785.3 181.5 L 806.2 180.8 L 827.1 167.5 L 848.0 164.0 L 848.0 208.0 L 618.0 208.0 Z" fill="#FF5500" fill-opacity="0.14"/>
+  <path d="M 618.0 208.0 L 638.9 208.0 L 659.8 208.0 L 680.7 207.9 L 701.6 192.9 L 722.5 187.9 L 743.5 186.2 L 764.4 182.9 L 785.3 181.5 L 806.2 180.8 L 827.1 167.5 L 848.0 164.0" fill="none" stroke="#FF5500" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
   <circle cx="848.0" cy="164.0" r="3.5" fill="#FF5500"/>
 
   <line x1="606" y1="220" x2="882" y2="220" stroke="#4B5563" stroke-opacity="0.25" stroke-width="1"/>
