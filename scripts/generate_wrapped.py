@@ -1,9 +1,11 @@
 """Generate self-hosted 2026 Swiss Quant Dossier SVG cards for GitHub Profile README.
 
-Switch visual themes by setting THEME env var (or editing DEFAULT_THEME below):
-  - "dossier" : Warm Paper + Obsidian + Acid Lime + Signal Orange (Editorial Quant Desk)
-  - "noir"    : Pitch Black + Carbon + Ice Cyan + Emerald (Institutional Monochrome)
-  - "paper"   : Swiss Off-White + Ink + Cobalt + Vermilion (Print Research Monograph)
+Public edition focused on academics, projects, and research interests.
+
+Switch visual themes via the THEME env var:
+  - "dossier" : Obsidian + Warm Paper + Acid Lime + Signal Orange
+  - "noir"    : Pitch Black + Carbon + Ice Cyan + Emerald
+  - "paper"   : Swiss Off-White + Ink + Cobalt + Vermilion
 """
 from __future__ import annotations
 
@@ -26,33 +28,33 @@ OUT_DIR = Path("wrapped/cards")
 GRAPHQL_URL = "https://api.github.com/graphql"
 
 # ==========================================================
-# KONFIGURASI PROFIL (Bebas diedit kapan saja)
+# PROFILE CONFIGURATION (Public, English Only)
 # ==========================================================
 FULL_NAME = os.environ.get("FULL_NAME", "DEVIAN WAHYU")
 HANDLE_TAG = os.environ.get("HANDLE_TAG", "PEDS")
 LOCATION_LABEL = os.environ.get("LOCATION_LABEL", "YOGYAKARTA, ID · UTC+7")
-SUBTITLE_1 = "Management (Finance) @ UGM '27  /  Quant Research & Fintech Builder"
-SUBTITLE_2 = "Intern @ Mandiri Sekuritas  ·  Market Analyst @ Traders Family"
+SUBTITLE_1 = "Management (Finance) @ UGM '27  /  Quant Research & Web Engineering"
+SUBTITLE_2 = "Building market analytics, decision-support tools & civic web apps"
 DOMAIN_FOOTER = "DEVIANWAHYU.SPACE"
 
-# Format: (nama_repo_asli, ticker, judul_tampilan, domain, status)
+# Format: (repo_name, ticker, display_title, domain, status)
 LEDGER_REPOS = [
-    ("meridian-market-intelligence", "MRDN", "Meridian Market Intelligence", "Quant & Macro", "ACTIVE"),
+    ("meridian-market-intelligence", "MRDN", "Meridian Market Intelligence", "Market Analytics", "ACTIVE"),
     ("peds-terminal", "PEDS", "PEDS Terminal DSS", "Decision Support", "SHIPPED"),
-    ("beranda-surorejo", "SRRJ", "Portal Desa Surorejo", "Civic APBDes", "LIVE"),
+    ("beranda-surorejo", "SRRJ", "Portal Desa Surorejo", "Civic Transparency", "LIVE"),
     ("peds-portfolio", "PORT", "Devian Portfolio Engine", "Web Showcase", "LIVE"),
-    ("peds-final", "FINL", "Peds Final Build", "Core App", "SHIPPED"),
+    ("peds-final", "FINL", "Peds Final Build", "Web Application", "SHIPPED"),
 ]
 
 FOCUS_ROWS = [
-    ("MARKET DESK", "FX · Gold · Crypto · IHSG · US100"),
+    ("ACADEMICS", "B.Mgmt (Finance) · FEB UGM '27"),
+    ("MARKETS", "Multi-Asset · Macro · Equities"),
     ("QUANT & ML", "Python · Notebooks · Backtesting"),
-    ("WEB STACK", "Next.js · TypeScript · SQL"),
-    ("AFFILIATION", "FEB UGM '27 · Mandiri Sekuritas"),
+    ("WEB STACK", "TypeScript · JavaScript · HTML/CSS"),
 ]
 
 # ==========================================================
-# 3 PILIHAN TEMA VISUAL
+# 3 VISUAL THEMES
 # ==========================================================
 THEMES: dict[str, dict[str, Any]] = {
     "dossier": {
@@ -69,7 +71,6 @@ THEMES: dict[str, dict[str, Any]] = {
         "accent_1_ink": "#0A0B0D",
         "accent_2": "#FF5500",  # Signal Orange
         "accent_2_ink": "#F5F3EE",
-        "accent_3": "#38BDF8",
         "heat": ["#181B22", "#354408", "#658400", "#9BC600", "#D2FF00"],
         "status_live": "#D2FF00",
         "status_live_ink": "#0A0B0D",
@@ -90,9 +91,8 @@ THEMES: dict[str, dict[str, Any]] = {
         "contrast_muted": "#8B93A4",
         "accent_1": "#38BDF8",  # Ice Cyan
         "accent_1_ink": "#050608",
-        "accent_2": "#10B981",  # Institutional Emerald
+        "accent_2": "#10B981",  # Emerald
         "accent_2_ink": "#050608",
-        "accent_3": "#A78BFA",
         "heat": ["#141820", "#0C2D3D", "#0E5778", "#1F8EC0", "#38BDF8"],
         "status_live": "#10B981",
         "status_live_ink": "#050608",
@@ -113,9 +113,8 @@ THEMES: dict[str, dict[str, Any]] = {
         "contrast_muted": "#A1A7B3",
         "accent_1": "#1D4ED8",  # Swiss Cobalt
         "accent_1_ink": "#FFFFFF",
-        "accent_2": "#EA580C",  # Editorial Vermilion
+        "accent_2": "#EA580C",  # Vermilion
         "accent_2_ink": "#FFFFFF",
-        "accent_3": "#0F766E",
         "heat": ["#E2DDD0", "#BFDBFE", "#60A5FA", "#2563EB", "#1E3A8A"],
         "status_live": "#1D4ED8",
         "status_live_ink": "#FFFFFF",
@@ -205,7 +204,7 @@ def get_theme(name: str | None = None) -> dict[str, Any]:
 
 def fetch_github_data() -> dict[str, Any]:
     if not GITHUB_TOKEN:
-        raise RuntimeError("GITHUB_TOKEN belum diset di environment variable.")
+        raise RuntimeError("GITHUB_TOKEN is not set in environment variables.")
 
     from_dt = f"{YEAR}-01-01T00:00:00Z"
     to_dt = f"{YEAR}-12-31T23:59:59Z"
@@ -383,7 +382,6 @@ def render_hero(m: dict[str, Any], theme_name: str | None = None) -> str:
         cum.append(acc)
     max_cum = max(cum) or 1
 
-    # Sparkline inside right contrast box (x: 618..848, y: 158..208)
     sx0, sy0, sw, sh = 618, 158, 230, 50
     pts = []
     for i in range(12):
@@ -404,10 +402,8 @@ def render_hero(m: dict[str, Any], theme_name: str | None = None) -> str:
     @media (prefers-reduced-motion: reduce) {{ .liveDot {{ animation: none; }} }}
   </style>
 
-  <!-- Outer Editorial Frame -->
   <rect x="0.75" y="0.75" width="{w - 1.5}" height="{h - 1.5}" rx="8" fill="{t['bg']}" stroke="{t['border']}" stroke-width="1.5"/>
 
-  <!-- Top Masthead Rule Bar -->
   <line x1="0" y1="36" x2="{w}" y2="36" stroke="{t['border']}" stroke-width="1"/>
   <circle cx="24" cy="18" r="3.5" fill="{t['accent_1']}" class="liveDot"/>
   <text x="36" y="22" font-family="{FONT_MONO}" font-size="10" font-weight="700" letter-spacing="1.2" fill="{t['text']}">{esc(issue_str)}</text>
@@ -417,14 +413,11 @@ def render_hero(m: dict[str, Any], theme_name: str | None = None) -> str:
   <text x="416" y="22" font-family="{FONT_MONO}" font-size="10" letter-spacing="1" fill="{t['muted']}">{esc(LOCATION_LABEL)}</text>
   <text x="{w - 22}" y="22" text-anchor="end" font-family="{FONT_MONO}" font-size="10" font-weight="700" letter-spacing="1" fill="{t['accent_1']}">LIVE SYNC · {esc(scope_label)}</text>
 
-  <!-- Vertical Split Divider -->
   <line x1="590" y1="36" x2="590" y2="262" stroke="{t['border']}" stroke-width="1"/>
 
-  <!-- Left Editorial Display Title -->
   <text x="34" y="74" font-family="{FONT_MONO}" font-size="10.5" font-weight="700" letter-spacing="1.6" fill="{t['accent_2']}">// QUANT RESEARCH &amp; BUILDER DOSSIER</text>
   <text x="32" y="132" font-family="{FONT_SANS}" font-size="56" font-weight="900" letter-spacing="-2.4" fill="{t['text']}">{esc(FULL_NAME)}</text>
 
-  <!-- Offset Stamp Badge -->
   <rect x="34" y="148" width="112" height="32" rx="3" fill="{t['accent_1']}"/>
   <text x="90" y="170" text-anchor="middle" font-family="{FONT_MONO}" font-size="14" font-weight="800" letter-spacing="1.5" fill="{t['accent_1_ink']}">@{esc(HANDLE_TAG)}</text>
   <text x="160" y="170" font-family="{FONT_SANS}" font-size="24" font-weight="700" letter-spacing="-0.6" fill="{t['text']}">Code &amp; Markets<tspan fill="{t['accent_2']}">.</tspan></text>
@@ -432,13 +425,11 @@ def render_hero(m: dict[str, Any], theme_name: str | None = None) -> str:
   <text x="34" y="212" font-family="{FONT_SANS}" font-size="13" font-weight="600" fill="{t['text']}" opacity="0.92">{esc(SUBTITLE_1)}</text>
   <text x="34" y="233" font-family="{FONT_SANS}" font-size="12" fill="{t['muted']}">{esc(SUBTITLE_2)}</text>
 
-  <!-- Right Contrast Stat Block -->
   <rect x="606" y="52" width="276" height="194" rx="5" fill="{t['contrast_bg']}" stroke="{t['border']}" stroke-width="1"/>
   <text x="622" y="76" font-family="{FONT_MONO}" font-size="9.8" font-weight="700" letter-spacing="1.2" fill="{t['contrast_muted']}">FY{YEAR} CONTRIBUTIONS</text>
   <text x="866" y="76" text-anchor="end" font-family="{FONT_MONO}" font-size="9.8" font-weight="700" fill="{spark_col}">▲ {m['active_days']}D</text>
   <text x="620" y="138" font-family="{FONT_SANS}" font-size="64" font-weight="900" letter-spacing="-2.8" fill="{t['contrast_text']}">{m['total']:,}</text>
 
-  <!-- Mini Cumulative Curve -->
   <line x1="{sx0}" y1="{sy0 + sh}" x2="{sx0 + sw}" y2="{sy0 + sh}" stroke="{t['contrast_muted']}" stroke-opacity="0.35" stroke-width="1"/>
   <path d="{area_d}" fill="{spark_col}" fill-opacity="0.14"/>
   <path d="{line_d}" fill="none" stroke="{spark_col}" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
@@ -448,9 +439,8 @@ def render_hero(m: dict[str, Any], theme_name: str | None = None) -> str:
   <text x="622" y="237" font-family="{FONT_MONO}" font-size="9.5" font-weight="700" fill="{t['contrast_muted']}">{m['public_repos']} PUBLIC REPOS</text>
   <text x="866" y="237" text-anchor="end" font-family="{FONT_MONO}" font-size="9.5" font-weight="700" fill="{t['contrast_text']}">PEAK: {esc(m['best_month_name']).upper()}</text>
 
-  <!-- Bottom Index Strip -->
   <line x1="0" y1="262" x2="{w}" y2="262" stroke="{t['border']}" stroke-width="1"/>
-  <text x="34" y="287" font-family="{FONT_MONO}" font-size="10" font-weight="600" letter-spacing="0.8" fill="{t['muted']}">01 // EQUITY RESEARCH   ·   02 // QUANT &amp; ML   ·   03 // FINTECH BUILDS   ·   04 // CIVIC TECH</text>
+  <text x="34" y="287" font-family="{FONT_MONO}" font-size="10" font-weight="600" letter-spacing="0.8" fill="{t['muted']}">01 // MARKETS &amp; MACRO   ·   02 // QUANT &amp; ML   ·   03 // WEB SYSTEMS   ·   04 // CIVIC TECH</text>
   <text x="{w - 22}" y="287" text-anchor="end" font-family="{FONT_MONO}" font-size="10" font-weight="700" letter-spacing="1" fill="{t['text']}">{esc(DOMAIN_FOOTER)}</text>
 </svg>"""
 
@@ -459,15 +449,11 @@ def render_dossier_grid(m: dict[str, Any], theme_name: str | None = None) -> str
     t = get_theme(theme_name)
     w, h = 900, 336
 
-    # Left heatmap frame: x=0..566, y=0..336
-    # True 53-week x 7-day dot matrix for YEAR
     day_map: dict[dt.date, int] = m["day_map"]
     jan1 = dt.date(YEAR, 1, 1)
-    # Start grid on Sunday (or Monday) before jan1 so rows = Mon..Sun
     start = jan1 - dt.timedelta(days=jan1.weekday())
     end = dt.date(YEAR, 12, 31)
-    max_cnt = max(day_map.values()) if day_map else 1
-    max_cnt = max(max_cnt, 1)
+    max_cnt = max(max(day_map.values()) if day_map else 1, 1)
 
     cell = 7.4
     gap = 2.0
@@ -515,7 +501,6 @@ def render_dossier_grid(m: dict[str, Any], theme_name: str | None = None) -> str
     curr_unit = "DAY" if m["current_streak"] == 1 else "DAYS"
 
     return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-label="FY{YEAR} Contribution Heatmap and KPI Strips">
-  <!-- LEFT PANEL: TRUE HEATMAP MATRIX -->
   <rect x="0.75" y="0.75" width="564.5" height="{h - 1.5}" rx="8" fill="{t['surface']}" stroke="{t['border']}" stroke-width="1.5"/>
   <text x="26" y="38" font-family="{FONT_MONO}" font-size="10.5" font-weight="700" letter-spacing="1.2" fill="{t['text']}">01 // COMMIT HEATMAP · {YEAR}</text>
   <text x="438" y="37" text-anchor="end" font-family="{FONT_MONO}" font-size="8.5" fill="{t['muted']}">LESS</text>
@@ -529,38 +514,31 @@ def render_dossier_grid(m: dict[str, Any], theme_name: str | None = None) -> str
   {month_labels_svg}
   {"".join(rects)}
 
-  <!-- Bottom Split Stats Inside Heatmap Card -->
   <line x1="0" y1="184" x2="566" y2="184" stroke="{t['border']}" stroke-width="1"/>
   <line x1="283" y1="184" x2="283" y2="{h}" stroke="{t['border']}" stroke-width="1"/>
 
-  <!-- Peak Month -->
   <text x="26" y="216" font-family="{FONT_MONO}" font-size="9.8" font-weight="700" letter-spacing="1.2" fill="{t['muted']}">PEAK MONTH</text>
   <text x="24" y="274" font-family="{FONT_SANS}" font-size="52" font-weight="900" letter-spacing="-2" fill="{t['text']}">{esc(m['best_month_name']).upper()}</text>
   <rect x="26" y="292" width="144" height="22" rx="3" fill="{t['surface_alt']}" stroke="{t['border']}"/>
-  <text x="98" y="307" text-anchor="middle" font-family="{FONT_MONO}" font-size="9.5" font-weight="700" fill="{t['accent_1'] if (theme_name or THEME_NAME) != 'paper' else t['accent_1']}">{m['best_month_val']} CONTRIBUTIONS</text>
+  <text x="98" y="307" text-anchor="middle" font-family="{FONT_MONO}" font-size="9.5" font-weight="700" fill="{t['accent_1']}">{m['best_month_val']} CONTRIBUTIONS</text>
 
-  <!-- Peak Day -->
   <text x="309" y="216" font-family="{FONT_MONO}" font-size="9.8" font-weight="700" letter-spacing="1.2" fill="{t['muted']}">PEAK DAY</text>
   <text x="307" y="274" font-family="{FONT_SANS}" font-size="52" font-weight="900" letter-spacing="-2" fill="{t['text']}">{esc(m['best_day_name']).upper()}</text>
   <rect x="309" y="292" width="154" height="22" rx="3" fill="{t['surface_alt']}" stroke="{t['border']}"/>
   <text x="386" y="307" text-anchor="middle" font-family="{FONT_MONO}" font-size="9.5" font-weight="700" fill="{t['accent_2']}">{m['best_day_val']} ON {esc(m['best_day_full']).upper()}</text>
 
-  <!-- RIGHT PANEL: 3 ARCHITECTURAL KPI STRIPS -->
-  <!-- Strip 1: Longest Streak (Accent 1) -->
   <rect x="582" y="0" width="318" height="104" rx="8" fill="{t['accent_1']}"/>
   <text x="604" y="28" font-family="{FONT_MONO}" font-size="9.8" font-weight="700" letter-spacing="1.2" fill="{t['accent_1_ink']}" opacity="0.78">LONGEST STREAK</text>
   <text x="878" y="28" text-anchor="end" font-family="{FONT_MONO}" font-size="9.5" font-weight="700" fill="{t['accent_1_ink']}" opacity="0.78">NOW: {m['current_streak']} {curr_unit}</text>
   <text x="602" y="84" font-family="{FONT_SANS}" font-size="52" font-weight="900" letter-spacing="-2" fill="{t['accent_1_ink']}">{m['longest_streak']}</text>
   <text x="878" y="80" text-anchor="end" font-family="{FONT_MONO}" font-size="11.5" font-weight="700" fill="{t['accent_1_ink']}" opacity="0.88">{streak_unit} IN A ROW</text>
 
-  <!-- Strip 2: Total Output (Contrast Paper / Dark) -->
   <rect x="582" y="116" width="318" height="104" rx="8" fill="{t['contrast_bg']}" stroke="{t['border']}" stroke-width="1"/>
   <text x="604" y="144" font-family="{FONT_MONO}" font-size="9.8" font-weight="700" letter-spacing="1.2" fill="{t['contrast_muted']}">ACTIVE OUTPUT</text>
   <text x="878" y="144" text-anchor="end" font-family="{FONT_MONO}" font-size="9.5" font-weight="700" fill="{t['contrast_muted']}">{m['active_days']} DAYS</text>
   <text x="602" y="200" font-family="{FONT_SANS}" font-size="52" font-weight="900" letter-spacing="-2" fill="{t['contrast_text']}">{m['total']:,}</text>
   <text x="878" y="196" text-anchor="end" font-family="{FONT_MONO}" font-size="10.5" font-weight="700" fill="{t['contrast_muted']}">TOTAL ACTIONS</text>
 
-  <!-- Strip 3: Repo Footprint (Accent 2) -->
   <rect x="582" y="232" width="318" height="104" rx="8" fill="{t['accent_2']}"/>
   <text x="604" y="260" font-family="{FONT_MONO}" font-size="9.8" font-weight="700" letter-spacing="1.2" fill="{t['accent_2_ink']}" opacity="0.86">SHIPPED FOOTPRINT</text>
   <text x="878" y="260" text-anchor="end" font-family="{FONT_MONO}" font-size="9.5" font-weight="700" fill="{t['accent_2_ink']}" opacity="0.86">★ {m['total_stars']} EARNED</text>
@@ -625,7 +603,7 @@ def render_stack_dna(m: dict[str, Any], theme_name: str | None = None) -> str:
   <text x="424" y="27" text-anchor="end" font-family="{FONT_MONO}" font-size="9" fill="{t['muted']}">BY CODE VOLUME</text>
 
   <text x="476" y="27" font-family="{FONT_MONO}" font-size="10.2" font-weight="700" letter-spacing="1.2" fill="{t['text']}">03 // FOCUS MATRIX</text>
-  <text x="874" y="27" text-anchor="end" font-family="{FONT_MONO}" font-size="9" fill="{t['muted']}">DESK &amp; LAB</text>
+  <text x="874" y="27" text-anchor="end" font-family="{FONT_MONO}" font-size="9" fill="{t['muted']}">STUDY &amp; BUILD</text>
 
   <rect x="{bar_x}" y="{bar_y}" width="{bar_w}" height="{bar_h}" rx="3" fill="{t['surface_alt']}"/>
   <g clip-path="url(#dnaBarClip)">
@@ -680,7 +658,6 @@ def render_shipped_ledger(m: dict[str, Any], theme_name: str | None = None) -> s
   <text x="26" y="26" font-family="{FONT_MONO}" font-size="10.2" font-weight="700" letter-spacing="1.2" fill="{t['text']}">04 // SHIPPED BUILDS LEDGER</text>
   <text x="874" y="26" text-anchor="end" font-family="{FONT_MONO}" font-size="9" fill="{t['muted']}">SYNCED {esc(m['updated_utc'])}</text>
 
-  <!-- Column Headers -->
   <text x="26" y="64" font-family="{FONT_MONO}" font-size="8.8" font-weight="700" letter-spacing="1" fill="{t['muted']}">TICKER</text>
   <text x="98" y="64" font-family="{FONT_MONO}" font-size="8.8" font-weight="700" letter-spacing="1" fill="{t['muted']}">PROJECT</text>
   <text x="380" y="64" font-family="{FONT_MONO}" font-size="8.8" font-weight="700" letter-spacing="1" fill="{t['muted']}">DOMAIN</text>
