@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="316" viewBox="0 0 900 316" role="img" aria-label="Peds 2026 Quant Wrapped Hero">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0D0D12"/>
+      <stop offset="60%" stop-color="#09090B"/>
+      <stop offset="100%" stop-color="#071912"/>
+    </linearGradient>
+    <linearGradient id="curveFill" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#00E599" stop-opacity="0.34"/>
+      <stop offset="100%" stop-color="#00E599" stop-opacity="0.0"/>
+    </linearGradient>
+    <pattern id="gridDots" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="1.5" cy="1.5" r="1" fill="#27272A" opacity="0.55"/>
+    </pattern>
+    <clipPath id="bottomRound">
+      <rect x="1" y="1" width="898" height="314" rx="20"/>
+    </clipPath>
+  </defs>
+  <style>
+    .pulse { animation: pulseDot 2.2s ease-in-out infinite; transform-origin: 842.0px 110.0px; }
+    .liveBlink { animation: blinkLive 1.8s ease-in-out infinite; }
+    @keyframes pulseDot {
+      0%, 100% { transform: scale(1); opacity: 0.7; }
+      50% { transform: scale(2.1); opacity: 0; }
+    }
+    @keyframes blinkLive {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.35; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .pulse, .liveBlink { animation: none; }
+    }
+  </style>
+
+  <g clip-path="url(#bottomRound)">
+    <rect x="0" y="0" width="900" height="316" fill="url(#bgGrad)"/>
+    <rect x="0" y="42" width="900" height="232" fill="url(#gridDots)" opacity="0.7"/>
+
+    <!-- Terminal Chrome Bar -->
+    <rect x="0" y="0" width="900" height="41" fill="#111116"/>
+    <line x1="0" y1="41" x2="900" y2="41" stroke="#27272A" stroke-width="1"/>
+    <circle cx="24" cy="21" r="5" fill="#FF5F56"/>
+    <circle cx="42" cy="21" r="5" fill="#FFBD2E"/>
+    <circle cx="60" cy="21" r="5" fill="#27C93F"/>
+    <text x="82" y="25" font-family="'JetBrains Mono', 'SF Mono', 'DejaVu Sans Mono', Menlo, ui-monospace, monospace" font-size="11.5" fill="#A1A1AA">devianwahyu137-ux / wrapped-2026.terminal</text>
+
+    <!-- Live Sync Pill -->
+    <rect x="746" y="10" width="132" height="22" rx="11" fill="#0A291D" stroke="#00E599" stroke-opacity="0.45" stroke-width="1"/>
+    <circle cx="762" cy="21" r="3.5" fill="#00E599" class="liveBlink"/>
+    <text x="773" y="25" font-family="'JetBrains Mono', 'SF Mono', 'DejaVu Sans Mono', Menlo, ui-monospace, monospace" font-size="10.2" font-weight="600" fill="#00E599">AUTO-SYNCED</text>
+
+    <!-- Left Headline Block -->
+    <text x="38" y="88" font-family="'JetBrains Mono', 'SF Mono', 'DejaVu Sans Mono', Menlo, ui-monospace, monospace" font-size="11" font-weight="600" letter-spacing="1.4" fill="#FFB800">QUANT BUILDER REPORT · @DEVIANWAHYU137-UX</text>
+    <text x="36" y="142" font-family="'Inter', 'Segoe UI', 'Helvetica Neue', system-ui, -apple-system, sans-serif" font-size="50" font-weight="800" letter-spacing="-1.5" fill="#F4F4F5">Peds&#x27; 2026</text>
+    <text x="36" y="190" font-family="'Inter', 'Segoe UI', 'Helvetica Neue', system-ui, -apple-system, sans-serif" font-size="44" font-weight="800" letter-spacing="-1.4" fill="#00E599">Code Wrapped<tspan fill="#FFB800">.</tspan></text>
+    <text x="38" y="220" font-family="'Inter', 'Segoe UI', 'Helvetica Neue', system-ui, -apple-system, sans-serif" font-size="11.8" fill="#A1A1AA">Management (Finance) @ UGM · Quant Research &amp; Fintech Builder · Yogyakarta</text>
+
+    <!-- Tag Chips -->
+    <rect x="38" y="236" width="98" height="22" rx="6" fill="#18181B" stroke="#27272A"/>
+    <text x="87" y="251" text-anchor="middle" font-family="'JetBrains Mono', 'SF Mono', 'DejaVu Sans Mono', Menlo, ui-monospace, monospace" font-size="9.8" fill="#F4F4F5">FEB UGM &#39;27</text>
+    <rect x="144" y="236" width="128" height="22" rx="6" fill="#18181B" stroke="#27272A"/>
+    <text x="208" y="251" text-anchor="middle" font-family="'JetBrains Mono', 'SF Mono', 'DejaVu Sans Mono', Menlo, ui-monospace, monospace" font-size="9.8" fill="#F4F4F5">MULTI-ASSET LAB</text>
+    <rect x="280" y="236" width="122" height="22" rx="6" fill="#18181B" stroke="#27272A"/>
+    <text x="341" y="251" text-anchor="middle" font-family="'JetBrains Mono', 'SF Mono', 'DejaVu Sans Mono', Menlo, ui-monospace, monospace" font-size="9.8" fill="#00E599">17 PUBLIC REPOS</text>
+
+    <!-- Right Equity Curve Card -->
+    <rect x="514" y="60" width="350" height="198" rx="14" fill="#111114" fill-opacity="0.95" stroke="#27272A" stroke-width="1"/>
+    <text x="534" y="83" font-family="'JetBrains Mono', 'SF Mono', 'DejaVu Sans Mono', Menlo, ui-monospace, monospace" font-size="10.2" font-weight="600" letter-spacing="0.9" fill="#A1A1AA">CUMULATIVE OUTPUT (2026)</text>
+    <text x="844" y="83" text-anchor="end" font-family="'JetBrains Mono', 'SF Mono', 'DejaVu Sans Mono', Menlo, ui-monospace, monospace" font-size="11" font-weight="700" fill="#00E599">▲ 375</text>
+
+    <line x1="534" y1="120" x2="842" y2="120" stroke="#27272A" stroke-dasharray="3,4"/>
+    <line x1="534" y1="160" x2="842" y2="160" stroke="#27272A" stroke-dasharray="3,4"/>
+    <line x1="534" y1="200" x2="842" y2="200" stroke="#27272A" stroke-dasharray="3,4"/>
+
+    <rect x="529.0" y="217.0" width="10" height="3.0" rx="2" fill="#27272A" opacity="0.9"/><rect x="557.0" y="217.0" width="10" height="3.0" rx="2" fill="#27272A" opacity="0.9"/><rect x="585.0" y="217.0" width="10" height="3.0" rx="2" fill="#27272A" opacity="0.9"/><rect x="613.0" y="217.0" width="10" height="3.0" rx="2" fill="#27272A" opacity="0.9"/><rect x="641.0" y="176.0" width="10" height="44.0" rx="2" fill="#00E599" opacity="0.9"/><rect x="669.0" y="205.2" width="10" height="14.8" rx="2" fill="#27272A" opacity="0.9"/><rect x="697.0" y="214.8" width="10" height="5.2" rx="2" fill="#27272A" opacity="0.9"/><rect x="725.0" y="210.4" width="10" height="9.6" rx="2" fill="#27272A" opacity="0.9"/><rect x="753.0" y="215.9" width="10" height="4.1" rx="2" fill="#27272A" opacity="0.9"/><rect x="781.0" y="217.0" width="10" height="3.0" rx="2" fill="#27272A" opacity="0.9"/><rect x="809.0" y="180.8" width="10" height="39.2" rx="2" fill="#27272A" opacity="0.9"/><rect x="837.0" y="210.4" width="10" height="9.6" rx="2" fill="#27272A" opacity="0.9"/>
+    <path d="M 534.0 220.0 L 562.0 220.0 L 590.0 220.0 L 618.0 219.7 L 646.0 182.2 L 674.0 169.5 L 702.0 165.1 L 730.0 156.9 L 758.0 153.4 L 786.0 151.7 L 814.0 118.2 L 842.0 110.0 L 842.0 220.0 L 534.0 220.0 Z" fill="url(#curveFill)"/>
+    <path d="M 534.0 220.0 L 562.0 220.0 L 590.0 220.0 L 618.0 219.7 L 646.0 182.2 L 674.0 169.5 L 702.0 165.1 L 730.0 156.9 L 758.0 153.4 L 786.0 151.7 L 814.0 118.2 L 842.0 110.0" fill="none" stroke="#00E599" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+
+    <circle cx="842.0" cy="110.0" r="5.5" fill="#00E599" class="pulse"/>
+    <circle cx="842.0" cy="110.0" r="4.5" fill="#00E599" stroke="#111114" stroke-width="2"/>
+
+    <text x="534.0" y="238" text-anchor="middle" font-family="'JetBrains Mono', 'SF Mono', 'DejaVu Sans Mono', Menlo, ui-monospace, monospace" font-size="9.5" fill="#A1A1AA">J</text><text x="562.0" y="238" text-anchor="middle" font-family="'JetBrains Mono', 'SF Mono', 'DejaVu Sans Mono', Menlo, ui-monospace, monospace" font-size="9.5" fill="#A1A1AA">F</text><text x="590.0" y="238" text-anchor="middle" font-family="'JetBrains Mono', 'SF Mono', 'DejaVu Sans Mono', Menlo, ui-monospace, monospace" font-size="9.5" fill="#A1A1AA">M</text><text x="618.0" y="238" text-anchor="middle" font-family="'JetBrains Mono', 'SF Mono', 'DejaVu Sans Mono', Menlo, ui-monospace, monospace" font-size="9.5" fill="#A1A1AA">A</text><text x="646.0" y="238" text-anchor="middle" font-family="'JetBrains Mono', 'SF Mono', 'DejaVu Sans Mono', Menlo, ui-monospace, monospace" font-size="9.5" fill="#A1A1AA">M</text><text x="674.0" y="238" text-anchor="middle" font-family="'JetBrains Mono', 'SF Mono', 'DejaVu Sans Mono', Menlo, ui-monospace, monospace" font-size="9.5" fill="#A1A1AA">J</text><text x="702.0" y="238" text-anchor="middle" font-family="'JetBrains Mono', 'SF Mono', 'DejaVu Sans Mono', Menlo, ui-monospace, monospace" font-size="9.5" fill="#A1A1AA">J</text><text x="730.0" y="238" text-anchor="middle" font-family="'JetBrains Mono', 'SF Mono', 'DejaVu Sans Mono', Menlo, ui-monospace, monospace" font-size="9.5" fill="#A1A1AA">A</text><text x="758.0" y="238" text-anchor="middle" font-family="'JetBrains Mono', 'SF Mono', 'DejaVu Sans Mono', Menlo, ui-monospace, monospace" font-size="9.5" fill="#A1A1AA">S</text><text x="786.0" y="238" text-anchor="middle" font-family="'JetBrains Mono', 'SF Mono', 'DejaVu Sans Mono', Menlo, ui-monospace, monospace" font-size="9.5" fill="#A1A1AA">O</text><text x="814.0" y="238" text-anchor="middle" font-family="'JetBrains Mono', 'SF Mono', 'DejaVu Sans Mono', Menlo, ui-monospace, monospace" font-size="9.5" fill="#A1A1AA">N</text><text x="842.0" y="238" text-anchor="middle" font-family="'JetBrains Mono', 'SF Mono', 'DejaVu Sans Mono', Menlo, ui-monospace, monospace" font-size="9.5" fill="#A1A1AA">D</text>
+
+    <!-- Bottom Ticker Strip -->
+    <line x1="0" y1="274" x2="900" y2="274" stroke="#27272A" stroke-width="1"/>
+    <rect x="0" y="275" width="900" height="41" fill="#0D0D11"/>
+    <text x="450" y="299" text-anchor="middle" font-family="'JetBrains Mono', 'SF Mono', 'DejaVu Sans Mono', Menlo, ui-monospace, monospace" font-size="10" font-weight="600" letter-spacing="0.5" fill="#A1A1AA">● 2026 OUTPUT: 375   |   ACTIVE: 60D   |   STREAK: 6D   |   STACK: TYPESCRIPT   |   REPOS: 17   |   PEAK: MAY (128)   |   DEVIANWAHYU.SPACE</text>
+  </g>
+  <rect x="1" y="1" width="898" height="314" rx="20" fill="none" stroke="#27272A" stroke-width="1.5"/>
+</svg>

@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="178" viewBox="0 0 900 178" role="img" aria-label="Stack Allocation and Top Languages">
+  <defs>
+    <clipPath id="langBarClip">
+      <rect x="34" y="72" width="832" height="24" rx="12"/>
+    </clipPath>
+  </defs>
+
+  <rect x="1" y="1" width="898" height="176" rx="20" fill="#111114" stroke="#27272A" stroke-width="1.5"/>
+  <text x="34" y="42" font-family="'JetBrains Mono', 'SF Mono', 'DejaVu Sans Mono', Menlo, ui-monospace, monospace" font-size="11.5" font-weight="700" letter-spacing="1.4" fill="#A1A1AA">STACK ALLOCATION · BY CODE VOLUME</text>
+  <text x="866" y="42" text-anchor="end" font-family="'JetBrains Mono', 'SF Mono', 'DejaVu Sans Mono', Menlo, ui-monospace, monospace" font-size="10.5" fill="#A1A1AA">SYNCED 2026-12-19 07:48 UTC</text>
+
+  <rect x="34" y="72" width="832" height="24" rx="12" fill="#18181B"/>
+  <g clip-path="url(#langBarClip)">
+    <rect x="34.00" y="72" width="419.33" height="24" fill="#3178c6"/><rect x="453.33" y="72" width="178.88" height="24" fill="#DA5B0B"/><rect x="632.21" y="72" width="88.19" height="24" fill="#f1e05a"/><rect x="720.40" y="72" width="64.90" height="24" fill="#663399"/><rect x="785.30" y="72" width="80.70" height="24" fill="#52525B"/>
+  </g>
+
+  <circle cx="40.0" cy="126" r="5.5" fill="#3178c6"/><text x="52.0" y="130" font-family="'Inter', 'Segoe UI', 'Helvetica Neue', system-ui, -apple-system, sans-serif" font-size="13.5" font-weight="700" fill="#F4F4F5">TypeScript</text><text x="52.0" y="148" font-family="'JetBrains Mono', 'SF Mono', 'DejaVu Sans Mono', Menlo, ui-monospace, monospace" font-size="11.5" fill="#A1A1AA">50.4%</text><circle cx="206.4" cy="126" r="5.5" fill="#DA5B0B"/><text x="218.4" y="130" font-family="'Inter', 'Segoe UI', 'Helvetica Neue', system-ui, -apple-system, sans-serif" font-size="13.5" font-weight="700" fill="#F4F4F5">Jupyter Notebook</text><text x="218.4" y="148" font-family="'JetBrains Mono', 'SF Mono', 'DejaVu Sans Mono', Menlo, ui-monospace, monospace" font-size="11.5" fill="#A1A1AA">21.5%</text><circle cx="372.8" cy="126" r="5.5" fill="#f1e05a"/><text x="384.8" y="130" font-family="'Inter', 'Segoe UI', 'Helvetica Neue', system-ui, -apple-system, sans-serif" font-size="13.5" font-weight="700" fill="#F4F4F5">JavaScript</text><text x="384.8" y="148" font-family="'JetBrains Mono', 'SF Mono', 'DejaVu Sans Mono', Menlo, ui-monospace, monospace" font-size="11.5" fill="#A1A1AA">10.6%</text><circle cx="539.2" cy="126" r="5.5" fill="#663399"/><text x="551.2" y="130" font-family="'Inter', 'Segoe UI', 'Helvetica Neue', system-ui, -apple-system, sans-serif" font-size="13.5" font-weight="700" fill="#F4F4F5">CSS</text><text x="551.2" y="148" font-family="'JetBrains Mono', 'SF Mono', 'DejaVu Sans Mono', Menlo, ui-monospace, monospace" font-size="11.5" fill="#A1A1AA">7.8%</text><circle cx="705.6" cy="126" r="5.5" fill="#52525B"/><text x="717.6" y="130" font-family="'Inter', 'Segoe UI', 'Helvetica Neue', system-ui, -apple-system, sans-serif" font-size="13.5" font-weight="700" fill="#F4F4F5">Other</text><text x="717.6" y="148" font-family="'JetBrains Mono', 'SF Mono', 'DejaVu Sans Mono', Menlo, ui-monospace, monospace" font-size="11.5" fill="#A1A1AA">9.7%</text>
+</svg>
