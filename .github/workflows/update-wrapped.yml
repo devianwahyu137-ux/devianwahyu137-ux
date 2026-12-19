@@ -1,4 +1,4 @@
-name: Update 2026 Quant Wrapped
+name: Update 2026 Quant Dossier
 
 on:
   schedule:
@@ -25,12 +25,15 @@ jobs:
         with:
           python-version: "3.13"
 
-      - name: Generate SVG cards
+      - name: Generate V2 Dossier SVGs
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GITHUB_USER: devianwahyu137-ux
           WRAPPED_YEAR: "2026"
-          DISPLAY_NAME: Peds
+          THEME: dossier
+          FULL_NAME: "DEVIAN WAHYU"
+          HANDLE_TAG: "PEDS"
+          LOCATION_LABEL: "YOGYAKARTA, ID · UTC+7"
         run: python scripts/generate_wrapped.py
 
       - name: Commit updated SVGs
@@ -39,6 +42,6 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add wrapped/cards/
           if ! git diff --cached --quiet; then
-            git commit -m "chore: refresh 2026 wrapped svg cards"
+            git commit -m "chore: refresh v2 quant dossier cards"
             git push
           fi
