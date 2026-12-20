@@ -25,13 +25,17 @@
 </p>
 
 <p align="center">
+  <a href="https://github.com/devianwahyu137-ux/peds-final"><img src="./wrapped/cards/projects/macroscope.svg" width="49%" alt="Macroscope" /></a>
   <a href="https://github.com/devianwahyu137-ux/peds-terminal"><img src="./wrapped/cards/projects/peds-terminal.svg" width="49%" alt="PEDS Terminal DSS" /></a>
-  <a href="https://github.com/devianwahyu137-ux/beranda-surorejo"><img src="./wrapped/cards/projects/beranda-surorejo.svg" width="49%" alt="Portal Desa Surorejo" /></a>
 </p>
 
 <p align="center">
+  <a href="https://github.com/devianwahyu137-ux/beranda-surorejo"><img src="./wrapped/cards/projects/beranda-surorejo.svg" width="49%" alt="Portal Desa Surorejo" /></a>
   <a href="https://github.com/devianwahyu137-ux/peds-portfolio"><img src="./wrapped/cards/projects/peds-portfolio.svg" width="49%" alt="Devian Portfolio" /></a>
-  <a href="https://github.com/devianwahyu137-ux/peds-final"><img src="./wrapped/cards/projects/peds-final.svg" width="49%" alt="Peds Final Build" /></a>
+</p>
+
+<p align="center">
+  <a href="https://nemos.web.id"><img src="./wrapped/cards/projects/nemos.svg" width="100%" alt="NEMOS" /></a>
 </p>
 
 <p align="center">
