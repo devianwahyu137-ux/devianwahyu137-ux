@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="94" height="38" viewBox="0 0 94 38" role="img" aria-label="MEDIUM">
+  <rect x="0.75" y="3.5" width="92.5" height="33.5" rx="9" fill="#07090F"/>
+  <rect x="0.75" y="0.75" width="92.5" height="33" rx="9" fill="#1C2130" stroke="#F5EFE4" stroke-opacity="0.42" stroke-width="1.3"/>
+  <circle cx="13.5" cy="17" r="3" fill="#F5EFE4"/><ellipse cx="18.8" cy="17" rx="1.6" ry="2.8" fill="#F5EFE4"/><ellipse cx="21.8" cy="17" rx="0.7" ry="2.4" fill="#F5EFE4"/>
+  <text x="29" y="20.4" font-family="'JetBrains Mono', 'SF Mono', 'DejaVu Sans Mono', Menlo, ui-monospace, monospace" font-size="9.8" font-weight="800" letter-spacing="0.6" fill="#F5EFE4">MEDIUM</text>
+</svg>

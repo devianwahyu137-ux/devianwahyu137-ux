@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="442" height="244" viewBox="0 0 442 244" role="img" aria-label="Devian Portfolio">
+  <defs>
+    <linearGradient id="pfBg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#27245E"/>
+      <stop offset="55%" stop-color="#3E2A68"/>
+      <stop offset="100%" stop-color="#1E2847"/>
+    </linearGradient>
+    <linearGradient id="holo" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#38BDF8"/>
+      <stop offset="50%" stop-color="#B794F6"/>
+      <stop offset="100%" stop-color="#FF5E7E"/>
+    </linearGradient>
+    <clipPath id="pfClip"><rect x="0" y="0" width="442" height="244" rx="16"/></clipPath>
+  </defs>
+  <g clip-path="url(#pfClip)">
+    <rect x="0" y="0" width="442" height="244" fill="url(#pfBg)"/>
+    <path d="M 392.0 24.0 L 394.8 31.2 L 402.0 34.0 L 394.8 36.8 L 392.0 44.0 L 389.2 36.8 L 382.0 34.0 L 389.2 31.2 Z" fill="#FFC145" opacity="0.9"/>
+    <rect x="28" y="26" width="308" height="140" rx="12" fill="#0F1220" stroke="#F5EFE4" stroke-opacity="0.22" stroke-width="1.2"/>
+    <circle cx="44" cy="40" r="3" fill="#FF5E7E"/><circle cx="55" cy="40" r="3" fill="#FFC145"/><circle cx="66" cy="40" r="3" fill="#2EE59D"/>
+    <rect x="42" y="54" width="118" height="60" rx="8" fill="#7C7BFF"/>
+    <circle cx="62" cy="74" r="10" fill="#F5EFE4"/>
+    <rect x="42" y="122" width="118" height="32" rx="7" fill="#1C2238"/>
+    <rect x="168" y="54" width="72" height="44" rx="8" fill="#2EE59D"/>
+    <rect x="248" y="54" width="74" height="44" rx="8" fill="#FFC145"/>
+    <rect x="168" y="106" width="154" height="48" rx="8" fill="#1E253D"/>
+    <path d="M 180 140 L 204 128 L 228 134 L 254 118 L 280 124 L 308 114" fill="none" stroke="#38BDF8" stroke-width="2.2" stroke-linecap="round"/>
+
+    <g transform="rotate(7 364 102)">
+      <line x1="364" y1="-20" x2="364" y2="54" stroke="#F5EFE4" stroke-width="6"/>
+      <rect x="318" y="48" width="92" height="114" rx="10" fill="url(#holo)" stroke="#F5EFE4" stroke-width="1.5"/>
+      <rect x="350" y="56" width="28" height="6" rx="3" fill="#0F1219" opacity="0.5"/>
+      <circle cx="364" cy="92" r="19" fill="#0F1219" opacity="0.82"/>
+      <rect x="357.0" y="85.0" width="2.8" height="2.8" rx="0.6" fill="#FFC145"/><rect x="360.7" y="85.0" width="2.8" height="2.8" rx="0.6" fill="#FFC145"/><rect x="364.4" y="85.0" width="2.8" height="2.8" rx="0.6" fill="#FF7A3D"/><rect x="368.1" y="85.0" width="2.8" height="2.8" rx="0.6" fill="#2EE59D"/><rect x="357.0" y="88.7" width="2.8" height="2.8" rx="0.6" fill="#FFC145"/><rect x="364.4" y="88.7" width="2.8" height="2.8" rx="0.6" fill="#FF7A3D"/><rect x="368.1" y="88.7" width="2.8" height="2.8" rx="0.6" fill="#2EE59D"/><rect x="357.0" y="92.4" width="2.8" height="2.8" rx="0.6" fill="#FFC145"/><rect x="360.7" y="92.4" width="2.8" height="2.8" rx="0.6" fill="#2EE59D"/><rect x="364.4" y="92.4" width="2.8" height="2.8" rx="0.6" fill="#2EE59D"/><rect x="357.0" y="96.1" width="2.8" height="2.8" rx="0.6" fill="#FF7A3D"/>
+      <rect x="334" y="122" width="60" height="8" rx="4" fill="#0F1219" opacity="0.72"/>
+      <rect x="342" y="136" width="44" height="6" rx="3" fill="#0F1219" opacity="0.45"/>
+    </g>
+
+    <rect x="0" y="180" width="442" height="64" fill="#0F1219" fill-opacity="0.9"/>
+    <line x1="0" y1="180" x2="442" y2="180" stroke="#2A3142"/>
+    <rect x="20" y="194" width="46" height="18" rx="4" fill="#7C7BFF"/>
+    <text x="43" y="206" text-anchor="middle" font-family="'JetBrains Mono', 'SF Mono', 'DejaVu Sans Mono', Menlo, ui-monospace, monospace" font-size="8.2" font-weight="900" fill="#FFFFFF">PORT</text>
+    <text x="76" y="208" font-family="'Inter', 'Plus Jakarta Sans', 'Helvetica Neue', 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="16" font-weight="800" fill="#F5EFE4">Devian Portfolio</text>
+    <text x="20" y="229" font-family="'JetBrains Mono', 'SF Mono', 'DejaVu Sans Mono', Menlo, ui-monospace, monospace" font-size="8.6" fill="#8B94A7">JavaScript · ★0 · DEVIANWAHYU.SPACE</text>
+    <text x="422" y="229" text-anchor="end" font-family="'JetBrains Mono', 'SF Mono', 'DejaVu Sans Mono', Menlo, ui-monospace, monospace" font-size="9" font-weight="800" fill="#7C7BFF">LIVE ↗</text>
+  </g>
+  <rect x="0.75" y="0.75" width="440.5" height="242.5" rx="16" fill="none" stroke="#2A3142" stroke-width="1.3"/>
+</svg>
