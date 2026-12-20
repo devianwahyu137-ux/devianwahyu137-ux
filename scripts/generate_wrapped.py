@@ -1,19 +1,20 @@
-"""Generate a richly illustrated, editorial-modern GitHub Profile README suite for Devian Wahyu (@Peds).
+"""Generate an editorial-modern, product-showcase GitHub Profile README suite for Devian Wahyu (@Peds).
 
-Design direction: Creative Quant Studio (Warm Editorial x Product Mockups x Isometric 3D x Pixel-Craft)
-  - Rich, lively, balanced visual composition on seamless GitHub Dark (#0D1117).
-  - Features:
-      * Layered editorial Hero poster with collage UI window, tilted stickers, blueprint ticks,
-        halftone dots, pixel coffee mug, activity ticker tape, and real weekly OHLC-style candles.
-      * Tactile keycap social dock (each button independently clickable).
-      * True 3D Isometric Contribution Skyline extruded from real daily GitHub commits
-        + peak beacon + monthly rhythm equalizer.
-      * Bespoke illustrated mini-UI mockup cards for all 5 featured repositories
-        (Meridian dashboard, PEDS terminal + corr matrix, Surorejo civic APBDes portal,
-         Portfolio bento + holographic lanyard, Final UI component stack).
-      * Scaled Bento Treemap for stack allocation (with watermark glyphs)
-        + collectible enamel-pin Milestone shelf.
-      * Research Scope Orbital Radar map + clickable ORCID stamp + styled footer bar.
+V5.1 Upgrades (based on real product UIs & full live-profile audit):
+  - Location pill dynamically auto-sized & simplified to "YOGYAKARTA" everywhere (zero overflow).
+  - Redundant double "X" button replaced with a sleek centered X logo keycap.
+  - 3D Skyline peak beacon headroom clamped so Nov/Dec peaks never touch top KPI pills.
+  - Hero top-right coral sticker auto-swaps to "STREAK ND" when stars == 0 (shows stars once > 0).
+  - Alternating Light/Dark rhythm for Featured Builds with bespoke vector UI mockups
+    (no raw screenshots, no staging subdomain links, strict public-safe academic/project focus):
+      * Meridian Market Intelligence (Warm Ivory Editorial + JKT/SIN/TYO Liquidity Globe)
+      * Macroscope (peds-final)      (Obsidian + Amber Gold Scenario Simulator + 0.60 Sharpe)
+      * PEDS Terminal DSS            (Dark Quant Terminal + Correlation Matrix + Equity Sparkline)
+      * Portal Desa Surorejo         (Illustrated Javanese Terraced Rice Valley + Joglo Dawn)
+      * Devian Portfolio             (Emerald Grid + Hanging Lanyard ID Pass, public-safe)
+      * NEMOS                        (Crisp Mint-White MSME Audit & Portfolio Growth Card)
+  - Taller, descending-sorted Stack Treemap so CSS & Other segments stay crisp and roomy.
+  - Honest "ORCID ↗" CTA inside the cream footer card matching its actual link target.
 """
 from __future__ import annotations
 
@@ -40,13 +41,12 @@ GRAPHQL_URL = "https://api.github.com/graphql"
 # ==========================================================
 DISPLAY_NAME = os.environ.get("DISPLAY_NAME", "Devian Wahyu")
 HANDLE_TAG = os.environ.get("HANDLE_TAG", "Peds")
-LOCATION_LABEL = os.environ.get("LOCATION_LABEL", "YOGYA · 7.8°S")
+LOCATION_LABEL = os.environ.get("LOCATION_LABEL", "YOGYAKARTA").strip() or "YOGYAKARTA"
 ROLE_LINE = "B.Mgmt (Finance) @ UGM '27"
 SHORT_LINE = "Markets, quant research & web craft."
 DOMAIN_TEXT = "DEVIANWAHYU.SPACE"
 ORCID_ID = "0009-0008-5590-3836"
 
-# Curated vibrant yet refined palette
 BG = "#0D1117"
 INK = "#0F1219"
 PANEL = "#151923"
@@ -56,13 +56,12 @@ CREAM = "#F5EFE4"
 CREAM_MUTED = "#B8B2A6"
 MUTED = "#8B94A7"
 
-MINT = "#2EE59D"       # Bullish emerald
-CORAL = "#FF5E7E"      # Bearish coral-rose
-ORANGE = "#FF7A3D"     # Energetic tangerine
-AMBER = "#FFC145"      # Warm solar gold
-INDIGO = "#7C7BFF"     # Modern electric periwinkle
-CYAN = "#38BDF8"       # Crisp sky cyan
-LILAC = "#B794F6"      # Soft violet
+MINT = "#2EE59D"
+CORAL = "#FF5E7E"
+ORANGE = "#FF7A3D"
+AMBER = "#FFC145"
+INDIGO = "#7C7BFF"
+CYAN = "#38BDF8"
 
 LANG_COLORS = {
     "TypeScript": ("#2F6FD6", "#1D4A96"),
@@ -76,25 +75,25 @@ LANG_COLORS = {
 }
 
 FONT_SANS = "'Inter', 'Plus Jakarta Sans', 'Helvetica Neue', 'Segoe UI', system-ui, -apple-system, sans-serif"
+FONT_SERIF = "Georgia, 'Iowan Old Style', 'Palatino Linotype', 'DejaVu Serif', serif"
 FONT_MONO = "'JetBrains Mono', 'SF Mono', 'DejaVu Sans Mono', Menlo, ui-monospace, monospace"
 
 MONTH_NAMES = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
 DAY_NAMES = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"]
 
-# Collectible milestone pins (year, headline, short_sub, bg_color, ink_color, icon)
 PINS = [
     ("2026", "TOP 4 / 800", "PIDI BI Hackathon", MINT, INK, "trophy"),
     ("2026", "TOP 80", "FEKDI · NEMOS", AMBER, INK, "spark"),
     ("2026", "SILVER MEDAL", "TRACTION OU Trading", INDIGO, "#FFFFFF", "medal"),
-    ("2026", "NAT. FINALIST", "Beyond BP · UC", CORAL, "#FFFFFF", "star"),
+    ("2026", "NAT. FINALIST", "Beyond Biz Plan · UC", CORAL, "#FFFFFF", "star"),
     ("2025", "1ST PLACE", "UGM BMC Pitching", CREAM, INK, "crown"),
 ]
 
 RESEARCH_NODES = [
-    ("ASSET PRICING", 132, 82, AMBER),
+    ("ASSET PRICING", 132, 80, AMBER),
     ("TAIL RISK", 342, 74, CORAL),
-    ("MICROSTRUCTURE", 96, 152, CYAN),
-    ("ML ROBUSTNESS", 374, 152, MINT),
+    ("MICROSTRUCTURE", 98, 150, CYAN),
+    ("ML ROBUSTNESS", 374, 150, MINT),
     ("TX COSTS", 142, 222, INDIGO),
     ("MACRO POLICY", 334, 220, ORANGE),
 ]
@@ -105,16 +104,17 @@ LINK_KEYS = [
     ("orcid", "ORCID", "#A6CE39", "id", 84),
     ("substack", "SUBSTACK", ORANGE, "bookmark", 106),
     ("medium", "MEDIUM", CREAM, "doc", 94),
-    ("x", "X", CREAM, "x", 54),
+    ("x", "", CREAM, "x", 46),
     ("youtube", "YOUTUBE", CORAL, "play", 100),
 ]
 
 PROJECTS = [
-    {"slug": "meridian", "repo": "meridian-market-intelligence", "ticker": "MRDN", "title": "Meridian Market Intelligence", "tag": "QUANT DASHBOARD", "wide": True},
-    {"slug": "peds-terminal", "repo": "peds-terminal", "ticker": "PEDS", "title": "PEDS Terminal DSS", "tag": "DECISION SUPPORT", "wide": False},
-    {"slug": "beranda-surorejo", "repo": "beranda-surorejo", "ticker": "SRRJ", "title": "Portal Desa Surorejo", "tag": "CIVIC APBDES PORTAL", "wide": False},
-    {"slug": "peds-portfolio", "repo": "peds-portfolio", "ticker": "PORT", "title": "Devian Portfolio", "tag": "DEVIANWAHYU.SPACE", "wide": False},
-    {"slug": "peds-final", "repo": "peds-final", "ticker": "FINL", "title": "Peds Final Build", "tag": "UI COMPONENT SYSTEM", "wide": False},
+    {"slug": "meridian", "repo": "meridian-market-intelligence"},
+    {"slug": "macroscope", "repo": "peds-final"},
+    {"slug": "peds-terminal", "repo": "peds-terminal"},
+    {"slug": "beranda-surorejo", "repo": "beranda-surorejo"},
+    {"slug": "peds-portfolio", "repo": "peds-portfolio"},
+    {"slug": "nemos", "repo": None},
 ]
 
 QUERY = """
@@ -291,6 +291,7 @@ def compute_metrics(user: dict[str, Any]) -> dict[str, Any]:
     if top_langs:
         drift = round(100.0 - sum(x["pct"] for x in top_langs), 1)
         top_langs[-1]["pct"] = round(max(0.0, top_langs[-1]["pct"] + drift), 1)
+        top_langs.sort(key=lambda x: x["pct"], reverse=True)
 
     return {
         "total": total,
@@ -338,7 +339,6 @@ def _spark_star(cx: float, cy: float, r: float, fill: str, opacity: float = 1.0)
 
 
 def render_hero(m: dict[str, Any]) -> str:
-    """Rich, modern, lively editorial collage Hero Poster (900 x 366 px)."""
     w, h = 900, 366
 
     c_data = m["candles"][-14:] if m["candles"] else [(dt.date(YEAR, 1, 1), 0, 0, 0)]
@@ -372,6 +372,17 @@ def render_hero(m: dict[str, Any]) -> str:
     area_d = f"{line_d} L {ma_pts[-1][0]:.1f} {cy0 + ch:.1f} L {ma_pts[0][0]:.1f} {cy0 + ch:.1f} Z"
     lx_end, ly_end = ma_pts[-1]
 
+    user_label = f"@{USERNAME.upper()}"
+    user_pill_w = max(170, int(len(user_label) * 7.6 + 56))
+    loc_clean = LOCATION_LABEL.upper()
+    loc_x = 28 + user_pill_w + 10
+    loc_pill_w = max(108, int(len(loc_clean) * 7.6 + 34))
+
+    if m["total_stars"] > 0:
+        tr_lbl, tr_val = "STARS", f"★ {m['total_stars']}"
+    else:
+        tr_lbl, tr_val = "STREAK", f"{m['longest_streak']}D"
+
     lead_lang = m["top_langs"][0]["name"].upper() if m["top_langs"] else "TYPESCRIPT"
     tape = (
         f"★ {YEAR} EDITION  ·  {m['total']:,} COMMITS  ·  {m['active_days']} ACTIVE DAYS  ·  "
@@ -386,7 +397,7 @@ def render_hero(m: dict[str, Any]) -> str:
         ticks.append(f'<line x1="{x}" y1="0" x2="{x}" y2="{th}" stroke="{CREAM}" stroke-opacity="0.22" stroke-width="1"/>')
 
     mug = (
-        '<g transform="translate(358,252)">'
+        '<g transform="translate(356,252)">'
         '<rect x="2" y="10" width="22" height="20" rx="4" fill="#F5EFE4"/>'
         '<rect x="22" y="14" width="6" height="10" rx="2.5" fill="none" stroke="#F5EFE4" stroke-width="2.6"/>'
         '<rect x="6" y="14" width="14" height="5" rx="1.5" fill="#7C4F2B"/>'
@@ -455,19 +466,17 @@ def render_hero(m: dict[str, Any]) -> str:
 
     {"".join(ticks)}
 
-    <!-- Top Pills (aligned at y=16, h=26) -->
-    <rect x="28" y="16" width="216" height="26" rx="13" fill="{INK}" fill-opacity="0.72" stroke="{CREAM}" stroke-opacity="0.18"/>
+    <rect x="28" y="16" width="{user_pill_w}" height="26" rx="13" fill="{INK}" fill-opacity="0.72" stroke="{CREAM}" stroke-opacity="0.18"/>
     {_pixel_p(41, 21.5, 2.7)}
-    <text x="64" y="32.5" font-family="{FONT_MONO}" font-size="9.8" font-weight="700" letter-spacing="0.9" fill="{CREAM}">@{esc(USERNAME.upper())}</text>
+    <text x="64" y="32.5" font-family="{FONT_MONO}" font-size="9.5" font-weight="700" letter-spacing="0.8" fill="{CREAM}">{esc(user_label)}</text>
 
-    <rect x="254" y="16" width="128" height="26" rx="13" fill="{INK}" fill-opacity="0.58" stroke="{CREAM}" stroke-opacity="0.14"/>
-    <text x="318" y="32.5" text-anchor="middle" font-family="{FONT_MONO}" font-size="9.4" font-weight="600" letter-spacing="0.7" fill="{CREAM_MUTED}">{esc(LOCATION_LABEL)}</text>
+    <rect x="{loc_x}" y="16" width="{loc_pill_w}" height="26" rx="13" fill="{INK}" fill-opacity="0.58" stroke="{CREAM}" stroke-opacity="0.18"/>
+    <text x="{loc_x + loc_pill_w / 2:.1f}" y="32.5" text-anchor="middle" font-family="{FONT_MONO}" font-size="9.2" font-weight="700" letter-spacing="0.9" fill="{CREAM_MUTED}">{esc(loc_clean)}</text>
 
-    <rect x="{w - 196}" y="16" width="168" height="26" rx="13" fill="{MINT}" fill-opacity="0.15" stroke="{MINT}" stroke-opacity="0.52"/>
-    <circle cx="{w - 180}" cy="29" r="3.5" fill="{MINT}" class="blink"/>
-    <text x="{w - 168}" y="32.5" font-family="{FONT_MONO}" font-size="9.2" font-weight="800" letter-spacing="0.6" fill="{MINT}">FY{YEAR} · {scope_txt}</text>
+    <rect x="{w - 190}" y="16" width="162" height="26" rx="13" fill="{MINT}" fill-opacity="0.15" stroke="{MINT}" stroke-opacity="0.52"/>
+    <circle cx="{w - 174}" cy="29" r="3.5" fill="{MINT}" class="blink"/>
+    <text x="{w - 162}" y="32.5" font-family="{FONT_MONO}" font-size="9.1" font-weight="800" letter-spacing="0.6" fill="{MINT}">FY{YEAR} · {scope_txt}</text>
 
-    <!-- Sparkles & Geometric Confetti -->
     {_spark_star(414, 72, 12, AMBER, 0.95)}
     {_spark_star(446, 98, 7, CORAL, 0.85)}
     {_spark_star(22, 108, 8, MINT, 0.78)}
@@ -477,14 +486,13 @@ def render_hero(m: dict[str, Any]) -> str:
     <rect x="30" y="266" width="10" height="10" rx="2" fill="{ORANGE}" transform="rotate(22 35 271)" opacity="0.88"/>
     <circle cx="468" cy="184" r="4" fill="{CORAL}" opacity="0.85"/>
 
-    <!-- Wide Tilted Stickers (zero clipping!) -->
     <g transform="rotate(-2.2 122 76)">
       <rect x="32" y="64" width="182" height="24" rx="5" fill="{AMBER}"/>
       <text x="123" y="79.5" text-anchor="middle" font-family="{FONT_MONO}" font-size="8.3" font-weight="800" letter-spacing="0.4" fill="{INK}">{esc(ROLE_LINE.upper())}</text>
     </g>
     <g transform="rotate(2.8 266 76)">
       <rect x="226" y="64" width="82" height="24" rx="5" fill="{INDIGO}"/>
-      <text x="267" y="79.5" text-anchor="middle" font-family="{FONT_MONO}" font-size="8.8" font-weight="800" letter-spacing="0.7" fill="#FFFFFF">VOL. 04</text>
+      <text x="267" y="79.5" text-anchor="middle" font-family="{FONT_MONO}" font-size="8.8" font-weight="800" letter-spacing="0.7" fill="#FFFFFF">VOL. 05</text>
     </g>
 
     <text x="35" y="153" font-family="{FONT_SANS}" font-size="60" font-weight="900" letter-spacing="-2.4" fill="{INDIGO}" opacity="0.45">Devian</text>
@@ -507,7 +515,6 @@ def render_hero(m: dict[str, Any]) -> str:
 
     {mug}
 
-    <!-- Tilted Cream Backing Card -->
     <g transform="rotate(3.5 675 184)">
       <rect x="502" y="72" width="350" height="214" rx="16" fill="{CREAM}" opacity="0.92"/>
       <rect x="518" y="88" width="68" height="10" rx="5" fill="{INK}" opacity="0.16"/>
@@ -522,8 +529,8 @@ def render_hero(m: dict[str, Any]) -> str:
     <circle cx="523" cy="96" r="4.2" fill="{AMBER}"/>
     <circle cx="538" cy="96" r="4.2" fill="{MINT}"/>
     <text x="556" y="99.5" font-family="{FONT_MONO}" font-size="9.2" fill="{MUTED}">activity-chart.live</text>
-    <rect x="760" y="88" width="48" height="16" rx="4" fill="{MINT}" fill-opacity="0.16"/>
-    <text x="784" y="99" text-anchor="middle" font-family="{FONT_MONO}" font-size="7.8" font-weight="800" fill="{MINT}">OHLC</text>
+    <rect x="752" y="88" width="46" height="16" rx="4" fill="{MINT}" fill-opacity="0.16"/>
+    <text x="775" y="99" text-anchor="middle" font-family="{FONT_MONO}" font-size="7.8" font-weight="800" fill="{MINT}">OHLC</text>
 
     <text x="514" y="140" font-family="{FONT_SANS}" font-size="30" font-weight="900" letter-spacing="-1" fill="{CREAM}">{m['total']:,}</text>
     <text x="600" y="130" font-family="{FONT_MONO}" font-size="8.6" font-weight="700" fill="{MINT}">▲ {m['active_days']}D ACTIVE</text>
@@ -540,20 +547,18 @@ def render_hero(m: dict[str, Any]) -> str:
 
     <text x="514" y="264" font-family="{FONT_MONO}" font-size="8.2" font-weight="700" fill="{MUTED}">PEAK</text>
     <text x="548" y="264" font-family="{FONT_MONO}" font-size="8.6" font-weight="800" fill="{AMBER}">{esc(m['best_month_name'].upper())} · {m['best_month_val']}</text>
-    <text x="822" y="264" text-anchor="end" font-family="{FONT_MONO}" font-size="8.4" font-weight="700" fill="{CYAN}">STREAK {m['longest_streak']}D</text>
+    <text x="822" y="264" text-anchor="end" font-family="{FONT_MONO}" font-size="8.4" font-weight="700" fill="{CYAN}">MAX {m['peak_cnt']}/DAY</text>
 
-    <!-- REPOS badge cleanly left of chart text (ZERO overlap with PEAK MAY · 128!) -->
     <g transform="rotate(-4.5 446 270)">
       <rect x="404" y="248" width="84" height="42" rx="10" fill="{MINT}"/>
       <text x="446" y="264" text-anchor="middle" font-family="{FONT_MONO}" font-size="7.4" font-weight="800" fill="{INK}">REPOS</text>
       <text x="446" y="282.5" text-anchor="middle" font-family="{FONT_SANS}" font-size="19" font-weight="900" fill="{INK}">{m['public_repos']}</text>
     </g>
 
-    <!-- STARS badge cleanly below FY2026 status pill (10px+ gap!) -->
     <g transform="rotate(4.5 828 74)">
       <rect x="788" y="56" width="84" height="34" rx="9" fill="{CORAL}"/>
-      <text x="830" y="70" text-anchor="middle" font-family="{FONT_MONO}" font-size="7.2" font-weight="800" fill="#FFFFFF">STARS</text>
-      <text x="830" y="84.5" text-anchor="middle" font-family="{FONT_SANS}" font-size="14.5" font-weight="900" fill="#FFFFFF">★ {m['total_stars']}</text>
+      <text x="830" y="70" text-anchor="middle" font-family="{FONT_MONO}" font-size="7.2" font-weight="800" fill="#FFFFFF">{tr_lbl}</text>
+      <text x="830" y="84.5" text-anchor="middle" font-family="{FONT_SANS}" font-size="14.5" font-weight="900" fill="#FFFFFF">{tr_val}</text>
     </g>
 
     <rect x="0" y="324" width="{w}" height="42" fill="url(#ribbonGrad)"/>
@@ -564,48 +569,51 @@ def render_hero(m: dict[str, Any]) -> str:
 </svg>"""
 
 
-def _icon_svg(kind: str, col: str) -> str:
+def _icon_svg(kind: str, col: str, cx: float = 16, cy: float = 17) -> str:
     if kind == "globe":
-        return f'<circle cx="16" cy="17" r="6" fill="none" stroke="{col}" stroke-width="1.5"/><ellipse cx="16" cy="17" rx="2.7" ry="6" fill="none" stroke="{col}" stroke-width="1.2"/><line x1="10" y1="17" x2="22" y2="17" stroke="{col}" stroke-width="1.2"/>'
+        return f'<circle cx="{cx}" cy="{cy}" r="6" fill="none" stroke="{col}" stroke-width="1.5"/><ellipse cx="{cx}" cy="{cy}" rx="2.7" ry="6" fill="none" stroke="{col}" stroke-width="1.2"/><line x1="{cx - 6}" y1="{cy}" x2="{cx + 6}" y2="{cy}" stroke="{col}" stroke-width="1.2"/>'
     if kind == "in":
-        return f'<rect x="10" y="11" width="12" height="12" rx="2.5" fill="none" stroke="{col}" stroke-width="1.5"/><text x="16" y="20.2" text-anchor="middle" font-family="{FONT_SANS}" font-size="8" font-weight="900" fill="{col}">in</text>'
+        return f'<rect x="{cx - 6}" y="{cy - 6}" width="12" height="12" rx="2.5" fill="none" stroke="{col}" stroke-width="1.5"/><text x="{cx}" y="{cy + 3.2}" text-anchor="middle" font-family="{FONT_SANS}" font-size="8" font-weight="900" fill="{col}">in</text>'
     if kind == "id":
-        return f'<circle cx="16" cy="17" r="6.2" fill="{col}" fill-opacity="0.2" stroke="{col}" stroke-width="1.4"/><text x="16" y="19.8" text-anchor="middle" font-family="{FONT_MONO}" font-size="6.4" font-weight="900" fill="{col}">iD</text>'
+        return f'<circle cx="{cx}" cy="{cy}" r="6.2" fill="{col}" fill-opacity="0.2" stroke="{col}" stroke-width="1.4"/><text x="{cx}" y="{cy + 2.8}" text-anchor="middle" font-family="{FONT_MONO}" font-size="6.4" font-weight="900" fill="{col}">iD</text>'
     if kind == "bookmark":
-        return f'<path d="M12 11.5 h8 v11.5 l-4-3 -4 3 z" fill="none" stroke="{col}" stroke-width="1.5" stroke-linejoin="round"/>'
+        return f'<path d="M{cx - 4} {cy - 5.5} h8 v11.5 l-4-3 -4 3 z" fill="none" stroke="{col}" stroke-width="1.5" stroke-linejoin="round"/>'
     if kind == "doc":
-        return f'<circle cx="13.5" cy="17" r="3" fill="{col}"/><ellipse cx="18.8" cy="17" rx="1.6" ry="2.8" fill="{col}"/><ellipse cx="21.8" cy="17" rx="0.7" ry="2.4" fill="{col}"/>'
+        return f'<circle cx="{cx - 2.5}" cy="{cy}" r="3" fill="{col}"/><ellipse cx="{cx + 2.8}" cy="{cy}" rx="1.6" ry="2.8" fill="{col}"/><ellipse cx="{cx + 5.8}" cy="{cy}" rx="0.7" ry="2.4" fill="{col}"/>'
     if kind == "x":
-        return f'<path d="M12 11.5 L20.5 22.5 M20.5 11.5 L12 22.5" stroke="{col}" stroke-width="1.9" stroke-linecap="round"/>'
+        return f'<path d="M{cx - 5.2} {cy - 5.8} L{cx + 5.2} {cy + 5.8} M{cx + 5.2} {cy - 5.8} L{cx - 5.2} {cy + 5.8}" stroke="{col}" stroke-width="2.2" stroke-linecap="round"/>'
     if kind == "play":
-        return f'<rect x="9.5" y="12.2" width="13" height="9.6" rx="2.5" fill="none" stroke="{col}" stroke-width="1.5"/><path d="M14.6 14.7 L18.6 17 L14.6 19.3 Z" fill="{col}"/>'
+        return f'<rect x="{cx - 6.5}" y="{cy - 4.8}" width="13" height="9.6" rx="2.5" fill="none" stroke="{col}" stroke-width="1.5"/><path d="M{cx - 1.4} {cy - 2.3} L{cx + 2.6} {cy} L{cx - 1.4} {cy + 2.3} Z" fill="{col}"/>'
     return ""
 
 
 def render_link_key(label: str, accent: str, icon_kind: str, w: int) -> str:
-    """Tactile hardware keycap pill with crisp bottom bevel shadow."""
     h = 38
-    tx = 29 if icon_kind != "x" else 31
+    if not label:
+        return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-label="{esc(icon_kind.upper())}">
+  <rect x="0.75" y="3.5" width="{w - 1.5}" height="{h - 4.5}" rx="9" fill="#07090F"/>
+  <rect x="0.75" y="0.75" width="{w - 1.5}" height="{h - 5}" rx="9" fill="{PANEL_2}" stroke="{accent}" stroke-opacity="0.42" stroke-width="1.3"/>
+  {_icon_svg(icon_kind, accent, cx=w / 2, cy=17)}
+</svg>"""
     return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-label="{esc(label)}">
   <rect x="0.75" y="3.5" width="{w - 1.5}" height="{h - 4.5}" rx="9" fill="#07090F"/>
   <rect x="0.75" y="0.75" width="{w - 1.5}" height="{h - 5}" rx="9" fill="{PANEL_2}" stroke="{accent}" stroke-opacity="0.42" stroke-width="1.3"/>
-  {_icon_svg(icon_kind, accent)}
-  <text x="{tx}" y="20.4" font-family="{FONT_MONO}" font-size="9.8" font-weight="800" letter-spacing="0.6" fill="{CREAM}">{esc(label)}</text>
+  {_icon_svg(icon_kind, accent, cx=16, cy=17)}
+  <text x="29" y="20.4" font-family="{FONT_MONO}" font-size="9.8" font-weight="800" letter-spacing="0.6" fill="{CREAM}">{esc(label)}</text>
 </svg>"""
 
 
 def render_skyline(m: dict[str, Any]) -> str:
-    """3D Isometric Contribution Skyline extruded from real daily GitHub commits."""
-    w, h = 900, 326
+    w, h = 900, 336
     day_map: dict[dt.date, int] = m["day_map"]
     jan1 = dt.date(YEAR, 1, 1)
     start = jan1 - dt.timedelta(days=jan1.weekday())
     end = dt.date(YEAR, 12, 31)
     max_cnt = max(max(day_map.values()) if day_map else 1, 1)
 
-    dx_col, dy_col = 13.0, -1.8
+    dx_col, dy_col = 13.0, -1.25
     dx_row, dy_row = 11.2, 8.2
-    base_ox, base_oy = 70, 194
+    base_ox, base_oy = 68, 206
 
     def iso_pt(col: float, row: float, z: float = 0.0) -> tuple[float, float]:
         return (
@@ -652,7 +660,7 @@ def render_skyline(m: dict[str, Any]) -> str:
     peak_xy = None
     s_c, s_r = 0.80, 0.78
     for c, r, d, cnt in cells:
-        z = 2.0 if cnt == 0 else (5.0 + (cnt / max_cnt) * 56.0)
+        z = 2.0 if cnt == 0 else (5.0 + (cnt / max_cnt) * 52.0)
         b0, b1, b2, b3 = iso_pt(c, r, 0), iso_pt(c + s_c, r, 0), iso_pt(c + s_c, r + s_r, 0), iso_pt(c, r + s_r, 0)
         t0, t1, t2, t3 = iso_pt(c, r, z), iso_pt(c + s_c, r, z), iso_pt(c + s_c, r + s_r, z), iso_pt(c, r + s_r, z)
         top_c, front_c, side_c = block_colors(cnt)
@@ -670,11 +678,14 @@ def render_skyline(m: dict[str, Any]) -> str:
     beacon_svg = ""
     if peak_xy:
         px, py = peak_xy
+        pill_y = max(68.0, py - 38.0)
+        line_top = pill_y + 18.0
+        pill_x = max(24.0, min(w - 108.0, px - 42.0))
         beacon_svg = (
-            f'<line x1="{px:.1f}" y1="{py:.1f}" x2="{px:.1f}" y2="{py - 20:.1f}" stroke="{CREAM}" stroke-width="1.3" stroke-dasharray="2,2"/>'
-            f'<circle cx="{px:.1f}" cy="{py - 20:.1f}" r="3.2" fill="{AMBER}"/>'
-            f'<rect x="{px - 40:.1f}" y="{py - 40:.1f}" width="80" height="18" rx="9" fill="{AMBER}"/>'
-            f'<text x="{px:.1f}" y="{py - 28.2:.1f}" text-anchor="middle" font-family="{FONT_MONO}" font-size="7.9" font-weight="900" fill="{INK}">PEAK {m["peak_cnt"]}/DAY</text>'
+            f'<line x1="{px:.1f}" y1="{py:.1f}" x2="{px:.1f}" y2="{line_top:.1f}" stroke="{CREAM}" stroke-width="1.2" stroke-dasharray="2,2"/>'
+            f'<circle cx="{px:.1f}" cy="{line_top:.1f}" r="3" fill="{AMBER}"/>'
+            f'<rect x="{pill_x:.1f}" y="{pill_y:.1f}" width="84" height="18" rx="9" fill="{AMBER}"/>'
+            f'<text x="{pill_x + 42:.1f}" y="{pill_y + 11.8:.1f}" text-anchor="middle" font-family="{FONT_MONO}" font-size="7.9" font-weight="900" fill="{INK}">PEAK {m["peak_cnt"]}/DAY</text>'
         )
 
     month_svg = []
@@ -683,7 +694,7 @@ def render_skyline(m: dict[str, Any]) -> str:
         w_idx = max(0, min(52, (first - start).days // 7))
         mp = iso_pt(w_idx + 1.0, 7.8)
         month_svg.append(
-            f'<text x="{mp[0]:.1f}" y="{mp[1] + 10:.1f}" text-anchor="middle" font-family="{FONT_MONO}" font-size="7.8" font-weight="700" fill="{MUTED}">{MONTH_NAMES[mo].upper()}</text>'
+            f'<text x="{mp[0]:.1f}" y="{mp[1] + 9:.1f}" text-anchor="middle" font-family="{FONT_MONO}" font-size="7.8" font-weight="700" fill="{MUTED}">{MONTH_NAMES[mo].upper()}</text>'
         )
 
     stat_pills = [
@@ -696,13 +707,13 @@ def render_skyline(m: dict[str, Any]) -> str:
     sx = 478
     for lbl, val, bg, ink, pw in stat_pills:
         pill_svg.append(
-            f'<rect x="{sx}" y="18" width="{pw}" height="32" rx="8" fill="{bg}"/>'
-            f'<text x="{sx + pw / 2:.1f}" y="29" text-anchor="middle" font-family="{FONT_MONO}" font-size="6.8" font-weight="800" fill="{ink}" opacity="0.72">{lbl}</text>'
-            f'<text x="{sx + pw / 2:.1f}" y="44" text-anchor="middle" font-family="{FONT_SANS}" font-size="12.5" font-weight="900" fill="{ink}">{val}</text>'
+            f'<rect x="{sx}" y="16" width="{pw}" height="32" rx="8" fill="{bg}"/>'
+            f'<text x="{sx + pw / 2:.1f}" y="27" text-anchor="middle" font-family="{FONT_MONO}" font-size="6.8" font-weight="800" fill="{ink}" opacity="0.72">{lbl}</text>'
+            f'<text x="{sx + pw / 2:.1f}" y="42" text-anchor="middle" font-family="{FONT_SANS}" font-size="12.5" font-weight="900" fill="{ink}">{val}</text>'
         )
         sx += pw + 8
 
-    mx0, my_base = 768, 288
+    mx0, my_base = 768, 298
     m_max = max(m["monthly"]) or 1
     eq_bars = []
     for i, mv in enumerate(m["monthly"]):
@@ -714,7 +725,7 @@ def render_skyline(m: dict[str, Any]) -> str:
 
     return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-label="3D Isometric Contribution Skyline {YEAR}">
   <defs>
-    <radialGradient id="skyGlow" cx="48%" cy="46%" r="52%">
+    <radialGradient id="skyGlow" cx="48%" cy="50%" r="52%">
       <stop offset="0%" stop-color="{INDIGO}" stop-opacity="0.16"/>
       <stop offset="65%" stop-color="{MINT}" stop-opacity="0.06"/>
       <stop offset="100%" stop-color="{PANEL}" stop-opacity="0"/>
@@ -727,8 +738,8 @@ def render_skyline(m: dict[str, Any]) -> str:
     <rect x="0" y="0" width="{w}" height="{h}" fill="#111520"/>
     <rect x="0" y="0" width="{w}" height="{h}" fill="url(#skyGlow)"/>
 
-    <text x="28" y="34" font-family="{FONT_MONO}" font-size="9.5" font-weight="800" letter-spacing="1.4" fill="{MINT}">3D CONTRIBUTION SKYLINE</text>
-    <text x="28" y="51" font-family="{FONT_SANS}" font-size="17" font-weight="800" fill="{CREAM}">{YEAR} Output City</text>
+    <text x="28" y="32" font-family="{FONT_MONO}" font-size="9.5" font-weight="800" letter-spacing="1.4" fill="{MINT}">3D CONTRIBUTION SKYLINE</text>
+    <text x="28" y="49" font-family="{FONT_SANS}" font-size="17" font-weight="800" fill="{CREAM}">{YEAR} Output City</text>
     {"".join(pill_svg)}
 
     {platform_svg}
@@ -736,14 +747,14 @@ def render_skyline(m: dict[str, Any]) -> str:
     {beacon_svg}
     {"".join(month_svg)}
 
-    <rect x="28" y="278" width="10" height="10" rx="2" fill="#5B6AF0"/>
-    <rect x="42" y="278" width="10" height="10" rx="2" fill="#38BDF8"/>
-    <rect x="56" y="278" width="10" height="10" rx="2" fill="#2EE59D"/>
-    <rect x="70" y="278" width="10" height="10" rx="2" fill="#FFC145"/>
-    <text x="88" y="286.5" font-family="{FONT_MONO}" font-size="8.5" font-weight="700" fill="{MUTED}">HEIGHT = DAILY COMMIT INTENSITY</text>
+    <rect x="28" y="288" width="10" height="10" rx="2" fill="#5B6AF0"/>
+    <rect x="42" y="288" width="10" height="10" rx="2" fill="#38BDF8"/>
+    <rect x="56" y="288" width="10" height="10" rx="2" fill="#2EE59D"/>
+    <rect x="70" y="288" width="10" height="10" rx="2" fill="#FFC145"/>
+    <text x="88" y="296.5" font-family="{FONT_MONO}" font-size="8.5" font-weight="700" fill="{MUTED}">HEIGHT = DAILY COMMIT INTENSITY</text>
 
     {"".join(eq_bars)}
-    <text x="868" y="303" text-anchor="end" font-family="{FONT_MONO}" font-size="7.5" fill="{MUTED}">MONTHLY · {esc(m['best_month_name'].upper())} PEAK</text>
+    <text x="868" y="313" text-anchor="end" font-family="{FONT_MONO}" font-size="7.5" fill="{MUTED}">MONTHLY · {esc(m['best_month_name'].upper())} PEAK</text>
   </g>
   <rect x="0.75" y="0.75" width="{w - 1.5}" height="{h - 1.5}" rx="18" fill="none" stroke="{LINE}" stroke-width="1.3"/>
 </svg>"""
@@ -751,174 +762,343 @@ def render_skyline(m: dict[str, Any]) -> str:
 
 def render_projects_banner() -> str:
     w, h = 900, 42
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-label="Selected Builds Showcase Header">
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-label="Featured Builds Showcase Header">
   {_spark_star(16, 21, 9, AMBER, 0.95)}
   <text x="34" y="27" font-family="{FONT_SANS}" font-size="18" font-weight="900" letter-spacing="-0.3" fill="{CREAM}">Featured Builds</text>
-  <rect x="190" y="10" width="84" height="22" rx="11" fill="{INDIGO}" fill-opacity="0.2" stroke="{INDIGO}" stroke-opacity="0.5"/>
-  <text x="232" y="24.5" text-anchor="middle" font-family="{FONT_MONO}" font-size="8.6" font-weight="800" fill="{INDIGO}">5 LIVE SHOTS</text>
-  <line x1="290" y1="21" x2="706" y2="21" stroke="{LINE}" stroke-width="1.2" stroke-dasharray="3,4"/>
-  <text x="892" y="24.5" text-anchor="end" font-family="{FONT_MONO}" font-size="9" font-weight="700" fill="{MUTED}">CLICK ANY SHOT TO OPEN REPO ↗</text>
+  <rect x="190" y="10" width="90" height="22" rx="11" fill="{INDIGO}" fill-opacity="0.2" stroke="{INDIGO}" stroke-opacity="0.5"/>
+  <text x="235" y="24.5" text-anchor="middle" font-family="{FONT_MONO}" font-size="8.4" font-weight="800" fill="{INDIGO}">6 SHOWCASES</text>
+  <line x1="296" y1="21" x2="700" y2="21" stroke="{LINE}" stroke-width="1.2" stroke-dasharray="3,4"/>
+  <text x="892" y="24.5" text-anchor="end" font-family="{FONT_MONO}" font-size="9" font-weight="700" fill="{MUTED}">CLICK ANY CARD TO EXPLORE ↗</text>
 </svg>"""
+
+
+def _lang_tag(lang: str, stars: int) -> str:
+    return f"{lang} · ★{stars}" if stars > 0 else lang
 
 
 def render_project_card(proj: dict[str, Any], m: dict[str, Any]) -> str:
-    """Visual product-mockup showcase cards (zero text-only boxes)."""
-    info = m["repo_map"].get(proj["repo"], {})
-    lang = (info.get("primaryLanguage") or {}).get("name") or "Web"
-    stars = int(info.get("stargazerCount", 0))
     slug = proj["slug"]
+    repo_name = proj["repo"]
+    info = m["repo_map"].get(repo_name, {}) if repo_name else {}
+    lang = (info.get("primaryLanguage") or {}).get("name") or ("TypeScript" if slug == "nemos" else "Web")
+    stars = int(info.get("stargazerCount", 0))
 
     if slug == "meridian":
-        w, h = 900, 258
-        return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-label="Meridian Market Intelligence Showcase">
+        w, h = 900, 272
+        ltag = _lang_tag(lang, stars)
+        return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-label="Meridian Market Intelligence">
   <defs>
-    <linearGradient id="mrdnBg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#172A4F"/>
-      <stop offset="52%" stop-color="#122138"/>
-      <stop offset="100%" stop-color="#0E3B33"/>
+    <linearGradient id="merIvory" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FAF8F3"/>
+      <stop offset="100%" stop-color="#EEEAE0"/>
     </linearGradient>
-    <pattern id="mrdnDots" width="18" height="18" patternUnits="userSpaceOnUse">
-      <circle cx="2" cy="2" r="1" fill="{CREAM}" opacity="0.1"/>
-    </pattern>
-    <linearGradient id="mArea" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="{MINT}" stop-opacity="0.32"/>
-      <stop offset="100%" stop-color="{MINT}" stop-opacity="0"/>
-    </linearGradient>
-    <clipPath id="mClip"><rect x="0" y="0" width="{w}" height="{h}" rx="18"/></clipPath>
+    <radialGradient id="globeSea" cx="38%" cy="35%" r="65%">
+      <stop offset="0%" stop-color="#ECE4D2"/>
+      <stop offset="70%" stop-color="#CFC3AB"/>
+      <stop offset="100%" stop-color="#A89A80"/>
+    </radialGradient>
+    <clipPath id="merClip"><rect x="0" y="0" width="{w}" height="{h}" rx="18"/></clipPath>
+    <clipPath id="gClip"><circle cx="722" cy="158" r="34"/></clipPath>
   </defs>
-  <g clip-path="url(#mClip)">
-    <rect x="0" y="0" width="{w}" height="{h}" fill="url(#mrdnBg)"/>
-    <rect x="0" y="0" width="{w}" height="{h}" fill="url(#mrdnDots)"/>
-    <circle cx="720" cy="40" r="180" fill="{MINT}" opacity="0.12"/>
-    {_spark_star(310, 42, 10, AMBER, 0.9)}
+  <g clip-path="url(#merClip)">
+    <rect x="0" y="0" width="{w}" height="{h}" fill="url(#merIvory)"/>
 
-    <rect x="30" y="30" width="54" height="22" rx="6" fill="{AMBER}"/>
-    <text x="57" y="45" text-anchor="middle" font-family="{FONT_MONO}" font-size="9.5" font-weight="900" fill="{INK}">MRDN</text>
-    <rect x="92" y="30" width="108" height="22" rx="6" fill="{INK}" fill-opacity="0.45" stroke="{CREAM}" stroke-opacity="0.22"/>
-    <text x="146" y="45" text-anchor="middle" font-family="{FONT_MONO}" font-size="8.2" font-weight="700" fill="{MINT}">FEATURED BUILD</text>
+    <rect x="0" y="0" width="{w}" height="32" fill="#111419"/>
+    <text x="26" y="20" font-family="{FONT_MONO}" font-size="8.2" font-weight="700" letter-spacing="0.6" fill="#E6E2D8">MERIDIAN DESK</text>
+    <rect x="134" y="10" width="96" height="14" rx="3" fill="#1F2937"/>
+    <text x="182" y="19.8" text-anchor="middle" font-family="{FONT_MONO}" font-size="7.2" font-weight="700" fill="{MINT}">BBCA +1.67%</text>
+    <rect x="240" y="10" width="106" height="14" rx="3" fill="#1F2937"/>
+    <text x="293" y="19.8" text-anchor="middle" font-family="{FONT_MONO}" font-size="7.2" font-weight="700" fill="{MINT}">BMRI +0.50%</text>
+    <rect x="356" y="10" width="104" height="14" rx="3" fill="#1F2937"/>
+    <text x="408" y="19.8" text-anchor="middle" font-family="{FONT_MONO}" font-size="7.2" font-weight="700" fill="#F5EFE4">BI-RATE 5.75%</text>
+    <rect x="470" y="10" width="108" height="14" rx="3" fill="#1F2937"/>
+    <text x="524" y="19.8" text-anchor="middle" font-family="{FONT_MONO}" font-size="7.2" font-weight="700" fill="{MINT}">SRBI 12M 7.12%</text>
+    <rect x="588" y="10" width="110" height="14" rx="3" fill="#1F2937"/>
+    <text x="643" y="19.8" text-anchor="middle" font-family="{FONT_MONO}" font-size="7.2" font-weight="700" fill="{CORAL}">USD/IDR 16,185</text>
+    <text x="874" y="20" text-anchor="end" font-family="{FONT_MONO}" font-size="7.6" font-weight="700" fill="{MINT}">● ACTIVE IDX &amp; MACRO</text>
 
-    <text x="30" y="106" font-family="{FONT_SANS}" font-size="34" font-weight="900" letter-spacing="-1" fill="{CREAM}">Meridian</text>
-    <text x="30" y="140" font-family="{FONT_SANS}" font-size="22" font-weight="700" letter-spacing="-0.4" fill="{CREAM}" opacity="0.82">Market Intelligence</text>
-    <text x="30" y="168" font-family="{FONT_MONO}" font-size="9.4" font-weight="600" fill="{CYAN}">MULTI-ASSET · MACRO · RESEARCH</text>
+    <rect x="32" y="50" width="46" height="19" rx="4" fill="#111419"/>
+    <text x="55" y="62.5" text-anchor="middle" font-family="{FONT_MONO}" font-size="8.2" font-weight="800" fill="{AMBER}">MRDN</text>
+    <text x="88" y="62.5" font-family="{FONT_MONO}" font-size="8" font-weight="700" letter-spacing="1" fill="#6E6A60">INDEPENDENT EQUITY &amp; MACRO RESEARCH</text>
 
-    <rect x="30" y="198" width="96" height="28" rx="14" fill="{CREAM}"/>
-    <text x="78" y="216" text-anchor="middle" font-family="{FONT_MONO}" font-size="9.2" font-weight="900" fill="{INK}">OPEN ↗</text>
-    <rect x="136" y="198" width="118" height="28" rx="14" fill="{INK}" fill-opacity="0.55" stroke="{CREAM}" stroke-opacity="0.2"/>
-    <circle cx="152" cy="212" r="4" fill="#5B9BD5"/>
-    <text x="163" y="215.5" font-family="{FONT_MONO}" font-size="9" font-weight="700" fill="{CREAM}">{esc(lang)} · ★{stars}</text>
+    <text x="32" y="106" font-family="{FONT_SERIF}" font-size="33" font-weight="700" fill="#121417">Meridian Market</text>
+    <text x="32" y="144" font-family="{FONT_SERIF}" font-size="33" font-weight="700" fill="#121417">Intelligence.</text>
 
-    <g transform="rotate(-1.5 622 146)">
-      <rect x="366" y="42" width="510" height="224" rx="14" fill="#090C12" opacity="0.65"/>
-      <rect x="358" y="32" width="510" height="224" rx="14" fill="#0D1119" stroke="{CREAM}" stroke-opacity="0.24" stroke-width="1.3"/>
-      <rect x="359" y="33" width="508" height="26" rx="12" fill="#151B28"/>
-      <rect x="359" y="47" width="508" height="12" fill="#151B28"/>
-      <circle cx="375" cy="46" r="3.6" fill="{CORAL}"/>
-      <circle cx="388" cy="46" r="3.6" fill="{AMBER}"/>
-      <circle cx="401" cy="46" r="3.6" fill="{MINT}"/>
-      <rect x="424" y="40" width="136" height="12" rx="6" fill="#0D1119"/>
-      <rect x="782" y="39" width="70" height="14" rx="7" fill="{MINT}" fill-opacity="0.18"/>
-      <text x="817" y="49" text-anchor="middle" font-family="{FONT_MONO}" font-size="7" font-weight="800" fill="{MINT}">● LIVE FEED</text>
+    <text x="32" y="176" font-family="{FONT_SANS}" font-size="11.5" fill="#4B4842">Primary-source research on banking, monetary policy,</text>
+    <text x="32" y="193" font-family="{FONT_SANS}" font-size="11.5" fill="#4B4842">sovereign yield curves &amp; quantitative portfolio risk.</text>
 
-      <rect x="366" y="66" width="56" height="178" rx="8" fill="#141926"/>
-      <rect x="374" y="76" width="40" height="14" rx="4" fill="{INDIGO}" fill-opacity="0.35"/>
-      <rect x="374" y="98" width="40" height="10" rx="3" fill="{LINE}"/>
-      <rect x="374" y="114" width="32" height="10" rx="3" fill="{LINE}"/>
-      <rect x="374" y="130" width="40" height="10" rx="3" fill="{LINE}"/>
-      <rect x="374" y="146" width="28" height="10" rx="3" fill="{LINE}"/>
-      <circle cx="394" cy="222" r="10" fill="{AMBER}" opacity="0.85"/>
+    <rect x="32" y="216" width="114" height="32" rx="6" fill="#111419"/>
+    <text x="89" y="235.5" text-anchor="middle" font-family="{FONT_MONO}" font-size="9" font-weight="800" fill="#FAF8F3">OPEN REPO ↗</text>
 
-      <rect x="430" y="66" width="290" height="120" rx="8" fill="#121722" stroke="{LINE}"/>
-      <line x1="440" y1="96" x2="710" y2="96" stroke="#1E2536" stroke-dasharray="2,3"/>
-      <line x1="440" y1="128" x2="710" y2="128" stroke="#1E2536" stroke-dasharray="2,3"/>
-      <line x1="440" y1="160" x2="710" y2="160" stroke="#1E2536" stroke-dasharray="2,3"/>
-      <path d="M 442 162 L 472 150 L 502 154 L 532 132 L 562 138 L 592 114 L 622 120 L 652 98 L 682 104 L 708 82 L 708 176 L 442 176 Z" fill="url(#mArea)"/>
-      <path d="M 442 162 L 472 150 L 502 154 L 532 132 L 562 138 L 592 114 L 622 120 L 652 98 L 682 104 L 708 82" fill="none" stroke="{MINT}" stroke-width="2.2" stroke-linecap="round"/>
-      <rect x="454" y="144" width="8" height="20" rx="1.5" fill="{MINT}"/><line x1="458" y1="138" x2="458" y2="168" stroke="{MINT}" stroke-width="1"/>
-      <rect x="478" y="138" width="8" height="18" rx="1.5" fill="{CORAL}"/><line x1="482" y1="132" x2="482" y2="162" stroke="{CORAL}" stroke-width="1"/>
-      <rect x="502" y="142" width="8" height="22" rx="1.5" fill="{MINT}"/>
-      <rect x="526" y="122" width="8" height="28" rx="1.5" fill="{MINT}"/><line x1="530" y1="115" x2="530" y2="155" stroke="{MINT}" stroke-width="1"/>
-      <rect x="550" y="126" width="8" height="16" rx="1.5" fill="{CORAL}"/>
-      <rect x="574" y="110" width="8" height="28" rx="1.5" fill="{MINT}"/><line x1="578" y1="103" x2="578" y2="144" stroke="{MINT}" stroke-width="1"/>
-      <rect x="598" y="106" width="8" height="20" rx="1.5" fill="{MINT}"/>
-      <rect x="622" y="112" width="8" height="16" rx="1.5" fill="{CORAL}"/>
-      <rect x="646" y="92" width="8" height="28" rx="1.5" fill="{MINT}"/><line x1="650" y1="84" x2="650" y2="126" stroke="{MINT}" stroke-width="1"/>
-      <rect x="670" y="96" width="8" height="16" rx="1.5" fill="{CORAL}"/>
-      <rect x="694" y="78" width="8" height="28" rx="1.5" fill="{MINT}"/>
+    <rect x="156" y="216" width="108" height="32" rx="6" fill="#FFFFFF" stroke="#D5CFC1" stroke-width="1.2"/>
+    <circle cx="174" cy="232" r="4" fill="#2F6FD6"/>
+    <text x="184" y="235.5" font-family="{FONT_MONO}" font-size="9" font-weight="700" fill="#1A1D22">{esc(ltag)}</text>
 
-      <rect x="430" y="194" width="90" height="50" rx="6" fill="{MINT}" opacity="0.8"/>
-      <rect x="526" y="194" width="60" height="50" rx="6" fill="{INDIGO}" opacity="0.85"/>
-      <rect x="592" y="194" width="66" height="24" rx="5" fill="{AMBER}" opacity="0.9"/>
-      <rect x="592" y="222" width="66" height="22" rx="5" fill="{CORAL}" opacity="0.85"/>
-      <rect x="664" y="194" width="56" height="50" rx="6" fill="{CYAN}" opacity="0.8"/>
+    <rect x="274" y="216" width="112" height="32" rx="6" fill="#FFFFFF" stroke="#D5CFC1" stroke-width="1.2"/>
+    <text x="330" y="235.5" text-anchor="middle" font-family="{FONT_MONO}" font-size="8.4" font-weight="700" fill="#4B4842">KBMI 4 · MACRO</text>
 
-      <rect x="728" y="66" width="130" height="178" rx="8" fill="#121722" stroke="{LINE}"/>
-      <rect x="738" y="78" width="76" height="8" rx="4" fill="{CREAM}" opacity="0.75"/>
-      <rect x="738" y="96" width="108" height="12" rx="3" fill="{MINT}" fill-opacity="0.24"/>
-      <rect x="738" y="96" width="78" height="12" rx="3" fill="{MINT}" fill-opacity="0.45"/>
-      <rect x="738" y="114" width="108" height="12" rx="3" fill="{MINT}" fill-opacity="0.18"/>
-      <rect x="738" y="114" width="52" height="12" rx="3" fill="{MINT}" fill-opacity="0.38"/>
-      <rect x="738" y="132" width="108" height="12" rx="3" fill="{CORAL}" fill-opacity="0.18"/>
-      <rect x="738" y="132" width="68" height="12" rx="3" fill="{CORAL}" fill-opacity="0.42"/>
-      <rect x="738" y="150" width="108" height="12" rx="3" fill="{CORAL}" fill-opacity="0.22"/>
-      <rect x="738" y="150" width="90" height="12" rx="3" fill="{CORAL}" fill-opacity="0.48"/>
-      <rect x="738" y="176" width="108" height="22" rx="5" fill="{AMBER}"/>
-      <text x="792" y="190.5" text-anchor="middle" font-family="{FONT_MONO}" font-size="8" font-weight="900" fill="{INK}">ANALYZE</text>
-      <rect x="738" y="206" width="108" height="24" rx="5" fill="#1B2334"/>
-      <path d="M 746 222 L 762 216 L 778 220 L 794 212 L 810 215 L 828 210 L 838 212" fill="none" stroke="{CYAN}" stroke-width="1.8"/>
+    <rect x="444" y="48" width="428" height="206" rx="12" fill="#FFFFFF" stroke="#DDD7C8" stroke-width="1.3"/>
+    <circle cx="462" cy="68" r="3" fill="#111419"/>
+    <text x="472" y="71.5" font-family="{FONT_SERIF}" font-size="12.5" font-weight="700" fill="#121417">Market Liquidity Console</text>
+    <rect x="782" y="58" width="74" height="18" rx="9" fill="#F4F1EA" stroke="#DCD6C8"/>
+    <text x="819" y="70" text-anchor="middle" font-family="{FONT_MONO}" font-size="6.8" font-weight="700" fill="#6E6A60">LIVE DESK</text>
+
+    <rect x="460" y="84" width="396" height="22" rx="6" fill="#F3F0E8"/>
+    <rect x="463" y="87" width="128" height="16" rx="4" fill="#FFFFFF" stroke="#E0DBD0"/>
+    <text x="527" y="98" text-anchor="middle" font-family="{FONT_SANS}" font-size="8" font-weight="700" fill="#121417">Capital Flows</text>
+    <text x="658" y="98" text-anchor="middle" font-family="{FONT_SANS}" font-size="8" fill="#6E6A60">Sovereign Curve</text>
+    <text x="788" y="98" text-anchor="middle" font-family="{FONT_SANS}" font-size="8" fill="#6E6A60">KBMI 4 Matrix</text>
+
+    <rect x="460" y="116" width="102" height="40" rx="7" fill="#F7F5EF" stroke="#E5E0D5"/>
+    <text x="470" y="129" font-family="{FONT_MONO}" font-size="6.4" font-weight="700" fill="#7A756A">BI-RATE</text>
+    <text x="470" y="147" font-family="{FONT_MONO}" font-size="13.5" font-weight="800" fill="#121417">5.75%</text>
+
+    <rect x="568" y="116" width="102" height="40" rx="7" fill="#F7F5EF" stroke="#E5E0D5"/>
+    <text x="578" y="129" font-family="{FONT_MONO}" font-size="6.4" font-weight="700" fill="#7A756A">SRBI 12M</text>
+    <text x="578" y="147" font-family="{FONT_MONO}" font-size="13.5" font-weight="800" fill="#121417">7.12%</text>
+
+    <rect x="460" y="162" width="102" height="40" rx="7" fill="#F7F5EF" stroke="#E5E0D5"/>
+    <text x="470" y="175" font-family="{FONT_MONO}" font-size="6.4" font-weight="700" fill="#7A756A">INDOGB 10Y</text>
+    <text x="470" y="193" font-family="{FONT_MONO}" font-size="13.5" font-weight="800" fill="#121417">6.82%</text>
+
+    <rect x="568" y="162" width="102" height="40" rx="7" fill="#F7F5EF" stroke="#E5E0D5"/>
+    <text x="578" y="175" font-family="{FONT_MONO}" font-size="6.4" font-weight="700" fill="#7A756A">USD / IDR</text>
+    <text x="578" y="193" font-family="{FONT_MONO}" font-size="13" font-weight="800" fill="#121417">16,185</text>
+
+    <!-- Stylized Vector Globe neatly bounded inside 678..856 x 116..202 -->
+    <rect x="678" y="116" width="178" height="86" rx="8" fill="#F6F3EC" stroke="#E5E0D5"/>
+    <g clip-path="url(#gClip)">
+      <circle cx="722" cy="158" r="34" fill="url(#globeSea)"/>
+      <ellipse cx="722" cy="158" rx="16" ry="34" fill="none" stroke="#FFFFFF" stroke-opacity="0.38" stroke-width="0.8"/>
+      <line x1="688" y1="158" x2="756" y2="158" stroke="#FFFFFF" stroke-opacity="0.38" stroke-width="0.8"/>
+      <path d="M 692 142 Q 722 148 752 142" fill="none" stroke="#FFFFFF" stroke-opacity="0.32" stroke-width="0.7"/>
+      <path d="M 702 128 Q 724 132 732 144 Q 720 150 712 142 Q 704 146 698 136 Z" fill="#8D8069"/>
+      <path d="M 710 154 Q 720 151 726 157 Q 718 162 708 158 Z" fill="#7A6E59"/>
+      <path d="M 728 161 Q 738 159 742 166 Q 732 169 726 165 Z" fill="#7A6E59"/>
+      <path d="M 738 138 Q 746 135 750 144 Q 744 148 738 143 Z" fill="#8D8069"/>
+      <path d="M 722 162 Q 734 148 742 142" fill="none" stroke="#111419" stroke-width="1.2" stroke-dasharray="2,1.6"/>
+      <circle cx="722" cy="162" r="3.2" fill="#111419" stroke="#FFFFFF" stroke-width="1.1"/>
+      <circle cx="742" cy="142" r="2.2" fill="#111419"/>
     </g>
+    <circle cx="722" cy="158" r="34" fill="none" stroke="#C5B9A2" stroke-width="1"/>
+    <text x="768" y="143" font-family="{FONT_MONO}" font-size="8.0" font-weight="800" fill="#121417">JKT · BEI</text>
+    <text x="768" y="156" font-family="{FONT_MONO}" font-size="6.9" font-weight="700" fill="#1E8A5E">+1.28T Flow</text>
+    <text x="768" y="173" font-family="{FONT_MONO}" font-size="6.8" fill="#6E6A60">SIN · TYO</text>
+    <text x="768" y="185" font-family="{FONT_MONO}" font-size="6.8" fill="#6E6A60">NYC · LON</text>
+
+    <!-- Bottom Row: City Pill Selector + Dark Data Source Bar -->
+    <rect x="460" y="214" width="42" height="22" rx="11" fill="#111419"/>
+    <text x="481" y="228" text-anchor="middle" font-family="{FONT_MONO}" font-size="7.1" font-weight="800" fill="#FFFFFF">JKT</text>
+    <rect x="508" y="214" width="36" height="22" rx="11" fill="#F3F0E8"/>
+    <text x="526" y="228" text-anchor="middle" font-family="{FONT_MONO}" font-size="7.0" font-weight="700" fill="#6E6A60">NYC</text>
+    <rect x="550" y="214" width="36" height="22" rx="11" fill="#F3F0E8"/>
+    <text x="568" y="228" text-anchor="middle" font-family="{FONT_MONO}" font-size="7.0" font-weight="700" fill="#6E6A60">TYO</text>
+    <rect x="592" y="214" width="36" height="22" rx="11" fill="#F3F0E8"/>
+    <text x="610" y="228" text-anchor="middle" font-family="{FONT_MONO}" font-size="7.0" font-weight="700" fill="#6E6A60">SIN</text>
+    <rect x="634" y="214" width="36" height="22" rx="11" fill="#F3F0E8"/>
+    <text x="652" y="228" text-anchor="middle" font-family="{FONT_MONO}" font-size="7.0" font-weight="700" fill="#6E6A60">LON</text>
+
+    <rect x="678" y="211" width="178" height="28" rx="7" fill="#111419"/>
+    <text x="767" y="228" text-anchor="middle" font-family="{FONT_MONO}" font-size="7.2" font-weight="700" fill="{MINT}">IDX · BI SEKI · OJK</text>
   </g>
-  <rect x="0.75" y="0.75" width="{w - 1.5}" height="{h - 1.5}" rx="18" fill="none" stroke="{MINT}" stroke-opacity="0.32" stroke-width="1.4"/>
+  <rect x="0.75" y="0.75" width="{w - 1.5}" height="{h - 1.5}" rx="18" fill="none" stroke="#D5CFC1" stroke-width="1.3"/>
 </svg>"""
 
-    w, h = 442, 244
+    if slug == "nemos":
+        w, h = 900, 238
+        return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-label="NEMOS MSME Financing Platform">
+  <defs>
+    <linearGradient id="nemBg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#F7FBF9"/>
+      <stop offset="100%" stop-color="#E7F3ED"/>
+    </linearGradient>
+    <linearGradient id="nemArea" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0F9D6B" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#0F9D6B" stop-opacity="0"/>
+    </linearGradient>
+    <clipPath id="nemClip"><rect x="0" y="0" width="{w}" height="{h}" rx="18"/></clipPath>
+  </defs>
+  <g clip-path="url(#nemClip)">
+    <rect x="0" y="0" width="{w}" height="{h}" fill="url(#nemBg)"/>
+    <circle cx="820" cy="40" r="140" fill="#2EE59D" opacity="0.14"/>
+
+    <rect x="28" y="18" width="22" height="22" rx="6" fill="#0F172A"/>
+    <text x="39" y="32.5" text-anchor="middle" font-family="{FONT_MONO}" font-size="10" font-weight="900" fill="{MINT}">N</text>
+    <text x="58" y="33.5" font-family="{FONT_SANS}" font-size="13" font-weight="800" fill="#0F172A">Nemos</text>
+    <rect x="122" y="20" width="160" height="19" rx="9.5" fill="#D5EFE3"/>
+    <text x="202" y="32.5" text-anchor="middle" font-family="{FONT_MONO}" font-size="7.1" font-weight="800" fill="#0E6F4E">★ TOP 4 / 800 · BI HACKATHON</text>
+
+    <text x="28" y="90" font-family="{FONT_SANS}" font-size="30" font-weight="900" letter-spacing="-0.8" fill="#0F172A">MSME Funding</text>
+    <text x="28" y="124" font-family="{FONT_SERIF}" font-size="27" font-style="italic" font-weight="700" fill="#0E8A5E">with transparent audits.</text>
+    <text x="28" y="152" font-family="{FONT_SANS}" font-size="11.2" fill="#475569">AI credit scoring &amp; revenue-based financing</text>
+    <text x="28" y="168" font-family="{FONT_SANS}" font-size="11.2" fill="#475569">concept built for Indonesian MSMEs · FEKDI Top 80.</text>
+
+    <rect x="28" y="186" width="136" height="32" rx="16" fill="#0F172A"/>
+    <text x="96" y="205.5" text-anchor="middle" font-family="{FONT_MONO}" font-size="9" font-weight="800" fill="#FFFFFF">NEMOS.WEB.ID ↗</text>
+    <rect x="174" y="186" width="102" height="32" rx="16" fill="#FFFFFF" stroke="#CBD5E1"/>
+    <text x="225" y="205.5" text-anchor="middle" font-family="{FONT_MONO}" font-size="8.4" font-weight="700" fill="#0E6F4E">LIVE DEMO</text>
+
+    <rect x="478" y="26" width="394" height="188" rx="14" fill="#FFFFFF" stroke="#D1E4DA" stroke-width="1.4"/>
+    <text x="500" y="48" font-family="{FONT_MONO}" font-size="7.4" font-weight="700" letter-spacing="0.8" fill="#64748B">TOTAL PORTFOLIO</text>
+    <rect x="782" y="36" width="68" height="18" rx="9" fill="#DCFCE7"/>
+    <text x="816" y="48" text-anchor="middle" font-family="{FONT_MONO}" font-size="7.4" font-weight="800" fill="#0E8A5E">↗ +3.2%</text>
+    <text x="500" y="72" font-family="{FONT_SANS}" font-size="22" font-weight="900" fill="#0F172A">Rp 15.750.000</text>
+
+    <path d="M 500 108 L 548 103 L 596 105 L 644 96 L 692 98 L 740 88 L 788 85 L 850 76 L 850 118 L 500 118 Z" fill="url(#nemArea)"/>
+    <path d="M 500 108 L 548 103 L 596 105 L 644 96 L 692 98 L 740 88 L 788 85 L 850 76" fill="none" stroke="#0E8A5E" stroke-width="2.2" stroke-linecap="round"/>
+    <circle cx="850" cy="76" r="3.4" fill="#0E8A5E"/>
+
+    <rect x="500" y="128" width="350" height="22" rx="6" fill="#F8FAFC"/>
+    <rect x="508" y="132" width="14" height="14" rx="4" fill="#0F172A"/>
+    <text x="515" y="142" text-anchor="middle" font-family="{FONT_MONO}" font-size="7" font-weight="800" fill="#FFFFFF">K</text>
+    <text x="530" y="142.5" font-family="{FONT_SANS}" font-size="9.5" font-weight="700" fill="#0F172A">Kedai Kopi Senja · Yogyakarta</text>
+    <rect x="796" y="132" width="46" height="14" rx="7" fill="#DCFCE7"/>
+    <text x="819" y="141.8" text-anchor="middle" font-family="{FONT_MONO}" font-size="6.8" font-weight="800" fill="#0E8A5E">Grade A</text>
+
+    <rect x="500" y="154" width="350" height="22" rx="6" fill="#F8FAFC"/>
+    <rect x="508" y="158" width="14" height="14" rx="4" fill="#0F172A"/>
+    <text x="515" y="168" text-anchor="middle" font-family="{FONT_MONO}" font-size="7" font-weight="800" fill="#FFFFFF">T</text>
+    <text x="530" y="168.5" font-family="{FONT_SANS}" font-size="9.5" font-weight="700" fill="#0F172A">Tani Makmur Organik · Malang</text>
+    <rect x="796" y="158" width="46" height="14" rx="7" fill="#DCFCE7"/>
+    <text x="819" y="167.8" text-anchor="middle" font-family="{FONT_MONO}" font-size="6.8" font-weight="800" fill="#0E8A5E">Grade A</text>
+
+    <rect x="500" y="180" width="350" height="22" rx="6" fill="#F8FAFC"/>
+    <rect x="508" y="184" width="14" height="14" rx="4" fill="#0F172A"/>
+    <text x="515" y="194" text-anchor="middle" font-family="{FONT_MONO}" font-size="7" font-weight="800" fill="#FFFFFF">B</text>
+    <text x="530" y="194.5" font-family="{FONT_SANS}" font-size="9.5" font-weight="700" fill="#0F172A">Batik Cempaka · Solo</text>
+    <rect x="796" y="184" width="46" height="14" rx="7" fill="#FEF3C7"/>
+    <text x="819" y="193.8" text-anchor="middle" font-family="{FONT_MONO}" font-size="6.8" font-weight="800" fill="#B45309">Grade B</text>
+
+    <!-- Floating +24.5% pill shifted clear of Batik Cempaka [B] badge! -->
+    <rect x="358" y="178" width="110" height="40" rx="10" fill="#FFFFFF" stroke="#BFE3D2" stroke-width="1.4"/>
+    <rect x="368" y="189" width="18" height="18" rx="5" fill="#DCFCE7"/>
+    <path d="M 372 201 L 376 196 L 379 199 L 383 193" fill="none" stroke="#0E8A5E" stroke-width="1.6" stroke-linecap="round"/>
+    <text x="393" y="194" font-family="{FONT_MONO}" font-size="6.1" font-weight="700" fill="#64748B">OMZET GROWTH</text>
+    <text x="393" y="209" font-family="{FONT_SANS}" font-size="13.5" font-weight="900" fill="#0E8A5E">+24.5%</text>
+  </g>
+  <rect x="0.75" y="0.75" width="{w - 1.5}" height="{h - 1.5}" rx="18" fill="none" stroke="#C5E0D3" stroke-width="1.3"/>
+</svg>"""
+
+    w, h = 442, 256
+    ltag = _lang_tag(lang, stars)
+
+    if slug == "macroscope":
+        return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-label="Macroscope Macro Scenario Simulator">
+  <defs>
+    <linearGradient id="msBg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1E1810"/>
+      <stop offset="55%" stop-color="#121112"/>
+      <stop offset="100%" stop-color="#0E1716"/>
+    </linearGradient>
+    <radialGradient id="msGlow" cx="56%" cy="46%" r="48%">
+      <stop offset="0%" stop-color="#E5A93C" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#121112" stop-opacity="0"/>
+    </radialGradient>
+    <clipPath id="msClip"><rect x="0" y="0" width="{w}" height="{h}" rx="16"/></clipPath>
+  </defs>
+  <g clip-path="url(#msClip)">
+    <rect x="0" y="0" width="{w}" height="{h}" fill="url(#msBg)"/>
+    <rect x="0" y="0" width="{w}" height="{h}" fill="url(#msGlow)"/>
+
+    <rect x="24" y="20" width="394" height="156" rx="12" fill="#0B0C0E" stroke="#3D311E" stroke-width="1.3"/>
+    <rect x="25" y="21" width="392" height="28" rx="11" fill="#111214"/>
+    <rect x="25" y="38" width="392" height="11" fill="#111214"/>
+    <line x1="25" y1="49" x2="417" y2="49" stroke="#262118"/>
+    <polygon points="39,35 45,27 51,35 45,39" fill="#2DD4BF"/>
+    <text x="57" y="37" font-family="{FONT_MONO}" font-size="8.2" font-weight="900" letter-spacing="0.6" fill="#F5EFE4">MACROSCOPE</text>
+    <rect x="274" y="28" width="66" height="14" rx="7" fill="#0E2E26" stroke="#2DD4BF" stroke-opacity="0.45"/>
+    <text x="307" y="37.5" text-anchor="middle" font-family="{FONT_MONO}" font-size="6" font-weight="800" fill="#2DD4BF">● OPTIMAL</text>
+    <circle cx="364" cy="35" r="8" fill="none" stroke="#2A261E" stroke-width="2.4"/>
+    <circle cx="364" cy="35" r="8" fill="none" stroke="#E5A93C" stroke-width="2.4" stroke-dasharray="28 52" transform="rotate(-90 364 35)"/>
+    <text x="378" y="37.5" font-family="{FONT_MONO}" font-size="7.5" font-weight="800" fill="#E5A93C">53/100</text>
+
+    <rect x="38" y="59" width="234" height="84" rx="9" fill="#16130E" stroke="#5A421C" stroke-width="1"/>
+    <rect x="49" y="69" width="66" height="13" rx="6.5" fill="#3A2B12"/>
+    <text x="82" y="78" text-anchor="middle" font-family="{FONT_MONO}" font-size="5.8" font-weight="800" fill="#E5A93C">MODERATE RISK</text>
+    <text x="49" y="99" font-family="{FONT_SANS}" font-size="11.5" font-weight="800" fill="#F5EFE4">Monetary Tightening</text>
+    <text x="49" y="113" font-family="{FONT_MONO}" font-size="6.4" fill="#9CA3AF">SCENARIO: HIGH-FOR-LONGER</text>
+    <rect x="49" y="122" width="88" height="10" rx="5" fill="#2A2318"/>
+    <rect x="49" y="122" width="56" height="10" rx="5" fill="#E5A93C"/>
+
+    <text x="224" y="88" text-anchor="middle" font-family="{FONT_MONO}" font-size="5.8" font-weight="700" fill="#9C8A6E">SHARPE</text>
+    <text x="224" y="118" text-anchor="middle" font-family="{FONT_SANS}" font-size="30" font-weight="900" fill="#E5A93C">0.60</text>
+    <text x="224" y="131" text-anchor="middle" font-family="{FONT_MONO}" font-size="5.6" fill="#7D705C">RFR: SBN 10Y</text>
+
+    <rect x="282" y="59" width="122" height="39" rx="7" fill="#13151A" stroke="#262A34"/>
+    <text x="292" y="73" font-family="{FONT_MONO}" font-size="6.2" font-weight="700" fill="#8B94A7">BI RATE</text>
+    <text x="292" y="90" font-family="{FONT_MONO}" font-size="13" font-weight="800" fill="#F5EFE4">5.50%</text>
+    <text x="394" y="89" text-anchor="end" font-family="{FONT_MONO}" font-size="6.2" fill="#2DD4BF">HOLD</text>
+
+    <rect x="282" y="104" width="122" height="39" rx="7" fill="#13151A" stroke="#262A34"/>
+    <text x="292" y="118" font-family="{FONT_MONO}" font-size="6.2" font-weight="700" fill="#8B94A7">INFLATION</text>
+    <text x="292" y="135" font-family="{FONT_MONO}" font-size="13" font-weight="800" fill="#F5EFE4">3.08%</text>
+    <text x="394" y="134" text-anchor="end" font-family="{FONT_MONO}" font-size="6.2" fill="#E5A93C">YOY</text>
+
+    <rect x="114" y="150" width="214" height="19" rx="9.5" fill="#141312" stroke="#E5A93C" stroke-opacity="0.65" stroke-width="1"/>
+    <text x="128" y="162" font-family="{FONT_MONO}" font-size="6.8" fill="#B8AA92">✦ Ask macro scenario simulator...</text>
+    <text x="316" y="162" text-anchor="end" font-family="{FONT_MONO}" font-size="7.5" fill="#E5A93C">➤</text>
+
+    <rect x="0" y="192" width="{w}" height="64" fill="{INK}" fill-opacity="0.94"/>
+    <line x1="0" y1="192" x2="{w}" y2="192" stroke="#30281C"/>
+    <rect x="20" y="206" width="48" height="18" rx="4" fill="#E5A93C"/>
+    <text x="44" y="218" text-anchor="middle" font-family="{FONT_MONO}" font-size="8.2" font-weight="900" fill="{INK}">MSCP</text>
+    <text x="78" y="220" font-family="{FONT_SANS}" font-size="16" font-weight="800" fill="{CREAM}">Macroscope</text>
+    <text x="20" y="241" font-family="{FONT_MONO}" font-size="8.5" fill="{MUTED}">{esc(ltag)} · MACRO SCENARIO SIMULATOR</text>
+    <text x="{w - 20}" y="241" text-anchor="end" font-family="{FONT_MONO}" font-size="9" font-weight="800" fill="#E5A93C">VIEW ↗</text>
+  </g>
+  <rect x="0.75" y="0.75" width="{w - 1.5}" height="{h - 1.5}" rx="16" fill="none" stroke="#3D311E" stroke-width="1.3"/>
+</svg>"""
 
     if slug == "peds-terminal":
         mat_cols = [
             [MINT, "#2D7A5E", CORAL, "#4A5270"],
             ["#2D7A5E", MINT, AMBER, CYAN],
-            [CORAL, AMBER, MINT, "#7C7BFF"],
-            ["#4A5270", CYAN, "#7C7BFF", MINT],
+            [CORAL, AMBER, MINT, INDIGO],
+            ["#4A5270", CYAN, INDIGO, MINT],
         ]
         mat_svg = []
         for r in range(4):
             for c in range(4):
                 mat_svg.append(
-                    f'<rect x="{258 + c * 26}" y="{70 + r * 20}" width="22" height="16" rx="3" fill="{mat_cols[r][c]}" opacity="0.88"/>'
+                    f'<rect x="{258 + c * 28}" y="{70 + r * 20}" width="23" height="16" rx="3" fill="{mat_cols[r][c]}" opacity="0.9"/>'
                 )
         return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-label="PEDS Terminal DSS">
   <defs>
     <linearGradient id="ptBg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#382515"/>
-      <stop offset="60%" stop-color="#221A1B"/>
-      <stop offset="100%" stop-color="#171A26"/>
+      <stop offset="0%" stop-color="#192338"/>
+      <stop offset="60%" stop-color="#151924"/>
+      <stop offset="100%" stop-color="#1D172B"/>
     </linearGradient>
     <clipPath id="ptClip"><rect x="0" y="0" width="{w}" height="{h}" rx="16"/></clipPath>
   </defs>
   <g clip-path="url(#ptClip)">
     <rect x="0" y="0" width="{w}" height="{h}" fill="url(#ptBg)"/>
-    <circle cx="380" cy="30" r="110" fill="{AMBER}" opacity="0.18"/>
-    <rect x="30" y="24" width="382" height="142" rx="12" fill="#0D1017" stroke="{AMBER}" stroke-opacity="0.38" stroke-width="1.2"/>
-    <rect x="31" y="25" width="380" height="24" rx="11" fill="#181D29"/>
-    <rect x="31" y="37" width="380" height="12" fill="#181D29"/>
-    <circle cx="46" cy="37" r="3.2" fill="{CORAL}"/><circle cx="58" cy="37" r="3.2" fill="{AMBER}"/><circle cx="70" cy="37" r="3.2" fill="{MINT}"/>
-    <text x="86" y="40" font-family="{FONT_MONO}" font-size="8" fill="{MUTED}">peds-terminal / dss</text>
-    <text x="48" y="76" font-family="{FONT_MONO}" font-size="9" font-weight="700" fill="{MINT}">$ scan</text>
-    <text x="88" y="76" font-family="{FONT_MONO}" font-size="9" fill="{CREAM}">--regime</text>
-    <rect x="48" y="88" width="144" height="6" rx="3" fill="{INDIGO}" opacity="0.7"/>
-    <rect x="48" y="100" width="108" height="6" rx="3" fill="{AMBER}" opacity="0.85"/>
-    <rect x="48" y="112" width="166" height="6" rx="3" fill="{MINT}" opacity="0.65"/>
-    <rect x="48" y="124" width="90" height="6" rx="3" fill="{CORAL}" opacity="0.7"/>
-    <rect x="48" y="138" width="124" height="14" rx="4" fill="{AMBER}" fill-opacity="0.22"/>
-    <text x="110" y="148" text-anchor="middle" font-family="{FONT_MONO}" font-size="7.2" font-weight="800" fill="{AMBER}">CROSS-ASSET OK</text>
+    <circle cx="380" cy="30" r="110" fill="{CYAN}" opacity="0.16"/>
+    <rect x="24" y="20" width="394" height="156" rx="12" fill="#0B0F17" stroke="{CYAN}" stroke-opacity="0.34" stroke-width="1.2"/>
+    <rect x="25" y="21" width="392" height="24" rx="11" fill="#141A27"/>
+    <rect x="25" y="34" width="392" height="11" fill="#141A27"/>
+    <circle cx="41" cy="33" r="3.2" fill="{CORAL}"/><circle cx="53" cy="33" r="3.2" fill="{AMBER}"/><circle cx="65" cy="33" r="3.2" fill="{MINT}"/>
+    <text x="82" y="36" font-family="{FONT_MONO}" font-size="8" fill="{MUTED}">peds-terminal / dss</text>
+    <text x="44" y="72" font-family="{FONT_MONO}" font-size="9" font-weight="700" fill="{MINT}">$ scan</text>
+    <text x="84" y="72" font-family="{FONT_MONO}" font-size="9" fill="{CREAM}">--regime</text>
+    <rect x="44" y="84" width="144" height="6" rx="3" fill="{INDIGO}" opacity="0.72"/>
+    <rect x="44" y="96" width="108" height="6" rx="3" fill="{AMBER}" opacity="0.88"/>
+    <rect x="44" y="108" width="166" height="6" rx="3" fill="{MINT}" opacity="0.68"/>
+    <rect x="44" y="124" width="186" height="36" rx="6" fill="#131926" stroke="#222C42"/>
+    <path d="M 52 150 L 76 142 L 100 146 L 124 134 L 148 138 L 172 130 L 196 132 L 222 128" fill="none" stroke="{CYAN}" stroke-width="1.8" stroke-linecap="round"/>
+    <circle cx="222" cy="128" r="2.6" fill="{MINT}"/>
     <text x="258" y="63" font-family="{FONT_MONO}" font-size="6.8" font-weight="700" fill="{MUTED}">CORR MATRIX</text>
     {"".join(mat_svg)}
-    <rect x="0" y="180" width="{w}" height="64" fill="{INK}" fill-opacity="0.88"/>
-    <line x1="0" y1="180" x2="{w}" y2="180" stroke="{LINE}"/>
-    <rect x="20" y="194" width="46" height="18" rx="4" fill="{AMBER}"/>
-    <text x="43" y="206" text-anchor="middle" font-family="{FONT_MONO}" font-size="8.2" font-weight="900" fill="{INK}">PEDS</text>
-    <text x="76" y="208" font-family="{FONT_SANS}" font-size="16" font-weight="800" fill="{CREAM}">PEDS Terminal DSS</text>
-    <text x="20" y="229" font-family="{FONT_MONO}" font-size="8.6" fill="{MUTED}">{esc(lang)} · ★{stars} · DECISION SUPPORT</text>
-    <text x="{w - 20}" y="229" text-anchor="end" font-family="{FONT_MONO}" font-size="9" font-weight="800" fill="{AMBER}">VIEW ↗</text>
+    <rect x="258" y="152" width="107" height="10" rx="5" fill="#192132"/>
+    <rect x="258" y="152" width="76" height="10" rx="5" fill="{MINT}" opacity="0.85"/>
+
+    <rect x="0" y="192" width="{w}" height="64" fill="{INK}" fill-opacity="0.94"/>
+    <line x1="0" y1="192" x2="{w}" y2="192" stroke="{LINE}"/>
+    <rect x="20" y="206" width="48" height="18" rx="4" fill="{CYAN}"/>
+    <text x="44" y="218" text-anchor="middle" font-family="{FONT_MONO}" font-size="8.2" font-weight="900" fill="{INK}">PEDS</text>
+    <text x="78" y="220" font-family="{FONT_SANS}" font-size="16" font-weight="800" fill="{CREAM}">PEDS Terminal DSS</text>
+    <text x="20" y="241" font-family="{FONT_MONO}" font-size="8.5" fill="{MUTED}">{esc(ltag)} · CROSS-ASSET DSS</text>
+    <text x="{w - 20}" y="241" text-anchor="end" font-family="{FONT_MONO}" font-size="9" font-weight="800" fill="{CYAN}">VIEW ↗</text>
   </g>
   <rect x="0.75" y="0.75" width="{w - 1.5}" height="{h - 1.5}" rx="16" fill="none" stroke="{LINE}" stroke-width="1.3"/>
 </svg>"""
@@ -926,155 +1106,166 @@ def render_project_card(proj: dict[str, Any], m: dict[str, Any]) -> str:
     if slug == "beranda-surorejo":
         return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-label="Portal Desa Surorejo">
   <defs>
-    <linearGradient id="srBg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#134238"/>
-      <stop offset="55%" stop-color="#1B5E4F"/>
-      <stop offset="100%" stop-color="#285844"/>
+    <linearGradient id="srSky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1E3C32"/>
+      <stop offset="55%" stop-color="#4A6B4A"/>
+      <stop offset="100%" stop-color="#C89B54"/>
+    </linearGradient>
+    <linearGradient id="srBack" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0E3026"/>
+      <stop offset="100%" stop-color="#1F4F3E"/>
     </linearGradient>
     <clipPath id="srClip"><rect x="0" y="0" width="{w}" height="{h}" rx="16"/></clipPath>
+    <clipPath id="srWin"><rect x="24" y="20" width="394" height="156" rx="12"/></clipPath>
   </defs>
   <g clip-path="url(#srClip)">
-    <rect x="0" y="0" width="{w}" height="{h}" fill="url(#srBg)"/>
-    <circle cx="80" cy="40" r="100" fill="{MINT}" opacity="0.22"/>
-    <circle cx="390" cy="140" r="70" fill="{AMBER}" opacity="0.18"/>
-    <rect x="34" y="26" width="374" height="140" rx="12" fill="{CREAM}"/>
-    <rect x="34" y="26" width="374" height="24" rx="11" fill="#E3DBCC"/>
-    <rect x="34" y="38" width="374" height="12" fill="#E3DBCC"/>
-    <circle cx="50" cy="38" r="3.2" fill="{CORAL}"/><circle cx="62" cy="38" r="3.2" fill="{AMBER}"/><circle cx="74" cy="38" r="3.2" fill="#1F8A64"/>
-    <rect x="92" y="32" width="160" height="12" rx="6" fill="#F9F6F0"/>
-    <path d="M 60 88 L 76 74 L 92 88 L 88 88 L 88 102 L 64 102 L 64 88 Z" fill="#1B5E4F"/>
-    <rect x="72" y="92" width="8" height="10" fill="{AMBER}"/>
-    <rect x="106" y="76" width="110" height="9" rx="4" fill="#1B5E4F"/>
-    <rect x="106" y="91" width="76" height="6" rx="3" fill="#9A9488"/>
-    <circle cx="84" cy="134" r="19" fill="none" stroke="#E0D8C8" stroke-width="7"/>
-    <circle cx="84" cy="134" r="19" fill="none" stroke="#1F8A64" stroke-width="7" stroke-dasharray="72 120" transform="rotate(-90 84 134)"/>
-    <circle cx="84" cy="134" r="19" fill="none" stroke="{AMBER}" stroke-width="7" stroke-dasharray="32 120" stroke-dashoffset="-74" transform="rotate(-90 84 134)"/>
-    <rect x="122" y="118" width="124" height="8" rx="4" fill="#1F8A64"/>
-    <rect x="122" y="131" width="96" height="8" rx="4" fill="{AMBER}"/>
-    <rect x="122" y="144" width="68" height="8" rx="4" fill="#3B82F6"/>
-    <rect x="272" y="66" width="116" height="84" rx="8" fill="#1B5E4F"/>
-    <rect x="286" y="80" width="54" height="6" rx="3" fill="{MINT}" opacity="0.8"/>
-    <rect x="286" y="94" width="86" height="12" rx="3" fill="{CREAM}"/>
-    <rect x="286" y="114" width="64" height="6" rx="3" fill="{CREAM}" opacity="0.5"/>
-    <rect x="286" y="126" width="88" height="12" rx="6" fill="{AMBER}"/>
-    <rect x="0" y="180" width="{w}" height="64" fill="{INK}" fill-opacity="0.9"/>
-    <line x1="0" y1="180" x2="{w}" y2="180" stroke="{LINE}"/>
-    <rect x="20" y="194" width="46" height="18" rx="4" fill="{MINT}"/>
-    <text x="43" y="206" text-anchor="middle" font-family="{FONT_MONO}" font-size="8.2" font-weight="900" fill="{INK}">SRRJ</text>
-    <text x="76" y="208" font-family="{FONT_SANS}" font-size="16" font-weight="800" fill="{CREAM}">Portal Desa Surorejo</text>
-    <text x="20" y="229" font-family="{FONT_MONO}" font-size="8.6" fill="{MUTED}">{esc(lang)} · ★{stars} · CIVIC TRANSPARENCY</text>
-    <text x="{w - 20}" y="229" text-anchor="end" font-family="{FONT_MONO}" font-size="9" font-weight="800" fill="{MINT}">LIVE ↗</text>
+    <rect x="0" y="0" width="{w}" height="{h}" fill="url(#srBack)"/>
+    <circle cx="380" cy="40" r="100" fill="{AMBER}" opacity="0.16"/>
+
+    <g clip-path="url(#srWin)">
+      <rect x="24" y="20" width="394" height="156" fill="url(#srSky)"/>
+      <circle cx="328" cy="58" r="24" fill="#FDE68A" opacity="0.55"/>
+      <circle cx="328" cy="58" r="14" fill="#FEF3C7" opacity="0.8"/>
+
+      <path d="M 24 106 Q 112 52 210 88 T 418 76 L 418 176 L 24 176 Z" fill="#1D4035" opacity="0.85"/>
+      <path d="M 24 104 Q 140 94 252 140 L 252 176 L 24 176 Z" fill="#1A5437"/>
+      <path d="M 24 118 Q 124 112 224 150 L 214 156 Q 120 120 24 126 Z" fill="#2FA358" opacity="0.85"/>
+      <path d="M 24 134 Q 116 128 202 164 L 188 172 Q 108 138 24 142 Z" fill="#46BE64" opacity="0.85"/>
+      <path d="M 24 150 Q 102 146 168 176 L 24 176 Z" fill="#1B6939"/>
+
+      <path d="M 190 176 Q 290 112 418 106 L 418 176 Z" fill="#163F2B"/>
+      <path d="M 238 148 Q 320 128 418 128 L 418 136 Q 320 136 244 154 Z" fill="#2E8F4E" opacity="0.72"/>
+      <g transform="translate(306,120)">
+        <rect x="4" y="10" width="22" height="12" fill="#E8DCC8"/>
+        <polygon points="0,11 15,0 30,11" fill="#8C3F28"/>
+      </g>
+      <g transform="translate(342,110)">
+        <rect x="4" y="12" width="28" height="14" fill="#EFE4D0"/>
+        <polygon points="0,13 18,0 36,13" fill="#9E4A2E"/>
+        <rect x="14" y="18" width="6" height="8" fill="#6E4427"/>
+      </g>
+      <g transform="translate(378,128)">
+        <rect x="3" y="9" width="20" height="10" fill="#E2D5BE"/>
+        <polygon points="0,10 13,1 26,10" fill="#7C3420"/>
+      </g>
+      <rect x="24" y="20" width="394" height="156" fill="#0B1B15" opacity="0.34"/>
+
+      <circle cx="44" cy="37" r="7" fill="#FFFFFF"/>
+      <text x="56" y="40" font-family="{FONT_SANS}" font-size="8.4" font-weight="800" fill="#FFFFFF">Desa Surorejo</text>
+      <rect x="246" y="29" width="156" height="16" rx="8" fill="#0B1B15" fill-opacity="0.5"/>
+      <rect x="250" y="31.5" width="42" height="11" rx="5.5" fill="#FFFFFF" fill-opacity="0.22"/>
+      <text x="271" y="39.5" text-anchor="middle" font-family="{FONT_MONO}" font-size="5.6" font-weight="700" fill="#FFFFFF">Beranda</text>
+      <text x="315" y="39.5" text-anchor="middle" font-family="{FONT_MONO}" font-size="5.6" fill="#E2ECE7">Profil</text>
+      <text x="349" y="39.5" text-anchor="middle" font-family="{FONT_MONO}" font-size="5.6" fill="#E2ECE7">UMKM</text>
+      <text x="380" y="39.5" text-anchor="middle" font-family="{FONT_MONO}" font-size="5.6" fill="#E2ECE7">Peta</text>
+
+      <rect x="136" y="64" width="170" height="16" rx="8" fill="#0B1B15" fill-opacity="0.52" stroke="#2EE59D" stroke-opacity="0.45"/>
+      <text x="221" y="74.5" text-anchor="middle" font-family="{FONT_MONO}" font-size="6.2" font-weight="700" fill="#E7FBF1">● Sistem Informasi Desa &amp; UMKM</text>
+
+      <text x="221" y="108" text-anchor="middle" font-family="{FONT_SANS}" font-size="26" font-weight="900" letter-spacing="-0.6" fill="#FFFFFF">Desa Surorejo</text>
+      <text x="221" y="125" text-anchor="middle" font-family="{FONT_SANS}" font-size="8.2" fill="#E6F0EC">Portal desa <tspan fill="#34D399" font-weight="700">transparan</tspan>, mandiri &amp; layanan publik.</text>
+
+      <rect x="136" y="138" width="84" height="21" rx="10.5" fill="#16A34A"/>
+      <text x="178" y="151.5" text-anchor="middle" font-family="{FONT_MONO}" font-size="6.8" font-weight="800" fill="#FFFFFF">Layanan Desa</text>
+      <rect x="226" y="138" width="86" height="21" rx="10.5" fill="#0B1B15" fill-opacity="0.55" stroke="#FFFFFF" stroke-opacity="0.4"/>
+      <text x="269" y="151.5" text-anchor="middle" font-family="{FONT_MONO}" font-size="6.8" font-weight="700" fill="#FFFFFF">Direktori UMKM</text>
+    </g>
+    <rect x="24" y="20" width="394" height="156" rx="12" fill="none" stroke="{MINT}" stroke-opacity="0.3" stroke-width="1.2"/>
+
+    <rect x="0" y="192" width="{w}" height="64" fill="{INK}" fill-opacity="0.94"/>
+    <line x1="0" y1="192" x2="{w}" y2="192" stroke="{LINE}"/>
+    <rect x="20" y="206" width="48" height="18" rx="4" fill="{MINT}"/>
+    <text x="44" y="218" text-anchor="middle" font-family="{FONT_MONO}" font-size="8.2" font-weight="900" fill="{INK}">SRRJ</text>
+    <text x="78" y="220" font-family="{FONT_SANS}" font-size="16" font-weight="800" fill="{CREAM}">Portal Desa Surorejo</text>
+    <text x="20" y="241" font-family="{FONT_MONO}" font-size="8.5" fill="{MUTED}">{esc(ltag)} · PORTALDESASUROREJO.COM</text>
+    <text x="{w - 20}" y="241" text-anchor="end" font-family="{FONT_MONO}" font-size="9" font-weight="800" fill="{MINT}">LIVE ↗</text>
   </g>
   <rect x="0.75" y="0.75" width="{w - 1.5}" height="{h - 1.5}" rx="16" fill="none" stroke="{LINE}" stroke-width="1.3"/>
 </svg>"""
 
-    if slug == "peds-portfolio":
-        return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-label="Devian Portfolio">
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-label="Devian Portfolio">
   <defs>
-    <linearGradient id="pfBg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#27245E"/>
-      <stop offset="55%" stop-color="#3E2A68"/>
-      <stop offset="100%" stop-color="#1E2847"/>
+    <linearGradient id="dpBg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#071512"/>
+      <stop offset="55%" stop-color="#091318"/>
+      <stop offset="100%" stop-color="#0C1720"/>
     </linearGradient>
-    <linearGradient id="holo" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="{CYAN}"/>
-      <stop offset="50%" stop-color="{LILAC}"/>
-      <stop offset="100%" stop-color="{CORAL}"/>
+    <pattern id="dpGrid" width="18" height="18" patternUnits="userSpaceOnUse">
+      <path d="M 18 0 L 0 0 0 18" fill="none" stroke="#18382F" stroke-width="0.7"/>
+    </pattern>
+    <linearGradient id="idTop" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1E6F5C"/>
+      <stop offset="100%" stop-color="#0D3B32"/>
     </linearGradient>
-    <clipPath id="pfClip"><rect x="0" y="0" width="{w}" height="{h}" rx="16"/></clipPath>
+    <clipPath id="dpClip"><rect x="0" y="0" width="{w}" height="{h}" rx="16"/></clipPath>
+    <clipPath id="dpWin"><rect x="24" y="20" width="394" height="156" rx="12"/></clipPath>
   </defs>
-  <g clip-path="url(#pfClip)">
-    <rect x="0" y="0" width="{w}" height="{h}" fill="url(#pfBg)"/>
-    {_spark_star(392, 34, 10, AMBER, 0.9)}
-    <rect x="28" y="26" width="308" height="140" rx="12" fill="#0F1220" stroke="{CREAM}" stroke-opacity="0.22" stroke-width="1.2"/>
-    <circle cx="44" cy="40" r="3" fill="{CORAL}"/><circle cx="55" cy="40" r="3" fill="{AMBER}"/><circle cx="66" cy="40" r="3" fill="{MINT}"/>
-    <rect x="42" y="54" width="118" height="60" rx="8" fill="{INDIGO}"/>
-    <circle cx="62" cy="74" r="10" fill="{CREAM}"/>
-    <rect x="42" y="122" width="118" height="32" rx="7" fill="#1C2238"/>
-    <rect x="168" y="54" width="72" height="44" rx="8" fill="{MINT}"/>
-    <rect x="248" y="54" width="74" height="44" rx="8" fill="{AMBER}"/>
-    <rect x="168" y="106" width="154" height="48" rx="8" fill="#1E253D"/>
-    <path d="M 180 140 L 204 128 L 228 134 L 254 118 L 280 124 L 308 114" fill="none" stroke="{CYAN}" stroke-width="2.2" stroke-linecap="round"/>
+  <g clip-path="url(#dpClip)">
+    <rect x="0" y="0" width="{w}" height="{h}" fill="url(#dpBg)"/>
 
-    <g transform="rotate(7 364 102)">
-      <line x1="364" y1="-20" x2="364" y2="54" stroke="{CREAM}" stroke-width="6"/>
-      <rect x="318" y="48" width="92" height="114" rx="10" fill="url(#holo)" stroke="{CREAM}" stroke-width="1.5"/>
-      <rect x="350" y="56" width="28" height="6" rx="3" fill="{INK}" opacity="0.5"/>
-      <circle cx="364" cy="92" r="19" fill="{INK}" opacity="0.82"/>
-      {_pixel_p(357, 85, 2.8)}
-      <rect x="334" y="122" width="60" height="8" rx="4" fill="{INK}" opacity="0.72"/>
-      <rect x="342" y="136" width="44" height="6" rx="3" fill="{INK}" opacity="0.45"/>
+    <g clip-path="url(#dpWin)">
+      <rect x="24" y="20" width="394" height="156" fill="#07100F"/>
+      <rect x="24" y="20" width="394" height="156" fill="url(#dpGrid)"/>
+      <rect x="200" y="54" width="6" height="44" rx="1" fill="{MINT}" opacity="0.1"/>
+      <rect x="220" y="70" width="6" height="32" rx="1" fill="{CORAL}" opacity="0.08"/>
+      <rect x="240" y="44" width="6" height="58" rx="1" fill="{MINT}" opacity="0.12"/>
+      <rect x="330" y="64" width="6" height="48" rx="1" fill="{MINT}" opacity="0.1"/>
+      <rect x="350" y="82" width="6" height="30" rx="1" fill="{MINT}" opacity="0.08"/>
+
+      <circle cx="40" cy="36" r="3" fill="{MINT}"/>
+      <text x="48" y="39" font-family="{FONT_MONO}" font-size="8" font-weight="900" fill="#FFFFFF">PEDS</text>
+      <rect x="78" y="29" width="64" height="14" rx="4" fill="#101B1B" stroke="#23423D"/>
+      <text x="110" y="38.5" text-anchor="middle" font-family="{FONT_MONO}" font-size="5.6" fill="#8EA7A3">Command ⌘K</text>
+      <text x="398" y="39" text-anchor="end" font-family="{FONT_MONO}" font-size="5.8" fill="#8EA7A3">Projects · Insights · CV</text>
+
+      <path d="M 96 18 L 106 58 L 86 58 Z" fill="none" stroke="#1E7B64" stroke-width="5"/>
+      <rect x="52" y="54" width="88" height="114" rx="9" fill="#0F1C1C" stroke="{MINT}" stroke-opacity="0.6" stroke-width="1.3"/>
+      <rect x="52" y="54" width="88" height="14" rx="8" fill="url(#idTop)"/>
+      <text x="61" y="63.5" font-family="{FONT_MONO}" font-size="5.2" font-weight="800" fill="{MINT}">● PEDS // QUANT</text>
+      <rect x="64" y="74" width="64" height="44" rx="5" fill="#1B282A" stroke="#2D5750"/>
+      <circle cx="96" cy="91" r="10" fill="{AMBER}" opacity="0.88"/>
+      <path d="M 80 118 Q 96 102 112 118 Z" fill="#E8E1D3" opacity="0.85"/>
+      <text x="96" y="132" text-anchor="middle" font-family="{FONT_SANS}" font-size="7.2" font-weight="800" fill="#FFFFFF">Devian Wahyu</text>
+      <rect x="66" y="140" width="24" height="9" rx="4.5" fill="#10362F"/>
+      <text x="78" y="146.5" text-anchor="middle" font-family="{FONT_MONO}" font-size="4.6" fill="{MINT}">QUANT</text>
+      <rect x="94" y="140" width="18" height="9" rx="4.5" fill="#10362F"/>
+      <text x="103" y="146.5" text-anchor="middle" font-family="{FONT_MONO}" font-size="4.6" fill="{CYAN}">AI</text>
+      <rect x="116" y="140" width="16" height="9" rx="4.5" fill="{AMBER}"/>
+
+      <rect x="150" y="64" width="64" height="16" rx="4" fill="#0B191B" stroke="#1F564F"/>
+      <text x="182" y="74" text-anchor="middle" font-family="{FONT_MONO}" font-size="5.2" font-weight="700" fill="{CYAN}">MACRO_FEED</text>
+
+      <rect x="228" y="66" width="84" height="15" rx="4" fill="#0F2D27"/>
+      <text x="270" y="76" text-anchor="middle" font-family="{FONT_MONO}" font-size="5.6" font-weight="800" fill="{MINT}">PORTFOLIO V2</text>
+      <text x="228" y="102" font-family="{FONT_SANS}" font-size="16" font-weight="900" fill="#FFFFFF">Devian Wahyu</text>
+      <text x="228" y="119" font-family="{FONT_SANS}" font-size="9.2" font-weight="700" fill="{MINT}">Markets &amp; Web Systems</text>
+      <rect x="228" y="132" width="86" height="20" rx="5" fill="#FFFFFF"/>
+      <text x="271" y="144.5" text-anchor="middle" font-family="{FONT_MONO}" font-size="6.2" font-weight="900" fill="#07100F">Explore Work</text>
+      <rect x="320" y="132" width="76" height="20" rx="5" fill="#101B20" stroke="#2D4A52"/>
+      <text x="358" y="144.5" text-anchor="middle" font-family="{FONT_MONO}" font-size="6.2" font-weight="700" fill="#DCECE9">Journal</text>
     </g>
+    <rect x="24" y="20" width="394" height="156" rx="12" fill="none" stroke="{MINT}" stroke-opacity="0.28" stroke-width="1.2"/>
 
-    <rect x="0" y="180" width="{w}" height="64" fill="{INK}" fill-opacity="0.9"/>
-    <line x1="0" y1="180" x2="{w}" y2="180" stroke="{LINE}"/>
-    <rect x="20" y="194" width="46" height="18" rx="4" fill="{INDIGO}"/>
-    <text x="43" y="206" text-anchor="middle" font-family="{FONT_MONO}" font-size="8.2" font-weight="900" fill="#FFFFFF">PORT</text>
-    <text x="76" y="208" font-family="{FONT_SANS}" font-size="16" font-weight="800" fill="{CREAM}">Devian Portfolio</text>
-    <text x="20" y="229" font-family="{FONT_MONO}" font-size="8.6" fill="{MUTED}">{esc(lang)} · ★{stars} · DEVIANWAHYU.SPACE</text>
-    <text x="{w - 20}" y="229" text-anchor="end" font-family="{FONT_MONO}" font-size="9" font-weight="800" fill="{INDIGO}">LIVE ↗</text>
-  </g>
-  <rect x="0.75" y="0.75" width="{w - 1.5}" height="{h - 1.5}" rx="16" fill="none" stroke="{LINE}" stroke-width="1.3"/>
-</svg>"""
-
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-label="Peds Final Build">
-  <defs>
-    <linearGradient id="fnBg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#4A1F2D"/>
-      <stop offset="55%" stop-color="#3B2322"/>
-      <stop offset="100%" stop-color="#1D1B29"/>
-    </linearGradient>
-    <clipPath id="fnClip"><rect x="0" y="0" width="{w}" height="{h}" rx="16"/></clipPath>
-  </defs>
-  <g clip-path="url(#fnClip)">
-    <rect x="0" y="0" width="{w}" height="{h}" fill="url(#fnBg)"/>
-    <circle cx="95" cy="145" r="95" fill="{CORAL}" opacity="0.22"/>
-    <circle cx="360" cy="40" r="90" fill="{ORANGE}" opacity="0.22"/>
-
-    <g transform="rotate(-6 150 95)">
-      <rect x="44" y="42" width="186" height="106" rx="12" fill="{CREAM}"/>
-      <rect x="60" y="58" width="90" height="10" rx="5" fill="{INK}" opacity="0.8"/>
-      <rect x="60" y="76" width="150" height="8" rx="4" fill="#CFC7B9"/>
-      <rect x="60" y="96" width="44" height="22" rx="11" fill="{MINT}"/>
-      <circle cx="93" cy="107" r="8" fill="#FFFFFF"/>
-      <rect x="114" y="96" width="44" height="22" rx="11" fill="#E0D8C9"/>
-      <circle cx="125" cy="107" r="8" fill="#FFFFFF"/>
-      <rect x="60" y="128" width="154" height="8" rx="4" fill="#E0D8C9"/>
-      <rect x="60" y="128" width="102" height="8" rx="4" fill="{ORANGE}"/>
-    </g>
-
-    <g transform="rotate(4 295 96)">
-      <rect x="206" y="34" width="194" height="118" rx="12" fill="#131722" stroke="{CORAL}" stroke-opacity="0.5" stroke-width="1.3"/>
-      <rect x="224" y="50" width="60" height="18" rx="9" fill="{CORAL}"/>
-      <text x="254" y="62" text-anchor="middle" font-family="{FONT_MONO}" font-size="7.5" font-weight="900" fill="#FFFFFF">UI KIT</text>
-      <path d="M 224 128 L 248 108 L 274 116 L 302 90 L 332 100 L 366 74 L 382 82" fill="none" stroke="{AMBER}" stroke-width="2.6" stroke-linecap="round"/>
-      <circle cx="382" cy="82" r="4" fill="{AMBER}"/>
-      <rect x="224" y="132" width="156" height="6" rx="3" fill="{LINE}"/>
-    </g>
-
-    <path d="M 228 118 L 228 148 L 236 141 L 242 152 L 247 149 L 241 138 L 250 138 Z" fill="{CREAM}" stroke="{INK}" stroke-width="1.5"/>
-
-    <rect x="0" y="180" width="{w}" height="64" fill="{INK}" fill-opacity="0.9"/>
-    <line x1="0" y1="180" x2="{w}" y2="180" stroke="{LINE}"/>
-    <rect x="20" y="194" width="46" height="18" rx="4" fill="{CORAL}"/>
-    <text x="43" y="206" text-anchor="middle" font-family="{FONT_MONO}" font-size="8.2" font-weight="900" fill="#FFFFFF">FINL</text>
-    <text x="76" y="208" font-family="{FONT_SANS}" font-size="16" font-weight="800" fill="{CREAM}">Peds Final Build</text>
-    <text x="20" y="229" font-family="{FONT_MONO}" font-size="8.6" fill="{MUTED}">{esc(lang)} · ★{stars} · WEB APPLICATION</text>
-    <text x="{w - 20}" y="229" text-anchor="end" font-family="{FONT_MONO}" font-size="9" font-weight="800" fill="{CORAL}">VIEW ↗</text>
+    <rect x="0" y="192" width="{w}" height="64" fill="{INK}" fill-opacity="0.94"/>
+    <line x1="0" y1="192" x2="{w}" y2="192" stroke="{LINE}"/>
+    <rect x="20" y="206" width="48" height="18" rx="4" fill="{INDIGO}"/>
+    <text x="44" y="218" text-anchor="middle" font-family="{FONT_MONO}" font-size="8.2" font-weight="900" fill="#FFFFFF">PORT</text>
+    <text x="78" y="220" font-family="{FONT_SANS}" font-size="16" font-weight="800" fill="{CREAM}">Devian Portfolio</text>
+    <text x="20" y="241" font-family="{FONT_MONO}" font-size="8.5" fill="{MUTED}">{esc(ltag)} · DEVIANWAHYU.SPACE</text>
+    <text x="{w - 20}" y="241" text-anchor="end" font-family="{FONT_MONO}" font-size="9" font-weight="800" fill="{INDIGO}">LIVE ↗</text>
   </g>
   <rect x="0.75" y="0.75" width="{w - 1.5}" height="{h - 1.5}" rx="16" fill="none" stroke="{LINE}" stroke-width="1.3"/>
 </svg>"""
 
 
 def render_stack_and_pins(m: dict[str, Any]) -> str:
-    """Scaled Bento Treemap (left) + Collectible Enamel-Pin Milestones Shelf (right)."""
-    w, h = 900, 276
+    w, h = 900, 302
     langs = m["top_langs"] or [{"name": "TypeScript", "pct": 100.0, "c1": "#2F6FD6", "c2": "#1D4A96"}]
 
-    tx, ty, tw, th = 24, 66, 408, 186
+    tx, ty, tw, th = 24, 66, 408, 212
     gap = 6
     tiles_svg = []
-    p0 = max(36.0, min(62.0, langs[0]["pct"])) / 100.0
+    p0 = max(36.0, min(60.0, langs[0]["pct"])) / 100.0
     w0 = int(tw * p0) - gap // 2
     wr = tw - w0 - gap
     rx = tx + w0 + gap
@@ -1082,8 +1273,8 @@ def render_stack_and_pins(m: dict[str, Any]) -> str:
     l0 = langs[0]
     tiles_svg.append(
         f'<rect x="{tx}" y="{ty}" width="{w0}" height="{th}" rx="14" fill="{l0["c1"]}"/>'
-        f'<text x="{tx + w0 - 12}" y="{ty + th - 12}" text-anchor="end" font-family="{FONT_MONO}" font-size="48" font-weight="900" fill="{l0["c2"]}" opacity="0.55">&lt;/&gt;</text>'
-        f'<text x="{tx + 18}" y="{ty + 34}" font-family="{FONT_MONO}" font-size="10" font-weight="800" fill="#FFFFFF" opacity="0.82">{esc(l0["name"].upper())}</text>'
+        f'<text x="{tx + w0 - 14}" y="{ty + th - 16}" text-anchor="end" font-family="{FONT_MONO}" font-size="50" font-weight="900" fill="{l0["c2"]}" opacity="0.55">&lt;/&gt;</text>'
+        f'<text x="{tx + 18}" y="{ty + 34}" font-family="{FONT_MONO}" font-size="10" font-weight="800" fill="#FFFFFF" opacity="0.86">{esc(l0["name"].upper())}</text>'
         f'<text x="{tx + 16}" y="{ty + 96}" font-family="{FONT_SANS}" font-size="52" font-weight="900" letter-spacing="-2" fill="#FFFFFF">{l0["pct"]:.0f}%</text>'
     )
 
@@ -1092,17 +1283,17 @@ def render_stack_and_pins(m: dict[str, Any]) -> str:
         r0 = rest[0]
         tiles_svg.append(
             f'<rect x="{rx}" y="{ty}" width="{wr}" height="{th}" rx="14" fill="{r0["c1"]}"/>'
-            f'<text x="{rx + 14}" y="{ty + 30}" font-family="{FONT_MONO}" font-size="9.5" font-weight="800" fill="#FFFFFF">{esc(r0["name"].upper())}</text>'
-            f'<text x="{rx + 14}" y="{ty + 76}" font-family="{FONT_SANS}" font-size="36" font-weight="900" fill="#FFFFFF">{r0["pct"]:.1f}%</text>'
+            f'<text x="{rx + 14}" y="{ty + 32}" font-family="{FONT_MONO}" font-size="9.5" font-weight="800" fill="#FFFFFF">{esc(r0["name"].upper())}</text>'
+            f'<text x="{rx + 14}" y="{ty + 80}" font-family="{FONT_SANS}" font-size="36" font-weight="900" fill="#FFFFFF">{r0["pct"]:.1f}%</text>'
         )
     elif len(rest) >= 2:
-        ht = int(th * 0.48) - gap // 2
+        ht = int(th * 0.45) - gap // 2
         hb = th - ht - gap
         r0 = rest[0]
         tiles_svg.append(
             f'<rect x="{rx}" y="{ty}" width="{wr}" height="{ht}" rx="12" fill="{r0["c1"]}"/>'
-            f'<text x="{rx + wr - 10}" y="{ty + ht - 10}" text-anchor="end" font-family="{FONT_MONO}" font-size="28" font-weight="900" fill="{r0["c2"]}" opacity="0.55">In[]</text>'
-            f'<text x="{rx + 14}" y="{ty + 26}" font-family="{FONT_MONO}" font-size="8.8" font-weight="800" fill="#FFFFFF" opacity="0.9">{esc(r0["name"].upper())}</text>'
+            f'<text x="{rx + wr - 10}" y="{ty + ht - 10}" text-anchor="end" font-family="{FONT_MONO}" font-size="26" font-weight="900" fill="{r0["c2"]}" opacity="0.55">In[]</text>'
+            f'<text x="{rx + 14}" y="{ty + 26}" font-family="{FONT_MONO}" font-size="8.6" font-weight="800" fill="#FFFFFF" opacity="0.92">{esc(r0["name"].upper())}</text>'
             f'<text x="{rx + 14}" y="{ty + 66}" font-family="{FONT_SANS}" font-size="30" font-weight="900" fill="#FFFFFF">{r0["pct"]:.1f}%</text>'
         )
         sub = rest[1:]
@@ -1112,7 +1303,7 @@ def render_stack_and_pins(m: dict[str, Any]) -> str:
             tiles_svg.append(
                 f'<rect x="{rx}" y="{by}" width="{wr}" height="{hb}" rx="12" fill="{s0["c1"]}"/>'
                 f'<text x="{rx + 14}" y="{by + 28}" font-family="{FONT_MONO}" font-size="8.8" font-weight="800" fill="{INK}">{esc(s0["name"].upper())}</text>'
-                f'<text x="{rx + 14}" y="{by + 68}" font-family="{FONT_SANS}" font-size="28" font-weight="900" fill="{INK}">{s0["pct"]:.1f}%</text>'
+                f'<text x="{rx + 14}" y="{by + 72}" font-family="{FONT_SANS}" font-size="28" font-weight="900" fill="{INK}">{s0["pct"]:.1f}%</text>'
             )
         elif len(sub) == 2:
             sw = (wr - gap) // 2
@@ -1122,7 +1313,7 @@ def render_stack_and_pins(m: dict[str, Any]) -> str:
                 tiles_svg.append(
                     f'<rect x="{sx_j}" y="{by}" width="{sw}" height="{hb}" rx="12" fill="{s_item["c1"]}"/>'
                     f'<text x="{sx_j + 12}" y="{by + 26}" font-family="{FONT_MONO}" font-size="8" font-weight="800" fill="{ink_j}">{esc(s_item["name"].upper())}</text>'
-                    f'<text x="{sx_j + 12}" y="{by + 66}" font-family="{FONT_SANS}" font-size="22" font-weight="900" fill="{ink_j}">{s_item["pct"]:.1f}%</text>'
+                    f'<text x="{sx_j + 12}" y="{by + 68}" font-family="{FONT_SANS}" font-size="22" font-weight="900" fill="{ink_j}">{s_item["pct"]:.1f}%</text>'
                 )
         else:
             sw1 = int(wr * 0.49) - gap // 2
@@ -1132,43 +1323,43 @@ def render_stack_and_pins(m: dict[str, Any]) -> str:
             s0, s1, s2 = sub[0], sub[1], sub[2]
             ink0 = INK if s0["name"] == "JavaScript" else "#FFFFFF"
             tiles_svg.append(
-                f'<rect x="{rx}" y="{by}" width="{sw1}" height="{hb}" rx="11" fill="{s0["c1"]}"/>'
-                f'<text x="{rx + 10}" y="{by + 24}" font-family="{FONT_MONO}" font-size="7.6" font-weight="800" fill="{ink0}">{esc(s0["name"].upper())}</text>'
-                f'<text x="{rx + 10}" y="{by + 62}" font-family="{FONT_SANS}" font-size="21" font-weight="900" fill="{ink0}">{s0["pct"]:.1f}%</text>'
-                f'<rect x="{sx2}" y="{by}" width="{sw2}" height="{sh_half}" rx="9" fill="{s1["c1"]}"/>'
-                f'<text x="{sx2 + 9}" y="{by + 16}" font-family="{FONT_MONO}" font-size="6.8" font-weight="800" fill="#FFFFFF">{esc(s1["name"].upper())}</text>'
-                f'<text x="{sx2 + 9}" y="{by + 35}" font-family="{FONT_SANS}" font-size="13.5" font-weight="900" fill="#FFFFFF">{s1["pct"]:.1f}%</text>'
-                f'<rect x="{sx2}" y="{by + sh_half + gap}" width="{sw2}" height="{hb - sh_half - gap}" rx="9" fill="{s2["c1"]}"/>'
-                f'<text x="{sx2 + 9}" y="{by + sh_half + gap + 16}" font-family="{FONT_MONO}" font-size="6.8" font-weight="800" fill="#FFFFFF">{esc(s2["name"].upper())}</text>'
-                f'<text x="{sx2 + 9}" y="{by + sh_half + gap + 35}" font-family="{FONT_SANS}" font-size="13.5" font-weight="900" fill="#FFFFFF">{s2["pct"]:.1f}%</text>'
+                f'<rect x="{rx}" y="{by}" width="{sw1}" height="{hb}" rx="12" fill="{s0["c1"]}"/>'
+                f'<text x="{rx + 11}" y="{by + 28}" font-family="{FONT_MONO}" font-size="7.6" font-weight="800" fill="{ink0}">{esc(s0["name"].upper())}</text>'
+                f'<text x="{rx + 11}" y="{by + 68}" font-family="{FONT_SANS}" font-size="22" font-weight="900" fill="{ink0}">{s0["pct"]:.1f}%</text>'
+                f'<rect x="{sx2}" y="{by}" width="{sw2}" height="{sh_half}" rx="10" fill="{s1["c1"]}"/>'
+                f'<text x="{sx2 + 11}" y="{by + 20}" font-family="{FONT_MONO}" font-size="7.2" font-weight="800" fill="#FFFFFF" opacity="0.9">{esc(s1["name"].upper())}</text>'
+                f'<text x="{sx2 + 11}" y="{by + 40}" font-family="{FONT_SANS}" font-size="16" font-weight="900" fill="#FFFFFF">{s1["pct"]:.1f}%</text>'
+                f'<rect x="{sx2}" y="{by + sh_half + gap}" width="{sw2}" height="{hb - sh_half - gap}" rx="10" fill="{s2["c1"]}"/>'
+                f'<text x="{sx2 + 11}" y="{by + sh_half + gap + 20}" font-family="{FONT_MONO}" font-size="7.2" font-weight="800" fill="#FFFFFF" opacity="0.9">{esc(s2["name"].upper())}</text>'
+                f'<text x="{sx2 + 11}" y="{by + sh_half + gap + 40}" font-family="{FONT_SANS}" font-size="16" font-weight="900" fill="#FFFFFF">{s2["pct"]:.1f}%</text>'
             )
 
     pin_positions = [
-        (476, 66, 192, 60, -2.0),
-        (680, 68, 192, 60, 2.2),
-        (478, 136, 192, 54, 1.5),
-        (682, 136, 192, 54, -1.8),
-        (560, 200, 234, 52, -0.8),
+        (476, 70, 192, 62, -2.0),
+        (680, 72, 192, 62, 2.2),
+        (478, 146, 192, 58, 1.5),
+        (682, 146, 192, 58, -1.8),
+        (548, 218, 258, 56, -0.7),
     ]
     pins_svg = []
     for (px, py, pw, ph, rot), (yr, head, sub, bg, fg, ic) in zip(pin_positions, PINS):
         if ic == "trophy":
-            ico = f'<path d="M{px + 18} {py + 16} h14 v8 a7 7 0 0 1 -14 0 z M{px + 25} {py + 31} v6 M{px + 19} {py + 37} h12" fill="none" stroke="{fg}" stroke-width="2.1" stroke-linecap="round"/>'
+            ico = f'<path d="M{px + 18} {py + 18} h14 v8 a7 7 0 0 1 -14 0 z M{px + 25} {py + 33} v6 M{px + 19} {py + 39} h12" fill="none" stroke="{fg}" stroke-width="2.1" stroke-linecap="round"/>'
         elif ic == "crown":
-            ico = f'<path d="M{px + 16} {py + 32} L{px + 18} {py + 19} L{px + 25} {py + 26} L{px + 32} {py + 19} L{px + 34} {py + 32} Z" fill="{fg}"/>'
+            ico = f'<path d="M{px + 16} {py + 35} L{px + 18} {py + 21} L{px + 25} {py + 28} L{px + 32} {py + 21} L{px + 34} {py + 35} Z" fill="{fg}"/>'
         elif ic == "medal":
-            ico = f'<circle cx="{px + 25}" cy="{py + 30}" r="8" fill="none" stroke="{fg}" stroke-width="2"/><path d="M{px + 21} {py + 15} L{px + 25} {py + 22} L{px + 29} {py + 15}" fill="none" stroke="{fg}" stroke-width="2"/>'
+            ico = f'<circle cx="{px + 25}" cy="{py + 33}" r="8" fill="none" stroke="{fg}" stroke-width="2"/><path d="M{px + 21} {py + 17} L{px + 25} {py + 24} L{px + 29} {py + 17}" fill="none" stroke="{fg}" stroke-width="2"/>'
         elif ic == "spark":
             ico = _spark_star(px + 25, py + ph / 2, 9, fg)
         else:
-            ico = f'<polygon points="{px + 25},{py + 16} {px + 28},{py + 23} {px + 35},{py + 23} {px + 29},{py + 28} {px + 31},{py + 35} {px + 25},{py + 31} {px + 19},{py + 35} {px + 21},{py + 28} {px + 15},{py + 23} {px + 22},{py + 23}" fill="{fg}"/>'
+            ico = f'<polygon points="{px + 25},{py + 18} {px + 28},{py + 25} {px + 35},{py + 25} {px + 29},{py + 30} {px + 31},{py + 37} {px + 25},{py + 33} {px + 19},{py + 37} {px + 21},{py + 30} {px + 15},{py + 25} {px + 22},{py + 25}" fill="{fg}"/>'
         pins_svg.append(
             f'<g transform="rotate({rot} {px + pw / 2:.1f} {py + ph / 2:.1f})">'
             f'<rect x="{px + 3}" y="{py + 4}" width="{pw}" height="{ph}" rx="12" fill="#07090F" opacity="0.72"/>'
             f'<rect x="{px}" y="{py}" width="{pw}" height="{ph}" rx="12" fill="{bg}" stroke="{INK}" stroke-width="1.5"/>'
             f'{ico}'
             f'<text x="{px + 48}" y="{py + ph / 2 - 4:.1f}" font-family="{FONT_SANS}" font-size="13.5" font-weight="900" fill="{fg}">{esc(head)}</text>'
-            f'<text x="{px + 48}" y="{py + ph / 2 + 12:.1f}" font-family="{FONT_MONO}" font-size="7.8" font-weight="700" fill="{fg}" opacity="0.78">{esc(yr)} · {esc(sub)}</text>'
+            f'<text x="{px + 48}" y="{py + ph / 2 + 12.5:.1f}" font-family="{FONT_MONO}" font-size="7.0" font-weight="700" fill="{fg}" opacity="0.82">{esc(yr)} · {esc(sub)}</text>'
             f'</g>'
         )
 
@@ -1197,7 +1388,6 @@ def render_stack_and_pins(m: dict[str, Any]) -> str:
 
 
 def render_orbit_footer() -> str:
-    """Visual Research Scope Orbital Map + Clickable ORCID Stamp + Footer Ribbon."""
     w, h = 900, 290
     ocx, ocy = 236, 134
 
@@ -1210,7 +1400,7 @@ def render_orbit_footer() -> str:
 
     nodes_svg = []
     for label, nx, ny, col in RESEARCH_NODES:
-        nw = max(84, len(label) * 6.5 + 20)
+        nw = max(92, int(len(label) * 6.8 + 26))
         nodes_svg.append(
             f'<line x1="{ocx}" y1="{ocy}" x2="{nx}" y2="{ny}" stroke="{col}" stroke-opacity="0.32" stroke-width="1.2"/>'
             f'<circle cx="{nx}" cy="{ny}" r="3.5" fill="{col}"/>'
@@ -1218,7 +1408,9 @@ def render_orbit_footer() -> str:
             f'<text x="{nx}" y="{ny + 3.2}" text-anchor="middle" font-family="{FONT_MONO}" font-size="7.8" font-weight="800" fill="{CREAM}">{esc(label)}</text>'
         )
 
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-label="Research Orbit Map and Profile Sign-off">
+    loc_clean = LOCATION_LABEL.upper()
+
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-label="Research Orbit Map and ORCID Sign-off">
   <defs>
     <radialGradient id="orbGlow" cx="26%" cy="46%" r="38%">
       <stop offset="0%" stop-color="{INDIGO}" stop-opacity="0.26"/>
@@ -1254,13 +1446,13 @@ def render_orbit_footer() -> str:
     <text x="562" y="187.5" font-family="{FONT_MONO}" font-size="9" font-weight="700" fill="{CREAM}">{ORCID_ID}</text>
 
     <rect x="748" y="166" width="98" height="36" rx="18" fill="url(#ctaGrad)"/>
-    <text x="797" y="188" text-anchor="middle" font-family="{FONT_MONO}" font-size="9.2" font-weight="900" fill="{INK}">PROFILE ↗</text>
+    <text x="797" y="188" text-anchor="middle" font-family="{FONT_MONO}" font-size="9.2" font-weight="900" fill="{INK}">ORCID ↗</text>
 
     <rect x="0" y="248" width="{w}" height="42" fill="#0B0E15"/>
     <line x1="0" y1="248" x2="{w}" y2="248" stroke="{LINE}"/>
     {_pixel_p(26, 261, 2.7)}
     <text x="50" y="273" font-family="{FONT_MONO}" font-size="9.2" font-weight="800" fill="{CREAM}">DEV.WAHYU / @{esc(HANDLE_TAG.upper())}</text>
-    <text x="{w / 2:.0f}" y="273" text-anchor="middle" font-family="{FONT_MONO}" font-size="8.8" fill="{MUTED}">{esc(LOCATION_LABEL)} · BUILT WITH PYTHON + GITHUB ACTIONS</text>
+    <text x="{w / 2:.0f}" y="273" text-anchor="middle" font-family="{FONT_MONO}" font-size="8.8" fill="{MUTED}">{esc(loc_clean)} · BUILT WITH PYTHON + GITHUB ACTIONS</text>
     <text x="{w - 26}" y="273" text-anchor="end" font-family="{FONT_MONO}" font-size="9.2" font-weight="800" fill="{AMBER}">{esc(DOMAIN_TEXT)}</text>
   </g>
   <rect x="0.75" y="0.75" width="{w - 1.5}" height="{h - 1.5}" rx="18" fill="none" stroke="{LINE}" stroke-width="1.3"/>
@@ -1291,7 +1483,7 @@ def main() -> None:
         )
 
     print(
-        f"Generated Creative Quant Studio suite ({5 + len(LINK_KEYS) + len(PROJECTS)} SVGs) "
+        f"Generated V5.1 Showcase Suite ({5 + len(LINK_KEYS) + len(PROJECTS)} SVGs) "
         f"in {OUT_DIR} for {USERNAME} ({metrics['total']} contributions)."
     )
 
