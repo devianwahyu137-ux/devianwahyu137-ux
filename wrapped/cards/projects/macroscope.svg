@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="442" height="256" viewBox="0 0 442 256" role="img" aria-label="Macroscope Macro Scenario Simulator">
+  <defs>
+    <linearGradient id="msBg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1E1810"/>
+      <stop offset="55%" stop-color="#121112"/>
+      <stop offset="100%" stop-color="#0E1716"/>
+    </linearGradient>
+    <radialGradient id="msGlow" cx="56%" cy="46%" r="48%">
+      <stop offset="0%" stop-color="#E5A93C" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#121112" stop-opacity="0"/>
+    </radialGradient>
+    <clipPath id="msClip"><rect x="0" y="0" width="442" height="256" rx="16"/></clipPath>
+  </defs>
+  <g clip-path="url(#msClip)">
+    <rect x="0" y="0" width="442" height="256" fill="url(#msBg)"/>
+    <rect x="0" y="0" width="442" height="256" fill="url(#msGlow)"/>
+
+    <rect x="24" y="20" width="394" height="156" rx="12" fill="#0B0C0E" stroke="#3D311E" stroke-width="1.3"/>
+    <rect x="25" y="21" width="392" height="28" rx="11" fill="#111214"/>
+    <rect x="25" y="38" width="392" height="11" fill="#111214"/>
+    <line x1="25" y1="49" x2="417" y2="49" stroke="#262118"/>
+    <polygon points="39,35 45,27 51,35 45,39" fill="#2DD4BF"/>
+    <text x="57" y="37" font-family="'JetBrains Mono', 'SF Mono', 'DejaVu Sans Mono', Menlo, ui-monospace, monospace" font-size="8.2" font-weight="900" letter-spacing="0.6" fill="#F5EFE4">MACROSCOPE</text>
+    <rect x="274" y="28" width="66" height="14" rx="7" fill="#0E2E26" stroke="#2DD4BF" stroke-opacity="0.45"/>
+    <text x="307" y="37.5" text-anchor="middle" font-family="'JetBrains Mono', 'SF Mono', 'DejaVu Sans Mono', Menlo, ui-monospace, monospace" font-size="6" font-weight="800" fill="#2DD4BF">● OPTIMAL</text>
+    <circle cx="364" cy="35" r="8" fill="none" stroke="#2A261E" stroke-width="2.4"/>
+    <circle cx="364" cy="35" r="8" fill="none" stroke="#E5A93C" stroke-width="2.4" stroke-dasharray="28 52" transform="rotate(-90 364 35)"/>
+    <text x="378" y="37.5" font-family="'JetBrains Mono', 'SF Mono', 'DejaVu Sans Mono', Menlo, ui-monospace, monospace" font-size="7.5" font-weight="800" fill="#E5A93C">53/100</text>
+
+    <rect x="38" y="59" width="234" height="84" rx="9" fill="#16130E" stroke="#5A421C" stroke-width="1"/>
+    <rect x="49" y="69" width="66" height="13" rx="6.5" fill="#3A2B12"/>
+    <text x="82" y="78" text-anchor="middle" font-family="'JetBrains Mono', 'SF Mono', 'DejaVu Sans Mono', Menlo, ui-monospace, monospace" font-size="5.8" font-weight="800" fill="#E5A93C">MODERATE RISK</text>
+    <text x="49" y="99" font-family="'Inter', 'Plus Jakarta Sans', 'Helvetica Neue', 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="800" fill="#F5EFE4">Monetary Tightening</text>
+    <text x="49" y="113" font-family="'JetBrains Mono', 'SF Mono', 'DejaVu Sans Mono', Menlo, ui-monospace, monospace" font-size="6.4" fill="#9CA3AF">SCENARIO: HIGH-FOR-LONGER</text>
+    <rect x="49" y="122" width="88" height="10" rx="5" fill="#2A2318"/>
+    <rect x="49" y="122" width="56" height="10" rx="5" fill="#E5A93C"/>
+
+    <text x="224" y="88" text-anchor="middle" font-family="'JetBrains Mono', 'SF Mono', 'DejaVu Sans Mono', Menlo, ui-monospace, monospace" font-size="5.8" font-weight="700" fill="#9C8A6E">SHARPE</text>
+    <text x="224" y="118" text-anchor="middle" font-family="'Inter', 'Plus Jakarta Sans', 'Helvetica Neue', 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="30" font-weight="900" fill="#E5A93C">0.60</text>
+    <text x="224" y="131" text-anchor="middle" font-family="'JetBrains Mono', 'SF Mono', 'DejaVu Sans Mono', Menlo, ui-monospace, monospace" font-size="5.6" fill="#7D705C">RFR: SBN 10Y</text>
+
+    <rect x="282" y="59" width="122" height="39" rx="7" fill="#13151A" stroke="#262A34"/>
+    <text x="292" y="73" font-family="'JetBrains Mono', 'SF Mono', 'DejaVu Sans Mono', Menlo, ui-monospace, monospace" font-size="6.2" font-weight="700" fill="#8B94A7">BI RATE</text>
+    <text x="292" y="90" font-family="'JetBrains Mono', 'SF Mono', 'DejaVu Sans Mono', Menlo, ui-monospace, monospace" font-size="13" font-weight="800" fill="#F5EFE4">5.50%</text>
+    <text x="394" y="89" text-anchor="end" font-family="'JetBrains Mono', 'SF Mono', 'DejaVu Sans Mono', Menlo, ui-monospace, monospace" font-size="6.2" fill="#2DD4BF">HOLD</text>
+
+    <rect x="282" y="104" width="122" height="39" rx="7" fill="#13151A" stroke="#262A34"/>
+    <text x="292" y="118" font-family="'JetBrains Mono', 'SF Mono', 'DejaVu Sans Mono', Menlo, ui-monospace, monospace" font-size="6.2" font-weight="700" fill="#8B94A7">INFLATION</text>
+    <text x="292" y="135" font-family="'JetBrains Mono', 'SF Mono', 'DejaVu Sans Mono', Menlo, ui-monospace, monospace" font-size="13" font-weight="800" fill="#F5EFE4">3.08%</text>
+    <text x="394" y="134" text-anchor="end" font-family="'JetBrains Mono', 'SF Mono', 'DejaVu Sans Mono', Menlo, ui-monospace, monospace" font-size="6.2" fill="#E5A93C">YOY</text>
+
+    <rect x="114" y="150" width="214" height="19" rx="9.5" fill="#141312" stroke="#E5A93C" stroke-opacity="0.65" stroke-width="1"/>
+    <text x="128" y="162" font-family="'JetBrains Mono', 'SF Mono', 'DejaVu Sans Mono', Menlo, ui-monospace, monospace" font-size="6.8" fill="#B8AA92">✦ Ask macro scenario simulator...</text>
+    <text x="316" y="162" text-anchor="end" font-family="'JetBrains Mono', 'SF Mono', 'DejaVu Sans Mono', Menlo, ui-monospace, monospace" font-size="7.5" fill="#E5A93C">➤</text>
+
+    <rect x="0" y="192" width="442" height="64" fill="#0F1219" fill-opacity="0.94"/>
+    <line x1="0" y1="192" x2="442" y2="192" stroke="#30281C"/>
+    <rect x="20" y="206" width="48" height="18" rx="4" fill="#E5A93C"/>
+    <text x="44" y="218" text-anchor="middle" font-family="'JetBrains Mono', 'SF Mono', 'DejaVu Sans Mono', Menlo, ui-monospace, monospace" font-size="8.2" font-weight="900" fill="#0F1219">MSCP</text>
+    <text x="78" y="220" font-family="'Inter', 'Plus Jakarta Sans', 'Helvetica Neue', 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="16" font-weight="800" fill="#F5EFE4">Macroscope</text>
+    <text x="20" y="241" font-family="'JetBrains Mono', 'SF Mono', 'DejaVu Sans Mono', Menlo, ui-monospace, monospace" font-size="8.5" fill="#8B94A7">JavaScript · MACRO SCENARIO SIMULATOR</text>
+    <text x="422" y="241" text-anchor="end" font-family="'JetBrains Mono', 'SF Mono', 'DejaVu Sans Mono', Menlo, ui-monospace, monospace" font-size="9" font-weight="800" fill="#E5A93C">VIEW ↗</text>
+  </g>
+  <rect x="0.75" y="0.75" width="440.5" height="254.5" rx="16" fill="none" stroke="#3D311E" stroke-width="1.3"/>
+</svg>

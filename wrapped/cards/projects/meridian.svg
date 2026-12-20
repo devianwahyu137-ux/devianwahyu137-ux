@@ -1,99 +1,117 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="900" height="258" viewBox="0 0 900 258" role="img" aria-label="Meridian Market Intelligence Showcase">
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="272" viewBox="0 0 900 272" role="img" aria-label="Meridian Market Intelligence">
   <defs>
-    <linearGradient id="mrdnBg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#172A4F"/>
-      <stop offset="52%" stop-color="#122138"/>
-      <stop offset="100%" stop-color="#0E3B33"/>
+    <linearGradient id="merIvory" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FAF8F3"/>
+      <stop offset="100%" stop-color="#EEEAE0"/>
     </linearGradient>
-    <pattern id="mrdnDots" width="18" height="18" patternUnits="userSpaceOnUse">
-      <circle cx="2" cy="2" r="1" fill="#F5EFE4" opacity="0.1"/>
-    </pattern>
-    <linearGradient id="mArea" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#2EE59D" stop-opacity="0.32"/>
-      <stop offset="100%" stop-color="#2EE59D" stop-opacity="0"/>
-    </linearGradient>
-    <clipPath id="mClip"><rect x="0" y="0" width="900" height="258" rx="18"/></clipPath>
+    <radialGradient id="globeSea" cx="38%" cy="35%" r="65%">
+      <stop offset="0%" stop-color="#ECE4D2"/>
+      <stop offset="70%" stop-color="#CFC3AB"/>
+      <stop offset="100%" stop-color="#A89A80"/>
+    </radialGradient>
+    <clipPath id="merClip"><rect x="0" y="0" width="900" height="272" rx="18"/></clipPath>
+    <clipPath id="gClip"><circle cx="722" cy="158" r="34"/></clipPath>
   </defs>
-  <g clip-path="url(#mClip)">
-    <rect x="0" y="0" width="900" height="258" fill="url(#mrdnBg)"/>
-    <rect x="0" y="0" width="900" height="258" fill="url(#mrdnDots)"/>
-    <circle cx="720" cy="40" r="180" fill="#2EE59D" opacity="0.12"/>
-    <path d="M 310.0 32.0 L 312.8 39.2 L 320.0 42.0 L 312.8 44.8 L 310.0 52.0 L 307.2 44.8 L 300.0 42.0 L 307.2 39.2 Z" fill="#FFC145" opacity="0.9"/>
+  <g clip-path="url(#merClip)">
+    <rect x="0" y="0" width="900" height="272" fill="url(#merIvory)"/>
 
-    <rect x="30" y="30" width="54" height="22" rx="6" fill="#FFC145"/>
-    <text x="57" y="45" text-anchor="middle" font-family="'JetBrains Mono', 'SF Mono', 'DejaVu Sans Mono', Menlo, ui-monospace, monospace" font-size="9.5" font-weight="900" fill="#0F1219">MRDN</text>
-    <rect x="92" y="30" width="108" height="22" rx="6" fill="#0F1219" fill-opacity="0.45" stroke="#F5EFE4" stroke-opacity="0.22"/>
-    <text x="146" y="45" text-anchor="middle" font-family="'JetBrains Mono', 'SF Mono', 'DejaVu Sans Mono', Menlo, ui-monospace, monospace" font-size="8.2" font-weight="700" fill="#2EE59D">FEATURED BUILD</text>
+    <rect x="0" y="0" width="900" height="32" fill="#111419"/>
+    <text x="26" y="20" font-family="'JetBrains Mono', 'SF Mono', 'DejaVu Sans Mono', Menlo, ui-monospace, monospace" font-size="8.2" font-weight="700" letter-spacing="0.6" fill="#E6E2D8">MERIDIAN DESK</text>
+    <rect x="134" y="10" width="96" height="14" rx="3" fill="#1F2937"/>
+    <text x="182" y="19.8" text-anchor="middle" font-family="'JetBrains Mono', 'SF Mono', 'DejaVu Sans Mono', Menlo, ui-monospace, monospace" font-size="7.2" font-weight="700" fill="#2EE59D">BBCA +1.67%</text>
+    <rect x="240" y="10" width="106" height="14" rx="3" fill="#1F2937"/>
+    <text x="293" y="19.8" text-anchor="middle" font-family="'JetBrains Mono', 'SF Mono', 'DejaVu Sans Mono', Menlo, ui-monospace, monospace" font-size="7.2" font-weight="700" fill="#2EE59D">BMRI +0.50%</text>
+    <rect x="356" y="10" width="104" height="14" rx="3" fill="#1F2937"/>
+    <text x="408" y="19.8" text-anchor="middle" font-family="'JetBrains Mono', 'SF Mono', 'DejaVu Sans Mono', Menlo, ui-monospace, monospace" font-size="7.2" font-weight="700" fill="#F5EFE4">BI-RATE 5.75%</text>
+    <rect x="470" y="10" width="108" height="14" rx="3" fill="#1F2937"/>
+    <text x="524" y="19.8" text-anchor="middle" font-family="'JetBrains Mono', 'SF Mono', 'DejaVu Sans Mono', Menlo, ui-monospace, monospace" font-size="7.2" font-weight="700" fill="#2EE59D">SRBI 12M 7.12%</text>
+    <rect x="588" y="10" width="110" height="14" rx="3" fill="#1F2937"/>
+    <text x="643" y="19.8" text-anchor="middle" font-family="'JetBrains Mono', 'SF Mono', 'DejaVu Sans Mono', Menlo, ui-monospace, monospace" font-size="7.2" font-weight="700" fill="#FF5E7E">USD/IDR 16,185</text>
+    <text x="874" y="20" text-anchor="end" font-family="'JetBrains Mono', 'SF Mono', 'DejaVu Sans Mono', Menlo, ui-monospace, monospace" font-size="7.6" font-weight="700" fill="#2EE59D">● ACTIVE IDX &amp; MACRO</text>
 
-    <text x="30" y="106" font-family="'Inter', 'Plus Jakarta Sans', 'Helvetica Neue', 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="34" font-weight="900" letter-spacing="-1" fill="#F5EFE4">Meridian</text>
-    <text x="30" y="140" font-family="'Inter', 'Plus Jakarta Sans', 'Helvetica Neue', 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="22" font-weight="700" letter-spacing="-0.4" fill="#F5EFE4" opacity="0.82">Market Intelligence</text>
-    <text x="30" y="168" font-family="'JetBrains Mono', 'SF Mono', 'DejaVu Sans Mono', Menlo, ui-monospace, monospace" font-size="9.4" font-weight="600" fill="#38BDF8">MULTI-ASSET · MACRO · RESEARCH</text>
+    <rect x="32" y="50" width="46" height="19" rx="4" fill="#111419"/>
+    <text x="55" y="62.5" text-anchor="middle" font-family="'JetBrains Mono', 'SF Mono', 'DejaVu Sans Mono', Menlo, ui-monospace, monospace" font-size="8.2" font-weight="800" fill="#FFC145">MRDN</text>
+    <text x="88" y="62.5" font-family="'JetBrains Mono', 'SF Mono', 'DejaVu Sans Mono', Menlo, ui-monospace, monospace" font-size="8" font-weight="700" letter-spacing="1" fill="#6E6A60">INDEPENDENT EQUITY &amp; MACRO RESEARCH</text>
 
-    <rect x="30" y="198" width="96" height="28" rx="14" fill="#F5EFE4"/>
-    <text x="78" y="216" text-anchor="middle" font-family="'JetBrains Mono', 'SF Mono', 'DejaVu Sans Mono', Menlo, ui-monospace, monospace" font-size="9.2" font-weight="900" fill="#0F1219">OPEN ↗</text>
-    <rect x="136" y="198" width="118" height="28" rx="14" fill="#0F1219" fill-opacity="0.55" stroke="#F5EFE4" stroke-opacity="0.2"/>
-    <circle cx="152" cy="212" r="4" fill="#5B9BD5"/>
-    <text x="163" y="215.5" font-family="'JetBrains Mono', 'SF Mono', 'DejaVu Sans Mono', Menlo, ui-monospace, monospace" font-size="9" font-weight="700" fill="#F5EFE4">TypeScript · ★0</text>
+    <text x="32" y="106" font-family="Georgia, 'Iowan Old Style', 'Palatino Linotype', 'DejaVu Serif', serif" font-size="33" font-weight="700" fill="#121417">Meridian Market</text>
+    <text x="32" y="144" font-family="Georgia, 'Iowan Old Style', 'Palatino Linotype', 'DejaVu Serif', serif" font-size="33" font-weight="700" fill="#121417">Intelligence.</text>
 
-    <g transform="rotate(-1.5 622 146)">
-      <rect x="366" y="42" width="510" height="224" rx="14" fill="#090C12" opacity="0.65"/>
-      <rect x="358" y="32" width="510" height="224" rx="14" fill="#0D1119" stroke="#F5EFE4" stroke-opacity="0.24" stroke-width="1.3"/>
-      <rect x="359" y="33" width="508" height="26" rx="12" fill="#151B28"/>
-      <rect x="359" y="47" width="508" height="12" fill="#151B28"/>
-      <circle cx="375" cy="46" r="3.6" fill="#FF5E7E"/>
-      <circle cx="388" cy="46" r="3.6" fill="#FFC145"/>
-      <circle cx="401" cy="46" r="3.6" fill="#2EE59D"/>
-      <rect x="424" y="40" width="136" height="12" rx="6" fill="#0D1119"/>
-      <rect x="782" y="39" width="70" height="14" rx="7" fill="#2EE59D" fill-opacity="0.18"/>
-      <text x="817" y="49" text-anchor="middle" font-family="'JetBrains Mono', 'SF Mono', 'DejaVu Sans Mono', Menlo, ui-monospace, monospace" font-size="7" font-weight="800" fill="#2EE59D">● LIVE FEED</text>
+    <text x="32" y="176" font-family="'Inter', 'Plus Jakarta Sans', 'Helvetica Neue', 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="11.5" fill="#4B4842">Primary-source research on banking, monetary policy,</text>
+    <text x="32" y="193" font-family="'Inter', 'Plus Jakarta Sans', 'Helvetica Neue', 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="11.5" fill="#4B4842">sovereign yield curves &amp; quantitative portfolio risk.</text>
 
-      <rect x="366" y="66" width="56" height="178" rx="8" fill="#141926"/>
-      <rect x="374" y="76" width="40" height="14" rx="4" fill="#7C7BFF" fill-opacity="0.35"/>
-      <rect x="374" y="98" width="40" height="10" rx="3" fill="#2A3142"/>
-      <rect x="374" y="114" width="32" height="10" rx="3" fill="#2A3142"/>
-      <rect x="374" y="130" width="40" height="10" rx="3" fill="#2A3142"/>
-      <rect x="374" y="146" width="28" height="10" rx="3" fill="#2A3142"/>
-      <circle cx="394" cy="222" r="10" fill="#FFC145" opacity="0.85"/>
+    <rect x="32" y="216" width="114" height="32" rx="6" fill="#111419"/>
+    <text x="89" y="235.5" text-anchor="middle" font-family="'JetBrains Mono', 'SF Mono', 'DejaVu Sans Mono', Menlo, ui-monospace, monospace" font-size="9" font-weight="800" fill="#FAF8F3">OPEN REPO ↗</text>
 
-      <rect x="430" y="66" width="290" height="120" rx="8" fill="#121722" stroke="#2A3142"/>
-      <line x1="440" y1="96" x2="710" y2="96" stroke="#1E2536" stroke-dasharray="2,3"/>
-      <line x1="440" y1="128" x2="710" y2="128" stroke="#1E2536" stroke-dasharray="2,3"/>
-      <line x1="440" y1="160" x2="710" y2="160" stroke="#1E2536" stroke-dasharray="2,3"/>
-      <path d="M 442 162 L 472 150 L 502 154 L 532 132 L 562 138 L 592 114 L 622 120 L 652 98 L 682 104 L 708 82 L 708 176 L 442 176 Z" fill="url(#mArea)"/>
-      <path d="M 442 162 L 472 150 L 502 154 L 532 132 L 562 138 L 592 114 L 622 120 L 652 98 L 682 104 L 708 82" fill="none" stroke="#2EE59D" stroke-width="2.2" stroke-linecap="round"/>
-      <rect x="454" y="144" width="8" height="20" rx="1.5" fill="#2EE59D"/><line x1="458" y1="138" x2="458" y2="168" stroke="#2EE59D" stroke-width="1"/>
-      <rect x="478" y="138" width="8" height="18" rx="1.5" fill="#FF5E7E"/><line x1="482" y1="132" x2="482" y2="162" stroke="#FF5E7E" stroke-width="1"/>
-      <rect x="502" y="142" width="8" height="22" rx="1.5" fill="#2EE59D"/>
-      <rect x="526" y="122" width="8" height="28" rx="1.5" fill="#2EE59D"/><line x1="530" y1="115" x2="530" y2="155" stroke="#2EE59D" stroke-width="1"/>
-      <rect x="550" y="126" width="8" height="16" rx="1.5" fill="#FF5E7E"/>
-      <rect x="574" y="110" width="8" height="28" rx="1.5" fill="#2EE59D"/><line x1="578" y1="103" x2="578" y2="144" stroke="#2EE59D" stroke-width="1"/>
-      <rect x="598" y="106" width="8" height="20" rx="1.5" fill="#2EE59D"/>
-      <rect x="622" y="112" width="8" height="16" rx="1.5" fill="#FF5E7E"/>
-      <rect x="646" y="92" width="8" height="28" rx="1.5" fill="#2EE59D"/><line x1="650" y1="84" x2="650" y2="126" stroke="#2EE59D" stroke-width="1"/>
-      <rect x="670" y="96" width="8" height="16" rx="1.5" fill="#FF5E7E"/>
-      <rect x="694" y="78" width="8" height="28" rx="1.5" fill="#2EE59D"/>
+    <rect x="156" y="216" width="108" height="32" rx="6" fill="#FFFFFF" stroke="#D5CFC1" stroke-width="1.2"/>
+    <circle cx="174" cy="232" r="4" fill="#2F6FD6"/>
+    <text x="184" y="235.5" font-family="'JetBrains Mono', 'SF Mono', 'DejaVu Sans Mono', Menlo, ui-monospace, monospace" font-size="9" font-weight="700" fill="#1A1D22">TypeScript</text>
 
-      <rect x="430" y="194" width="90" height="50" rx="6" fill="#2EE59D" opacity="0.8"/>
-      <rect x="526" y="194" width="60" height="50" rx="6" fill="#7C7BFF" opacity="0.85"/>
-      <rect x="592" y="194" width="66" height="24" rx="5" fill="#FFC145" opacity="0.9"/>
-      <rect x="592" y="222" width="66" height="22" rx="5" fill="#FF5E7E" opacity="0.85"/>
-      <rect x="664" y="194" width="56" height="50" rx="6" fill="#38BDF8" opacity="0.8"/>
+    <rect x="274" y="216" width="112" height="32" rx="6" fill="#FFFFFF" stroke="#D5CFC1" stroke-width="1.2"/>
+    <text x="330" y="235.5" text-anchor="middle" font-family="'JetBrains Mono', 'SF Mono', 'DejaVu Sans Mono', Menlo, ui-monospace, monospace" font-size="8.4" font-weight="700" fill="#4B4842">KBMI 4 · MACRO</text>
 
-      <rect x="728" y="66" width="130" height="178" rx="8" fill="#121722" stroke="#2A3142"/>
-      <rect x="738" y="78" width="76" height="8" rx="4" fill="#F5EFE4" opacity="0.75"/>
-      <rect x="738" y="96" width="108" height="12" rx="3" fill="#2EE59D" fill-opacity="0.24"/>
-      <rect x="738" y="96" width="78" height="12" rx="3" fill="#2EE59D" fill-opacity="0.45"/>
-      <rect x="738" y="114" width="108" height="12" rx="3" fill="#2EE59D" fill-opacity="0.18"/>
-      <rect x="738" y="114" width="52" height="12" rx="3" fill="#2EE59D" fill-opacity="0.38"/>
-      <rect x="738" y="132" width="108" height="12" rx="3" fill="#FF5E7E" fill-opacity="0.18"/>
-      <rect x="738" y="132" width="68" height="12" rx="3" fill="#FF5E7E" fill-opacity="0.42"/>
-      <rect x="738" y="150" width="108" height="12" rx="3" fill="#FF5E7E" fill-opacity="0.22"/>
-      <rect x="738" y="150" width="90" height="12" rx="3" fill="#FF5E7E" fill-opacity="0.48"/>
-      <rect x="738" y="176" width="108" height="22" rx="5" fill="#FFC145"/>
-      <text x="792" y="190.5" text-anchor="middle" font-family="'JetBrains Mono', 'SF Mono', 'DejaVu Sans Mono', Menlo, ui-monospace, monospace" font-size="8" font-weight="900" fill="#0F1219">ANALYZE</text>
-      <rect x="738" y="206" width="108" height="24" rx="5" fill="#1B2334"/>
-      <path d="M 746 222 L 762 216 L 778 220 L 794 212 L 810 215 L 828 210 L 838 212" fill="none" stroke="#38BDF8" stroke-width="1.8"/>
+    <rect x="444" y="48" width="428" height="206" rx="12" fill="#FFFFFF" stroke="#DDD7C8" stroke-width="1.3"/>
+    <circle cx="462" cy="68" r="3" fill="#111419"/>
+    <text x="472" y="71.5" font-family="Georgia, 'Iowan Old Style', 'Palatino Linotype', 'DejaVu Serif', serif" font-size="12.5" font-weight="700" fill="#121417">Market Liquidity Console</text>
+    <rect x="782" y="58" width="74" height="18" rx="9" fill="#F4F1EA" stroke="#DCD6C8"/>
+    <text x="819" y="70" text-anchor="middle" font-family="'JetBrains Mono', 'SF Mono', 'DejaVu Sans Mono', Menlo, ui-monospace, monospace" font-size="6.8" font-weight="700" fill="#6E6A60">LIVE DESK</text>
+
+    <rect x="460" y="84" width="396" height="22" rx="6" fill="#F3F0E8"/>
+    <rect x="463" y="87" width="128" height="16" rx="4" fill="#FFFFFF" stroke="#E0DBD0"/>
+    <text x="527" y="98" text-anchor="middle" font-family="'Inter', 'Plus Jakarta Sans', 'Helvetica Neue', 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="8" font-weight="700" fill="#121417">Capital Flows</text>
+    <text x="658" y="98" text-anchor="middle" font-family="'Inter', 'Plus Jakarta Sans', 'Helvetica Neue', 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="8" fill="#6E6A60">Sovereign Curve</text>
+    <text x="788" y="98" text-anchor="middle" font-family="'Inter', 'Plus Jakarta Sans', 'Helvetica Neue', 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="8" fill="#6E6A60">KBMI 4 Matrix</text>
+
+    <rect x="460" y="116" width="102" height="40" rx="7" fill="#F7F5EF" stroke="#E5E0D5"/>
+    <text x="470" y="129" font-family="'JetBrains Mono', 'SF Mono', 'DejaVu Sans Mono', Menlo, ui-monospace, monospace" font-size="6.4" font-weight="700" fill="#7A756A">BI-RATE</text>
+    <text x="470" y="147" font-family="'JetBrains Mono', 'SF Mono', 'DejaVu Sans Mono', Menlo, ui-monospace, monospace" font-size="13.5" font-weight="800" fill="#121417">5.75%</text>
+
+    <rect x="568" y="116" width="102" height="40" rx="7" fill="#F7F5EF" stroke="#E5E0D5"/>
+    <text x="578" y="129" font-family="'JetBrains Mono', 'SF Mono', 'DejaVu Sans Mono', Menlo, ui-monospace, monospace" font-size="6.4" font-weight="700" fill="#7A756A">SRBI 12M</text>
+    <text x="578" y="147" font-family="'JetBrains Mono', 'SF Mono', 'DejaVu Sans Mono', Menlo, ui-monospace, monospace" font-size="13.5" font-weight="800" fill="#121417">7.12%</text>
+
+    <rect x="460" y="162" width="102" height="40" rx="7" fill="#F7F5EF" stroke="#E5E0D5"/>
+    <text x="470" y="175" font-family="'JetBrains Mono', 'SF Mono', 'DejaVu Sans Mono', Menlo, ui-monospace, monospace" font-size="6.4" font-weight="700" fill="#7A756A">INDOGB 10Y</text>
+    <text x="470" y="193" font-family="'JetBrains Mono', 'SF Mono', 'DejaVu Sans Mono', Menlo, ui-monospace, monospace" font-size="13.5" font-weight="800" fill="#121417">6.82%</text>
+
+    <rect x="568" y="162" width="102" height="40" rx="7" fill="#F7F5EF" stroke="#E5E0D5"/>
+    <text x="578" y="175" font-family="'JetBrains Mono', 'SF Mono', 'DejaVu Sans Mono', Menlo, ui-monospace, monospace" font-size="6.4" font-weight="700" fill="#7A756A">USD / IDR</text>
+    <text x="578" y="193" font-family="'JetBrains Mono', 'SF Mono', 'DejaVu Sans Mono', Menlo, ui-monospace, monospace" font-size="13" font-weight="800" fill="#121417">16,185</text>
+
+    <!-- Stylized Vector Globe neatly bounded inside 678..856 x 116..202 -->
+    <rect x="678" y="116" width="178" height="86" rx="8" fill="#F6F3EC" stroke="#E5E0D5"/>
+    <g clip-path="url(#gClip)">
+      <circle cx="722" cy="158" r="34" fill="url(#globeSea)"/>
+      <ellipse cx="722" cy="158" rx="16" ry="34" fill="none" stroke="#FFFFFF" stroke-opacity="0.38" stroke-width="0.8"/>
+      <line x1="688" y1="158" x2="756" y2="158" stroke="#FFFFFF" stroke-opacity="0.38" stroke-width="0.8"/>
+      <path d="M 692 142 Q 722 148 752 142" fill="none" stroke="#FFFFFF" stroke-opacity="0.32" stroke-width="0.7"/>
+      <path d="M 702 128 Q 724 132 732 144 Q 720 150 712 142 Q 704 146 698 136 Z" fill="#8D8069"/>
+      <path d="M 710 154 Q 720 151 726 157 Q 718 162 708 158 Z" fill="#7A6E59"/>
+      <path d="M 728 161 Q 738 159 742 166 Q 732 169 726 165 Z" fill="#7A6E59"/>
+      <path d="M 738 138 Q 746 135 750 144 Q 744 148 738 143 Z" fill="#8D8069"/>
+      <path d="M 722 162 Q 734 148 742 142" fill="none" stroke="#111419" stroke-width="1.2" stroke-dasharray="2,1.6"/>
+      <circle cx="722" cy="162" r="3.2" fill="#111419" stroke="#FFFFFF" stroke-width="1.1"/>
+      <circle cx="742" cy="142" r="2.2" fill="#111419"/>
     </g>
+    <circle cx="722" cy="158" r="34" fill="none" stroke="#C5B9A2" stroke-width="1"/>
+    <text x="768" y="143" font-family="'JetBrains Mono', 'SF Mono', 'DejaVu Sans Mono', Menlo, ui-monospace, monospace" font-size="8.0" font-weight="800" fill="#121417">JKT · BEI</text>
+    <text x="768" y="156" font-family="'JetBrains Mono', 'SF Mono', 'DejaVu Sans Mono', Menlo, ui-monospace, monospace" font-size="6.9" font-weight="700" fill="#1E8A5E">+1.28T Flow</text>
+    <text x="768" y="173" font-family="'JetBrains Mono', 'SF Mono', 'DejaVu Sans Mono', Menlo, ui-monospace, monospace" font-size="6.8" fill="#6E6A60">SIN · TYO</text>
+    <text x="768" y="185" font-family="'JetBrains Mono', 'SF Mono', 'DejaVu Sans Mono', Menlo, ui-monospace, monospace" font-size="6.8" fill="#6E6A60">NYC · LON</text>
+
+    <!-- Bottom Row: City Pill Selector + Dark Data Source Bar -->
+    <rect x="460" y="214" width="42" height="22" rx="11" fill="#111419"/>
+    <text x="481" y="228" text-anchor="middle" font-family="'JetBrains Mono', 'SF Mono', 'DejaVu Sans Mono', Menlo, ui-monospace, monospace" font-size="7.1" font-weight="800" fill="#FFFFFF">JKT</text>
+    <rect x="508" y="214" width="36" height="22" rx="11" fill="#F3F0E8"/>
+    <text x="526" y="228" text-anchor="middle" font-family="'JetBrains Mono', 'SF Mono', 'DejaVu Sans Mono', Menlo, ui-monospace, monospace" font-size="7.0" font-weight="700" fill="#6E6A60">NYC</text>
+    <rect x="550" y="214" width="36" height="22" rx="11" fill="#F3F0E8"/>
+    <text x="568" y="228" text-anchor="middle" font-family="'JetBrains Mono', 'SF Mono', 'DejaVu Sans Mono', Menlo, ui-monospace, monospace" font-size="7.0" font-weight="700" fill="#6E6A60">TYO</text>
+    <rect x="592" y="214" width="36" height="22" rx="11" fill="#F3F0E8"/>
+    <text x="610" y="228" text-anchor="middle" font-family="'JetBrains Mono', 'SF Mono', 'DejaVu Sans Mono', Menlo, ui-monospace, monospace" font-size="7.0" font-weight="700" fill="#6E6A60">SIN</text>
+    <rect x="634" y="214" width="36" height="22" rx="11" fill="#F3F0E8"/>
+    <text x="652" y="228" text-anchor="middle" font-family="'JetBrains Mono', 'SF Mono', 'DejaVu Sans Mono', Menlo, ui-monospace, monospace" font-size="7.0" font-weight="700" fill="#6E6A60">LON</text>
+
+    <rect x="678" y="211" width="178" height="28" rx="7" fill="#111419"/>
+    <text x="767" y="228" text-anchor="middle" font-family="'JetBrains Mono', 'SF Mono', 'DejaVu Sans Mono', Menlo, ui-monospace, monospace" font-size="7.2" font-weight="700" fill="#2EE59D">IDX · BI SEKI · OJK</text>
   </g>
-  <rect x="0.75" y="0.75" width="898.5" height="256.5" rx="18" fill="none" stroke="#2EE59D" stroke-opacity="0.32" stroke-width="1.4"/>
+  <rect x="0.75" y="0.75" width="898.5" height="270.5" rx="18" fill="none" stroke="#D5CFC1" stroke-width="1.3"/>
 </svg>

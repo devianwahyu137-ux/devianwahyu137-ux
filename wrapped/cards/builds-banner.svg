@@ -1,8 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="900" height="42" viewBox="0 0 900 42" role="img" aria-label="Selected Builds Showcase Header">
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="42" viewBox="0 0 900 42" role="img" aria-label="Featured Builds Showcase Header">
   <path d="M 16.0 12.0 L 18.5 18.5 L 25.0 21.0 L 18.5 23.5 L 16.0 30.0 L 13.5 23.5 L 7.0 21.0 L 13.5 18.5 Z" fill="#FFC145" opacity="0.95"/>
   <text x="34" y="27" font-family="'Inter', 'Plus Jakarta Sans', 'Helvetica Neue', 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="18" font-weight="900" letter-spacing="-0.3" fill="#F5EFE4">Featured Builds</text>
-  <rect x="190" y="10" width="84" height="22" rx="11" fill="#7C7BFF" fill-opacity="0.2" stroke="#7C7BFF" stroke-opacity="0.5"/>
-  <text x="232" y="24.5" text-anchor="middle" font-family="'JetBrains Mono', 'SF Mono', 'DejaVu Sans Mono', Menlo, ui-monospace, monospace" font-size="8.6" font-weight="800" fill="#7C7BFF">5 LIVE SHOTS</text>
-  <line x1="290" y1="21" x2="706" y2="21" stroke="#2A3142" stroke-width="1.2" stroke-dasharray="3,4"/>
-  <text x="892" y="24.5" text-anchor="end" font-family="'JetBrains Mono', 'SF Mono', 'DejaVu Sans Mono', Menlo, ui-monospace, monospace" font-size="9" font-weight="700" fill="#8B94A7">CLICK ANY SHOT TO OPEN REPO ↗</text>
+  <rect x="190" y="10" width="90" height="22" rx="11" fill="#7C7BFF" fill-opacity="0.2" stroke="#7C7BFF" stroke-opacity="0.5"/>
+  <text x="235" y="24.5" text-anchor="middle" font-family="'JetBrains Mono', 'SF Mono', 'DejaVu Sans Mono', Menlo, ui-monospace, monospace" font-size="8.4" font-weight="800" fill="#7C7BFF">6 SHOWCASES</text>
+  <line x1="296" y1="21" x2="700" y2="21" stroke="#2A3142" stroke-width="1.2" stroke-dasharray="3,4"/>
+  <text x="892" y="24.5" text-anchor="end" font-family="'JetBrains Mono', 'SF Mono', 'DejaVu Sans Mono', Menlo, ui-monospace, monospace" font-size="9" font-weight="700" fill="#8B94A7">CLICK ANY CARD TO EXPLORE ↗</text>
 </svg>
